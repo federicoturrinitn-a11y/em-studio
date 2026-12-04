@@ -1309,7 +1309,7 @@ html:not(.js) #shuffle {
    of what is in it (0fr to 1fr, which every browser can animate) */
 .svc-fold {
   display: grid;
-  animation: svc-fold 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: svc-fold 1s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .svc-body {
   box-sizing: border-box;
@@ -1353,32 +1353,32 @@ html:not(.js) #shuffle {
 /* opening: the photo is uncovered in its place from the top, settling from a
    slight zoom, and the text comes up a beat after it, part by part */
 .svc-pic {
-  animation: svc-uncover 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: svc-uncover 0.7s cubic-bezier(0.45, 0, 0.25, 1) 0.15s both;
 }
 .svc-pic img {
-  animation: svc-zoom 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: svc-zoom 1s cubic-bezier(0.45, 0, 0.25, 1) 0.15s both;
 }
 .svc-body > div {
-  animation: svc-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: svc-in 0.7s cubic-bezier(0.45, 0, 0.25, 1) 0.3s both;
 }
 .svc-body > .tags {
-  animation: svc-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  animation: svc-in 0.7s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
 }
 .svc-body > .svc-cta {
-  animation: svc-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.29s both;
+  animation: svc-in 0.7s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
 }
 /* closing folds the row back first, fading as it goes (main.js holds it open until it has) */
 .svc details.is-closing .svc-fold {
-  animation: svc-unfold 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: svc-unfold 0.6s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 /* the fold can shrink the text to nothing but not its padding, which then
    appeared at once on opening and vanished at once on closing (a jump of the
    whole page): it grows and shrinks with the fold */
 .svc-body {
-  animation: svc-pad 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: svc-pad 1s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .svc details.is-closing .svc-body {
-  animation: svc-unpad 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: svc-unpad 0.6s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 @keyframes svc-pad {
   from {

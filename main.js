@@ -257,7 +257,7 @@
     if (!d.open || d.classList.contains('is-closing')) return;
     if (calm) { d.open = false; return; }
     d.classList.add('is-closing');
-    setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 500);   // the fold's time in the CSS
+    setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 600);   // the fold's time in the CSS
   }
   /* Bring the opened row to the middle of the screen while it unfolds. A smooth
      scroll to a target worked out in advance jerked: the row above folding away
@@ -270,11 +270,11 @@
         h = d.firstElementChild.offsetHeight + 1 + d.querySelector('.svc-body').scrollHeight,
         free = studio.clientHeight - barH,
         endY = barH + Math.max(0, (free - h) / 2),   // a row taller than the room starts at its top
-        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 750;   // the fold's time in the CSS
+        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 1000;   // the fold's time in the CSS
     cancelAnimationFrame(steering);
     studio.style.scrollBehavior = 'auto';
     (function frame(now) {
-      var t = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - t, 3);   // eases out, as the fold does
+      var t = Math.min(1, (now - t0) / DUR), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // in and out, as the fold
       studio.scrollTop += d.getBoundingClientRect().top - (startY + (endY - startY) * e);
       if (t < 1) steering = requestAnimationFrame(frame);
       else studio.style.scrollBehavior = '';
@@ -306,9 +306,9 @@
   rows.forEach(function (d, i) {
     var head = d.firstElementChild;
     head.addEventListener('click', function (e) {
-      if (d.open) { e.preventDefault(); cancelAnimationFrame(steering); hush(800); fold(d); return; }
+      if (d.open) { e.preventDefault(); cancelAnimationFrame(steering); hush(900); fold(d); return; }
       if (narrow.matches || calm) return;   // a phone: the CSS unfolds the row, and several can be open
-      hush(1000);
+      hush(1300);
       wave(-1);
       // one open at a time on a wide screen: the open one folds away while this one unfolds
       rows.forEach(function (r) { if (r !== d) fold(r); });
