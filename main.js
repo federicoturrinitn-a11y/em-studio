@@ -244,7 +244,16 @@
       narrow = matchMedia('(max-width: 760px)'),   // as in the CSS: the services' phone layout
       pointer = matchMedia('(hover: hover)'),
       back = null;
-  function glideTo(top) { studio.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' }); }
+  function glideTo(top) { cancelAnimationFrame(steering); studio.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' }); }
+  /* While rows open, close and the page moves under a still pointer, the names
+     slide under it one after another: their photos must not pop up, nor the
+     wave run, until it has all come to rest (CSS: .svc.is-busy) */
+  var list = document.querySelector('.svc'), busy = 0;
+  function hush(ms) {
+    list.classList.add('is-busy');
+    clearTimeout(busy);
+    busy = setTimeout(function () { list.classList.remove('is-busy'); }, ms);
+  }
   /* The photo of an opened row starts where it floated beside the name and
      flies to its place while the row unfolds. The row clips what is in it as
      it grows, so the flight is a copy laid over the row, outside that clip; the
@@ -274,17 +283,26 @@
     d.classList.add('is-closing');
     setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 900);   // the fold's time in the CSS
   }
+  /* Bring the opened row to the middle of the screen while it unfolds. A smooth
+     scroll to a target worked out in advance jerked: the row above folding away
+     moves everything under it mid-glide. So the scroll is steered frame by frame
+     instead: the row's top is eased to where it should end up, and each frame
+     the scroll makes up whatever the folding above has moved it by. */
+  var steering = 0;
   function centre(i) {
-    /* The rows are still opening and closing, so where this one will end up
-       is added up from the closed heights of those above it (a summary and
-       its rule), and its own height from its summary and its whole text
-       (the fold is still growing). */
-    var top = rows[0].getBoundingClientRect().top + studio.scrollTop, k = 0;
-    for (; k < i; k++) top += rows[k].firstElementChild.offsetHeight + 1;
-    var h = rows[i].firstElementChild.offsetHeight + 1 + rows[i].querySelector('.svc-body').scrollHeight,
+    var d = rows[i],
+        h = d.firstElementChild.offsetHeight + 1 + d.querySelector('.svc-body').scrollHeight,
         free = studio.clientHeight - barH,
-        to = top - barH - Math.max(0, (free - h) / 2);   // a row taller than the room starts at its top
-    glideTo(to);
+        endY = barH + Math.max(0, (free - h) / 2),   // a row taller than the room starts at its top
+        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 1400;   // the fold's time in the CSS
+    cancelAnimationFrame(steering);
+    studio.style.scrollBehavior = 'auto';
+    (function frame(now) {
+      var t = Math.min(1, (now - t0) / DUR), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      studio.scrollTop += d.getBoundingClientRect().top - (startY + (endY - startY) * e);
+      if (t < 1) steering = requestAnimationFrame(frame);
+      else studio.style.scrollBehavior = '';
+    })(t0);
   }
   /* Pointing at a name sends a wave down the list: that name swells most,
      the ones beside it less and a beat later, the next ones less again; the
@@ -305,15 +323,17 @@
     });
   }
   rows.forEach(function (d, i) {
-    d.firstElementChild.addEventListener('mouseenter', function () { if (pointer.matches) wave(i); });
+    d.firstElementChild.addEventListener('mouseenter', function () { if (pointer.matches && !list.classList.contains('is-busy')) wave(i); });
   });
   document.querySelector('.svc-list').addEventListener('mouseleave', function () { wave(-1); });
 
   rows.forEach(function (d, i) {
     var head = d.firstElementChild;
     head.addEventListener('click', function (e) {
-      if (d.open) { e.preventDefault(); fold(d); return; }
+      if (d.open) { e.preventDefault(); hush(2000); fold(d); return; }   // the fold, then the glide back
       if (narrow.matches || calm) return;   // a phone: the CSS unfolds the row, and several can be open
+      hush(1600);
+      wave(-1);
       // one open at a time on a wide screen: the open one folds away while this one unfolds
       rows.forEach(function (r) { if (r !== d) fold(r); });
       // where the photo floats now, read before the row opens (it fades once open)
@@ -326,6 +346,7 @@
     d.addEventListener('toggle', function () {
       if (narrow.matches) return;
       var at = rows.findIndex(function (r) { return r.open; });   // -1: all closed
+      list.classList.toggle('is-open', at >= 0);
       if (d.open) {
         if (back === null) back = studio.scrollTop;
         centre(i);

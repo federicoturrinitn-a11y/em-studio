@@ -1289,6 +1289,16 @@ html:not(.js) #shuffle {
       transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+/* while a row is open, or the rows are still moving under the pointer, no
+   photo floats up beside a name and no other band darkens (main.js) */
+.svc.is-open .svc-float,
+.svc.is-busy .svc-float {
+  opacity: 0 !important;
+  transition: none !important;
+}
+.svc.is-busy details:not([open]) summary:hover {
+  background-color: transparent;
+}
 /* opened, the photo has moved into the row */
 .svc details[open] .svc-float {
   opacity: 0;
@@ -1352,6 +1362,27 @@ html:not(.js) #shuffle {
 /* closing folds the row back first (main.js holds it open until it has) */
 .svc details.is-closing .svc-fold {
   animation: svc-unfold 0.9s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+/* the fold can shrink the text to nothing but not its padding, which then
+   appeared at once on opening and vanished at once on closing (a jump of the
+   whole page): it grows and shrinks with the fold */
+.svc-body {
+  animation: svc-pad 1.4s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.svc details.is-closing .svc-body {
+  animation: svc-unpad 0.9s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+@keyframes svc-pad {
+  from {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+@keyframes svc-unpad {
+  to {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
 }
 /* the copy of the photo flying in over the row, and the photo itself hidden until it lands */
 .svc-ghost {
