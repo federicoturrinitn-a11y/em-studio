@@ -122,7 +122,8 @@
     active = v;
     if (!split || first) { show(v); land(false); return; }   // the opening reveals it
     // the page fades, the logo comes back to the middle, then goes back up on the new page
-    root.classList.remove('is-split', 'is-top', 'is-docked');
+    // (is-beside too: leaving the top of Home it would hold the logo where Home's heading was)
+    root.classList.remove('is-split', 'is-top', 'is-docked', 'is-beside');
     clearTimeout(swap);
     fall(dress(v));
     swap = setTimeout(function () {
@@ -143,7 +144,7 @@
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // a new tab: just follow the link
       e.preventDefault();
       clearTimeout(swap);
-      root.classList.remove('is-split', 'is-top', 'is-docked');
+      root.classList.remove('is-split', 'is-top', 'is-docked', 'is-beside');
       fall(['#ffffff', 'light']);   // the Lavori page is white, with the logo in navy
       try { sessionStorage.setItem('em-from', 'home'); } catch (err) {}
       setTimeout(function () { document.body.style.backgroundColor = '#ffffff'; location.href = a.href; }, calm ? 0 : FALL + 100);
@@ -475,10 +476,13 @@
     sz.l = (W - sz.cw) / 2; sz.t = (H - sz.ch) / 2;
     flip.style.cssText = 'left:' + sz.l + 'px;top:' + sz.t + 'px;width:' + sz.cw + 'px;height:' + sz.ch + 'px';
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
-    var menu = document.querySelector('.corner--tr').getBoundingClientRect(),
-        y = W < 820 ? menu.bottom + 34 : menu.top + menu.height / 2;
+    // where the statement's heading was: the logo, centred over the statement's lines
+    // (on a narrow screen the CSS keeps it docked top left instead)
+    var s = 0.64, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
+        logoH = mark.querySelector('img').offsetHeight * s,
+        y = text.offsetTop + first.offsetTop - 20 - logoH / 2;
     root.style.setProperty('--low-y', (y - H / 2) + 'px');
-    root.style.setProperty('--low-s', W <= 640 ? '0.5' : '0.198');   // as --dock-s in the CSS (a little larger on a phone, to read)
+    root.style.setProperty('--low-s', s);
   }
   // the first screen as it is once the opening is done
   function ready() {

@@ -15,6 +15,15 @@
 
   --pad: clamp(16px, 3.2vw, 46px);
 
+  /* type scale: three heading sizes (all weight 500), then text */
+  --fs-xl: clamp(2.2rem, 4.6vw, 4rem);       /* closing calls, Contatti */
+  --fs-l: clamp(1.7rem, 3.2vw, 2.75rem);     /* section headings */
+  --fs-m: clamp(1.1rem, 1.5vw, 1.35rem);     /* step titles */
+  --fs-lead: clamp(1.05rem, 1.25vw, 1.2rem); /* the line under a heading */
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
   /* logo height at full size (56vw wide, capped at 620px, like the landing's)
      and the scale it shrinks to at the top of the Studio page */
   --logo-h: min(11.8vw, 131px);
@@ -173,6 +182,18 @@ html.is-grown.is-top.is-beside .mark {
   transform: translateY(var(--low-y, 0px)) scale(var(--low-s, 1));
   transition-duration: 1s;
 }
+/* on a phone the logo never travels across: once the opening is done it sits
+   in the top left corner, where it stays as the page scrolls */
+@media (max-width: 819px) {
+  html.is-grown.is-beside .mark,
+  html.is-grown.is-top.is-beside .mark {
+    transform: translate(
+        calc(-50% + var(--pad) + var(--logo-w, 300px) * var(--dock-s) / 2),
+        calc(-50% + var(--pad) + var(--logo-h) * var(--dock-s) / 2)
+      )
+      scale(var(--dock-s));
+  }
+}
 html.is-beside .mark .part:first-child {
   transform: translateX(calc(-1 * var(--se, 0px)));
 }
@@ -267,7 +288,7 @@ html[data-tone="dark"] .corner em {
 .corner {
   position: fixed;
   z-index: 8;
-  font-size: 10px;
+  font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: 0.2em;
   color: var(--muted);
@@ -396,7 +417,7 @@ html.js .view.is-active {
 .eyebrow,
 .label {
   margin: 0 0 12px;
-  font-size: 9.5px;
+  font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -418,6 +439,14 @@ html.js .view.is-active {
   display: block;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* no scrollbar: it appeared only once the opening let the page scroll, and
+     narrowed the page so everything slid left; the wheel and touch still scroll */
+  scrollbar-width: none;
+}
+#studio::-webkit-scrollbar,
+#chi-siamo::-webkit-scrollbar,
+#contatti::-webkit-scrollbar {
+  display: none;
 }
 .scene--stack > .wrap {
   /* on the same left edge as the rest of Home */
@@ -466,7 +495,7 @@ html.js .view.is-active {
 }
 .hblock {
   width: clamp(200px, 20vw, 290px);
-  font-size: clamp(11.5px, 0.88vw, 13.5px);
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--body);
 }
@@ -491,14 +520,14 @@ html.js .view.is-active {
 .hblock .hblock-lead {
   max-width: 46ch;
   margin-top: clamp(16px, 2vw, 24px);
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-size: var(--fs-lead);
   line-height: 1.6;
 }
 .hblock .eyebrow {
   margin-bottom: 14px;
 }
 .hblock h3 {
-  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-size: var(--fs-m);
   font-weight: 500;
   color: var(--navy);
   margin: 0.5em 0 0.4em;
@@ -512,7 +541,7 @@ html.js .view.is-active {
   margin-top: clamp(90px, 14vh, 160px);
 }
 .flow .flow-title {
-  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-size: var(--fs-l);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -566,7 +595,7 @@ html:not(.js) .steps li::before {
 }
 .steps .n {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   opacity: 0;
   transform: translateX(-14px);
@@ -619,7 +648,7 @@ html.is-docked .hint {
   right: var(--pad);
   top: calc(100vh - var(--pad) - 1em);
   margin: 0;
-  font-size: 9.5px;
+  font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: 0.2em;
   color: var(--muted);
@@ -650,7 +679,7 @@ html.js .rv.rv-on {
 .intro p {
   margin: 0 0 18px;
   max-width: 44ch;
-  font-size: clamp(12px, 0.95vw, 14.5px);
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--body);
 }
@@ -687,7 +716,7 @@ html.js .rv.rv-on {
 }
 .count {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: 0.2em;
   color: var(--muted);
@@ -746,7 +775,7 @@ html.js .rv.rv-on {
   padding: clamp(40px, 6vw, 80px) var(--pad) clamp(80px, 10vw, 140px);
 }
 .wrap h2 {
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-size: var(--fs-l);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -759,7 +788,9 @@ html.js .rv.rv-on {
   margin-top: 0;
 }
 .statement {
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-size: var(--fs-l);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   max-width: 24ch;
   margin: 0;
@@ -818,7 +849,7 @@ html.js .rv.rv-on {
   border: 1px solid var(--pale);
   border-radius: 999px;
   padding: 0.35em 0.9em;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--navy);
 }
 
@@ -897,7 +928,7 @@ html:not(.js) #shuffle {
   color: var(--navy);
 }
 .people span {
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 
@@ -916,7 +947,7 @@ html:not(.js) #shuffle {
 }
 .card .k {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--fs-eyebrow);
   color: var(--muted);
 }
 
@@ -939,7 +970,7 @@ html:not(.js) #shuffle {
   color: var(--pale);
 }
 .contact h2 {
-  font-size: clamp(2.2rem, 5.4vw, 4.2rem);
+  font-size: var(--fs-xl);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.08;
@@ -955,7 +986,7 @@ html:not(.js) #shuffle {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   color: var(--pale);
 }
 .quote .full {
@@ -1036,7 +1067,7 @@ html:not(.js) #shuffle {
 }
 .legal {
   margin-top: 56px;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--pale);
 }
 .legal a,
@@ -1064,7 +1095,7 @@ html:not(.js) #shuffle {
 .form-note {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--pale);
 }
@@ -1415,7 +1446,7 @@ html:not(.js) #shuffle {
 .svc-cap small {
   display: block;
   margin-bottom: 8px;
-  font-size: 10px;
+  font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: 0.16em;
   opacity: 0.8;
@@ -1479,6 +1510,11 @@ html.on-contatti.is-top .bar {
 }
 .about h2 {
   max-width: 26ch;
+  font-size: var(--fs-l);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
 }
 .flow .flow-title + .intro-p {
   margin-top: calc(clamp(28px, 4vh, 48px) * -0.5);
@@ -1504,7 +1540,7 @@ html.on-contatti.is-top .bar {
     var(--text-x);
 }
 .home-end h2 {
-  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-size: var(--fs-xl);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -1669,6 +1705,13 @@ html.photos-in .hero::before {
 html.is-full .frame {
   clip-path: none;
 }
+/* once the card fills the screen, no white left under it to show at its edge while scrolling */
+html.is-full .intro.hero {
+  background: #091956;
+}
+html.is-full .hero::before {
+  display: none;
+}
 .frame .mark,
 html.is-grown .frame .mark {
   position: absolute;
@@ -1721,21 +1764,43 @@ html.is-text .hero-text {
   opacity: 1;
   transform: none;
 }
+/* room at the top of the text for the logo, which sits there until the first scroll (main.js) */
+@media (min-width: 820px) {
+  .hero-text {
+    top: calc(var(--pad) + 44px);   /* just under the menu: the logo is the text's first line now */
+    padding-top: calc(var(--logo-h) * var(--low-s, 0.64) + 20px);   /* the logo's size there: --low-s, from main.js */
+  }
+  .intro.hero {
+    --strip-h: min(33vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.35));   /* a little lower, to leave the text room */
+  }
+}
 .hero-text .statement {
   max-width: 22ch;
   margin: 0;
-  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-size: var(--fs-l);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.15;
   color: #fff;
 }
-.hero-text .hero-lead {
-  max-width: 46ch;
-  margin: clamp(12px, 1.6vw, 22px) 0 0;
-  font-size: clamp(0.85rem, 1vw, 1rem);
-  line-height: 1.6;
-  color: #d6dcf2;
+/* the slogan: three short lines, each rising in after the one before */
+.hero-text .slogan {
+  max-width: none;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.25;
+}
+.slogan span {
+  display: block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease calc(0.15s + var(--l) * 0.18s),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.15s + var(--l) * 0.18s);
+}
+html.is-text .slogan span,
+html:not(.js) .slogan span {
+  opacity: 1;
+  transform: none;
 }
 .hero-text .btn {
   margin-top: clamp(14px, 2.6vh, 28px);
@@ -1749,11 +1814,37 @@ html.is-text .hero-text {
   right: var(--pad);
   bottom: var(--pad);
   height: var(--strip-h);
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  --n: 5;   /* photos in view at once */
+  --w: calc((100vw - var(--pad) * 2 - var(--gap) * (var(--n) - 1)) / var(--n));
+}
+/* the row runs leftwards for ever: it holds the five twice, and moves by one set
+   (half the row plus the gap between the sets) before starting again */
+.strip-row {
+  display: flex;
   gap: var(--gap);
+  width: max-content;
+  height: 100%;
+  animation: strip-run 38s linear infinite;
+}
+.strip:hover .strip-row,
+.strip:focus-within .strip-row {
+  animation-play-state: paused;
+}
+@keyframes strip-run {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-row {
+    animation: none;
+  }
 }
 .strip a {
+  flex: 0 0 var(--w);
   position: relative;
   overflow: hidden;
   border-radius: 6px;
@@ -1789,15 +1880,42 @@ html.is-strip .strip a {
 .strip a:hover::after {
   background: transparent;
 }
+/* the project's name, up from the foot of the photo on hover */
+.strip a span {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 14px 12px;
+  background: linear-gradient(transparent, rgba(9, 25, 86, 0.85));
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.strip a:hover span,
+.strip a:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
 @media (max-width: 819px) {
   .intro.hero {
     --strip-h: min(28vh, calc((100vw - var(--pad) * 2 - 16px) / 3 * 1.45));
   }
   .strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --n: 3;
   }
-  .strip a:nth-child(n + 4) {
-    display: none;
+}
+/* no pointer to hover with: the names stay on */
+@media (hover: none) {
+  .strip a span {
+    opacity: 1;
+    transform: none;
   }
 }
 /* for screen readers and search engines only */
