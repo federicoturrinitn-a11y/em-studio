@@ -1844,10 +1844,6 @@ html:not(.js) .slogan span {
   height: 100%;
   animation: strip-run 38s linear infinite;
 }
-.strip:hover .strip-row,
-.strip:focus-within .strip-row {
-  animation-play-state: paused;
-}
 @keyframes strip-run {
   to {
     transform: translateX(calc(-50% - var(--gap) / 2));
