@@ -235,16 +235,14 @@
   /* ------------------------------------------ the services' examples -- */
 
   /* Each service has a project as its example. Pointing at a row brings its
-     photo up beside the name (CSS); opening the row moves that photo to its
-     place beside the text, and the row to the middle of the screen; closing
-     it takes the page back where it was before the first row was opened.
+     photo up beside the name (CSS); opening the row uncovers that photo beside
+     the text (CSS), and brings the row to the middle of the screen; closing
+     it folds it up where it is, the page standing still.
      On a phone none of this: rows open and close on their own (several can
      be open), so nothing moves under the finger. */
   var rows = [].slice.call(document.querySelectorAll('.svc details')),
       narrow = matchMedia('(max-width: 760px)'),   // as in the CSS: the services' phone layout
-      pointer = matchMedia('(hover: hover)'),
-      back = null;
-  function glideTo(top) { cancelAnimationFrame(steering); studio.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' }); }
+      pointer = matchMedia('(hover: hover)');
   /* While rows open, close and the page moves under a still pointer, the names
      slide under it one after another: their photos must not pop up, nor the
      wave run, until it has all come to rest (CSS: .svc.is-busy) */
@@ -308,7 +306,7 @@
   rows.forEach(function (d, i) {
     var head = d.firstElementChild;
     head.addEventListener('click', function (e) {
-      if (d.open) { e.preventDefault(); hush(1300); fold(d); return; }   // the fold, then the glide back
+      if (d.open) { e.preventDefault(); cancelAnimationFrame(steering); hush(800); fold(d); return; }
       if (narrow.matches || calm) return;   // a phone: the CSS unfolds the row, and several can be open
       hush(1000);
       wave(-1);
@@ -319,13 +317,7 @@
       if (narrow.matches) return;
       var at = rows.findIndex(function (r) { return r.open; });   // -1: all closed
       list.classList.toggle('is-open', at >= 0);
-      if (d.open) {
-        if (back === null) back = studio.scrollTop;
-        centre(i);
-      } else if (at < 0) {
-        if (back !== null) glideTo(back);
-        back = null;
-      }
+      if (d.open) centre(i);   // closing leaves the page where it is: the row folds up under its name
     });
   });
 
