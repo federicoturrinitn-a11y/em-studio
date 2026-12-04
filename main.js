@@ -254,34 +254,12 @@
     clearTimeout(busy);
     busy = setTimeout(function () { list.classList.remove('is-busy'); }, ms);
   }
-  /* The photo of an opened row starts where it floated beside the name and
-     flies to its place while the row unfolds. The row clips what is in it as
-     it grows, so the flight is a copy laid over the row, outside that clip; the
-     photo itself shows once the copy has landed. The copy is placed inside the
-     row, so it moves with it when the page glides or a row above folds away. */
-  function fly(d, from, tilt) {
-    var pic = d.querySelector('.svc-body .svc-pic'), box = d.getBoundingClientRect(), to = pic.getBoundingClientRect();
-    if (!from || !to.width) return;   // opened from the keyboard: nothing floating, the row just unfolds
-    var ghost = pic.cloneNode(true);
-    ghost.classList.add('svc-ghost');
-    ghost.removeAttribute('href');
-    ghost.style.cssText = 'position:absolute;margin:0;left:' + (to.left - box.left) + 'px;top:' + (to.top - box.top) +
-      'px;width:' + to.width + 'px;height:' + to.height + 'px';
-    d.appendChild(ghost);
-    d.classList.add('is-flying');
-    var go = ghost.animate([
-      { transform: 'translate(' + (from.x - to.left - to.width / 2) + 'px,' + (from.y - to.top - to.height / 2) + 'px) scale(' + from.w / to.width + ') rotate(' + tilt + ')' },
-      { transform: 'none' }
-    ], { duration: 1600, easing: 'cubic-bezier(0.45, 0, 0.15, 1)' });
-    go.onfinish = go.oncancel = function () { ghost.remove(); d.classList.remove('is-flying'); };
-    setTimeout(go.onfinish, 2000);   // a background tab can hold the animation: the photo must never stay hidden
-  }
   // a row folds back before it closes (on its own the browser would just cut it off)
   function fold(d) {
     if (!d.open || d.classList.contains('is-closing')) return;
     if (calm) { d.open = false; return; }
     d.classList.add('is-closing');
-    setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 900);   // the fold's time in the CSS
+    setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 500);   // the fold's time in the CSS
   }
   /* Bring the opened row to the middle of the screen while it unfolds. A smooth
      scroll to a target worked out in advance jerked: the row above folding away
@@ -294,11 +272,11 @@
         h = d.firstElementChild.offsetHeight + 1 + d.querySelector('.svc-body').scrollHeight,
         free = studio.clientHeight - barH,
         endY = barH + Math.max(0, (free - h) / 2),   // a row taller than the room starts at its top
-        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 1400;   // the fold's time in the CSS
+        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 750;   // the fold's time in the CSS
     cancelAnimationFrame(steering);
     studio.style.scrollBehavior = 'auto';
     (function frame(now) {
-      var t = Math.min(1, (now - t0) / DUR), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var t = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - t, 3);   // eases out, as the fold does
       studio.scrollTop += d.getBoundingClientRect().top - (startY + (endY - startY) * e);
       if (t < 1) steering = requestAnimationFrame(frame);
       else studio.style.scrollBehavior = '';
@@ -330,18 +308,12 @@
   rows.forEach(function (d, i) {
     var head = d.firstElementChild;
     head.addEventListener('click', function (e) {
-      if (d.open) { e.preventDefault(); hush(2000); fold(d); return; }   // the fold, then the glide back
+      if (d.open) { e.preventDefault(); hush(1300); fold(d); return; }   // the fold, then the glide back
       if (narrow.matches || calm) return;   // a phone: the CSS unfolds the row, and several can be open
-      hush(1600);
+      hush(1000);
       wave(-1);
       // one open at a time on a wide screen: the open one folds away while this one unfolds
       rows.forEach(function (r) { if (r !== d) fold(r); });
-      // where the photo floats now, read before the row opens (it fades once open)
-      var fl = head.querySelector('.svc-float'), r = fl.getBoundingClientRect(),
-          from = pointer.matches && head.matches(':hover') ? { x: r.left + r.width / 2, y: r.top + r.height / 2, w: fl.offsetWidth } : null,
-          tilt = getComputedStyle(fl).getPropertyValue('--tilt').trim() || '0deg';
-      // the browser opens the row after this click; the next frame, before it is drawn, starts the flight
-      requestAnimationFrame(function () { fly(d, from, tilt); });
     });
     d.addEventListener('toggle', function () {
       if (narrow.matches) return;
