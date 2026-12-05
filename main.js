@@ -171,7 +171,7 @@
      change colour as the edge passes under the bar, so they always match the
      page beneath them. */
   var SCENES = {          // page colour, tone of the type and logo
-    blue:  ['#091956', 'dark'],   // the first part: dark blue under the white of the photos (CSS .hero)
+    blue:  ['#d6e3fb', 'light'],   // the first screen: light blue, the logo and menu dark on it
     lilac: ['#ffffff', 'light'],   // straight to white after the blue of the first part
     navy:  ['#091956', 'dark'],
     sand:  ['#eee5dc', 'light'],
@@ -463,7 +463,7 @@
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
     // where the statement's heading was: the logo, centred over the statement's lines
     // (on a narrow screen the CSS keeps it docked top left instead)
-    var s = 0.64, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
+    var s = 0.56, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
         logoH = mark.querySelector('img').offsetHeight * s,
         y = text.offsetTop + first.offsetTop - 20 - logoH / 2;
     root.style.setProperty('--low-y', (y - H / 2) + 'px');

@@ -1200,6 +1200,10 @@ html:not(.js) #shuffle {
   /* leaving: the band goes a moment later; pointing (below): at once */
   transition: background-color 0.3s cubic-bezier(0.33, 1, 0.68, 1);
 }
+/* a thin line between one service and the next */
+.svc details + details {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
 .svc summary::-webkit-details-marker {
   display: none;
 }
@@ -1714,7 +1718,7 @@ html.photos-in .hero::before {
   inset: 0;
   z-index: 2;
   display: block;
-  background: #091956;
+  background: #d6e3fb;   /* light blue */
   clip-path: inset(50% 50% 50% 50% round 10px);
 }
 html.is-full .frame {
@@ -1722,7 +1726,7 @@ html.is-full .frame {
 }
 /* once the card fills the screen, no white left under it to show at its edge while scrolling */
 html.is-full .intro.hero {
-  background: #091956;
+  background: #d6e3fb;
 }
 html.is-full .hero::before {
   display: none;
@@ -1750,6 +1754,10 @@ html.is-grown .frame .mark {
 .frame .flip.is-done {
   display: none;   /* the last picture of the flipbook: the blue itself */
 }
+/* on that light blue the logo is dark again, as on the white: the copy over the card stops being white */
+.frame .flip.is-done ~ .mark.mark--light img {
+  filter: none !important;
+}
 /* the first screen's parts once the blue has filled it: the logo small at the
    top centre (main.js), the statement in the middle, the photos under it */
 .intro.hero {
@@ -1768,7 +1776,8 @@ html.is-grown .frame .mark {
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #fff;
+  color: #091956;
+  --navy: #091956;   /* dark text and button on the light blue */
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -1796,7 +1805,11 @@ html.is-text .hero-text {
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.15;
-  color: #fff;
+  color: #091956;
+}
+/* the slogan's last line in the lighter blue, as it was */
+.slogan span:nth-child(3) {
+  color: #334eac;
 }
 /* the slogan: three short lines, each rising in after the one before */
 .hero-text .slogan {
@@ -1819,6 +1832,11 @@ html:not(.js) .slogan span {
 }
 .hero-text .btn {
   margin-top: clamp(14px, 2.6vh, 28px);
+}
+.hero-text .btn:hover {
+  background: #091956;
+  border-color: #091956;
+  color: #fff;
 }
 /* the row of photos along the foot: they come up one after the other */
 .strip {
