@@ -459,6 +459,12 @@ html.js .view.is-active {
    scroll slides from right to left (main.js sets the height and offset) */
 .hscroll {
   position: relative;
+  /* under the first screen the blue turns gradually into the dark blue of the
+     services (main.js follows it with the bar), instead of meeting it at an edge */
+  background-image: linear-gradient(to bottom, transparent calc(100% - 40vh), #091956 calc(100% - 2px));
+}
+.hscroll .sticky {
+  padding-bottom: 40vh;   /* the room for that fade */
 }
 /* the first part reads straight down: the slogan fills the first screen,
    then "Cos'è EM Studio" and the flow follow one under the other, each

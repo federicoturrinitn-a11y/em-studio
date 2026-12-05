@@ -202,6 +202,11 @@
 
   var barC = '';
   function barColour(c) { if (c !== barC) { barC = c; bar.style.backgroundColor = c; } }
+  function hex(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t) {
+    a = hex(a); b = hex(b);
+    return 'rgba(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ',0.9)';
+  }
 
   // the logo and the menu wear the tone of the page under the bar; in Home's
   // opening they are dark, on the white, before the photos fill the screen
@@ -209,9 +214,13 @@
     if (active !== studio) return;
     var under = y + barH / 2, j = 1;
     for (; j < sceneEls.length && sceneTops[j] <= under; j++);
-    var sc = SCENES[sceneEls[j - 1].getAttribute('data-scene')];
-    barColour('');
-    setBase(sc[0]);
+    var cur = sceneEls[j - 1], sc = SCENES[cur.getAttribute('data-scene')], t = 0;
+    // under the first part's fade (CSS .hscroll, 40vh) the bar follows the colour beneath it
+    if (cur.id === 'hscroll' && j < sceneEls.length)
+      t = Math.min(1, Math.max(0, 1 - (sceneTops[j] - under) / (innerHeight * 0.4)));
+    var nx = t > 0 && SCENES[sceneEls[j].getAttribute('data-scene')][0];
+    barColour(t > 0 ? mix(sc[0], nx, t) : '');
+    setBase(nx || sc[0]);   // a fast scroll shows the page's base where it is not drawn yet
     setTone(entering ? 'light' : sc[1]);
   }
 
