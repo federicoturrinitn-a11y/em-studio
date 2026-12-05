@@ -171,7 +171,7 @@
      change colour as the edge passes under the bar, so they always match the
      page beneath them. */
   var SCENES = {          // page colour, tone of the type and logo
-    blue:  ['#d6e3fb', 'light'],   // the first screen: light blue, the logo and menu dark on it
+    blue:  ['#334eac', 'dark'],   // the first screen: Home's own blue, the logo and menu white on it
     lilac: ['#ffffff', 'light'],   // straight to white after the blue of the first part
     navy:  ['#091956', 'dark'],
     sand:  ['#eee5dc', 'light'],
