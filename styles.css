@@ -2178,3 +2178,130 @@ html.is-strip .feature {
     bottom: var(--pad);
   }
 }
+
+/* =========================================  HOME, FIRST SCREEN: TRIALS  ===== */
+/* B, centred: the text in the middle of the upper half, the work as a wide,
+   low frame across the foot */
+@media (min-width: 820px) {
+  html[data-hero="b"] .intro.hero .hero-text {
+    left: var(--pad);
+    right: var(--pad);
+    top: calc(var(--pad) * 2 + 56px);
+    bottom: auto;
+    width: auto;
+    text-align: center;
+  }
+  html[data-hero="b"] .hero-text .kicker {
+    margin-inline: auto;
+  }
+  html[data-hero="b"] .intro.hero .hero-text .slogan {
+    font-size: clamp(2rem, 3.6vw, 3.6rem);
+  }
+  html[data-hero="b"] .hero-actions {
+    justify-content: center;
+  }
+  html[data-hero="b"] .feature {
+    left: var(--pad);
+    right: var(--pad);
+    top: auto;
+    bottom: var(--pad);
+    width: auto;
+    height: 36vh;
+  }
+  html[data-hero="b"] .feature img {
+    object-position: 50% 35%;
+  }
+}
+/* C, split: the blue and the text on the left half, the work filling the
+   right half from edge to edge */
+@media (min-width: 820px) {
+  html[data-hero="c"] .intro.hero .hero-text {
+    left: var(--pad);
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: calc(50vw - var(--pad) * 2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  html[data-hero="c"] .intro.hero .hero-text .slogan {
+    font-size: clamp(2rem, 3.6vw, 3.8rem);
+  }
+  html[data-hero="c"] .feature {
+    left: 50%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html[data-hero="c"] .feature::before {
+    /* a shade at the top, so the menu over the photo stays readable */
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto 0;
+    height: 140px;
+    background: linear-gradient(rgba(9, 25, 86, 0.55), transparent);
+    pointer-events: none;
+  }
+}
+/* D, full screen: the work fills the whole first screen under a dark blue
+   veil, the text over it at the lower left (the clouds give way to the photo) */
+html[data-hero="d"] .feature {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-hero="d"] .feature::after {
+  background: linear-gradient(rgba(9, 25, 86, 0.55), rgba(9, 25, 86, 0.35) 35%, rgba(9, 25, 86, 0.75));
+}
+html[data-hero="d"] .feature-cap {
+  left: auto;
+  right: var(--pad);
+  bottom: calc(var(--pad) + 6vh);
+  width: min(30vw, 320px);
+  text-align: right;
+}
+html[data-hero="d"] .feature-count {
+  top: auto;
+  right: var(--pad);
+  bottom: calc(var(--pad) + 6vh + 52px);
+}
+html[data-hero="d"] .intro.hero .hero-text {
+  z-index: 4;
+  top: auto;
+  left: var(--pad);
+  right: auto;
+  bottom: calc(var(--pad) + 6vh);
+  width: min(62vw, 860px);
+}
+html[data-hero="d"] .sticky::before,
+html[data-hero="d"] .sticky::after {
+  display: none;
+}
+@media (max-width: 819px) {
+  html[data-hero="d"] .intro.hero .hero-text {
+    top: auto;
+    right: var(--pad);
+    width: auto;
+    bottom: calc(var(--pad) + 70px);
+  }
+  html[data-hero="d"] .feature-cap {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: var(--pad);
+    width: auto;
+    text-align: left;
+  }
+  html[data-hero="d"] .feature-count {
+    top: auto;
+    bottom: calc(var(--pad) + 4px);
+    right: var(--pad);
+  }
+}

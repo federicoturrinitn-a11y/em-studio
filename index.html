@@ -16,7 +16,7 @@
     <meta property="og:image" content="https://federicoturrinitn-a11y.github.io/em-studio/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- shortcut: the ?v= is bumped by hand so a browser never pairs a new page with old styles; a build step should stamp it if the site gets one -->
-    <link rel="stylesheet" href="styles.css?v=94" />
+    <link rel="stylesheet" href="styles.css?v=96" />
     <script src="main.js?v=70" defer></script>
   </head>
   <body>
@@ -33,6 +33,9 @@
      this flag, so without script the page renders as plain readable content. -->
     <script>
       document.documentElement.classList.add("js");
+      // shortcut: ?hero=b|c|d shows one of the first screen's trial layouts; drop it once one is chosen
+      var hv = /[?&]hero=([bcd])/.exec(location.search);
+      if (hv) document.documentElement.setAttribute("data-hero", hv[1]);
       // back from Lavori, the first paint is already the colour its curtain left on screen
       try {
         if (sessionStorage.getItem("em-from") === "lavori") {
