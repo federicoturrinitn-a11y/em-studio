@@ -2032,7 +2032,7 @@ html.is-strip .strip a {
 }
 .hero-text .kicker {
   max-width: none;
-  margin: 0 0 18px;
+  margin: 0 0 clamp(10px, 2.2vh, 18px);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -2040,7 +2040,7 @@ html.is-strip .strip a {
   color: #dbe2f5;   /* 5:1 on the blue */
 }
 .intro.hero .hero-text .slogan {
-  font-size: clamp(2rem, 4vw, 3.9rem);
+  font-size: clamp(1.6rem, min(4vw, 6.2vh), 3.9rem);   /* by the height too: a short window keeps the text above the row */
   white-space: normal;
 }
 .hero-text .hero-lead {
@@ -2056,7 +2056,7 @@ html.is-strip .strip a {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 28px;
-  margin-top: 28px;
+  margin-top: clamp(14px, 3.4vh, 28px);
 }
 .hero-actions .btn {
   margin: 0;
@@ -2104,7 +2104,7 @@ html[data-hero="b"] .hero-actions {
 /* C, one large heading: the slogan as big as the width allows, across the
    screen, the actions small beside its last line */
 html[data-hero="c"] .intro.hero .hero-text .slogan {
-  font-size: clamp(2.2rem, 6.4vw, 6.6rem);
+  font-size: clamp(1.8rem, min(6.4vw, 8.6vh), 6.6rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 0.98;
@@ -2113,7 +2113,18 @@ html[data-hero="c"] .intro.hero {
   --strip-h: min(26vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));   /* a lower row, to give the heading room */
 }
 html[data-hero="c"] .hero-actions {
-  margin-top: 24px;
+  margin-top: clamp(14px, 3vh, 24px);
+}
+
+/* a short window (a laptop with the browser's bars): a lower row of photos,
+   so the text above it keeps its room */
+@media (min-width: 820px) and (max-height: 820px) {
+  .intro.hero {
+    --strip-h: min(30vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.35));
+  }
+  html[data-hero="c"] .intro.hero {
+    --strip-h: min(24vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));
+  }
 }
 
 /* D, two columns: the slogan on the left; on the right, at its foot, a line
