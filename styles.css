@@ -1539,9 +1539,6 @@ html.on-contatti.is-top .bar {
   margin-top: clamp(90px, 14vh, 160px);
 }
 
-#chi-siamo .home-end {
-  background: #091956;
-}
 /* the end of Home: where to go next */
 .home-end {
   box-sizing: border-box;
@@ -2015,10 +2012,14 @@ html.is-strip .strip a {
   margin-top: clamp(24px, 3vw, 36px);
 }
 
-/* =========================================  HOME, FIRST SCREEN: OPTIONS  ===== */
-/* All four keep the running row of photos at the foot (.strip, above). The
-   text sits in the room between the menu and the row; ?hero=b|c|d in the
-   address picks the option (index.html), none means A. */
+/* =========================================  HOME, FIRST SCREEN  ===== */
+/* Between the menu and the running row of photos at the foot (.strip, above):
+   the kicker, the slogan as large as the screen allows, and the two actions,
+   on the left edge. Type and gaps follow the height too, so on a short window
+   the text stays above the row. */
+.intro.hero {
+  --strip-h: min(26vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));
+}
 .intro.hero .hero-text {
   top: calc(var(--pad) * 2 + 40px);
   bottom: calc(var(--pad) + var(--strip-h) + 4vh);
@@ -2029,6 +2030,8 @@ html.is-strip .strip a {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+  text-align: left;
 }
 .hero-text .kicker {
   max-width: none;
@@ -2040,23 +2043,18 @@ html.is-strip .strip a {
   color: #dbe2f5;   /* 5:1 on the blue */
 }
 .intro.hero .hero-text .slogan {
-  font-size: clamp(1.6rem, min(4vw, 6.2vh), 3.9rem);   /* by the height too: a short window keeps the text above the row */
+  font-size: clamp(1.8rem, min(6.4vw, 8.6vh), 6.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
   white-space: normal;
-}
-.hero-text .hero-lead {
-  display: none;   /* only option D has room for it */
-  max-width: 40ch;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #dbe2f5;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 28px;
-  margin-top: clamp(14px, 3.4vh, 28px);
+  margin-top: clamp(14px, 3vh, 24px);
 }
 .hero-actions .btn {
   margin: 0;
@@ -2084,90 +2082,15 @@ html.is-strip .strip a {
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
-
-/* A, aligned left: the kicker, the slogan and the two actions stacked on the
-   left edge, the room on the right left to the blue and its clouds */
-.intro.hero .hero-text {
-  align-items: flex-start;
-  text-align: left;
-}
-
-/* B, centred: the same stack in the middle */
-html[data-hero="b"] .intro.hero .hero-text {
-  align-items: center;
-  text-align: center;
-}
-html[data-hero="b"] .hero-actions {
-  justify-content: center;
-}
-
-/* C, one large heading: the slogan as big as the width allows, across the
-   screen, the actions small beside its last line */
-html[data-hero="c"] .intro.hero .hero-text .slogan {
-  font-size: clamp(1.8rem, min(6.4vw, 8.6vh), 6.6rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-}
-html[data-hero="c"] .intro.hero {
-  --strip-h: min(26vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));   /* a lower row, to give the heading room */
-}
-html[data-hero="c"] .hero-actions {
-  margin-top: clamp(14px, 3vh, 24px);
-}
-
-/* a short window (a laptop with the browser's bars): a lower row of photos,
-   so the text above it keeps its room */
+/* a short window (a laptop with the browser's bars): a lower row of photos */
 @media (min-width: 820px) and (max-height: 820px) {
   .intro.hero {
-    --strip-h: min(30vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.35));
-  }
-  html[data-hero="c"] .intro.hero {
     --strip-h: min(24vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));
   }
 }
-
-/* D, two columns: the slogan on the left; on the right, at its foot, a line
-   on what the studio is and the actions; a thin rule over the row of photos */
-@media (min-width: 820px) {
-  html[data-hero="d"] .intro.hero .hero-text {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    grid-template-areas: "kicker kicker" "slogan lead" "slogan actions";
-    grid-template-rows: auto 1fr auto;
-    column-gap: clamp(32px, 5vw, 96px);
-    align-content: end;
-    padding-bottom: 3vh;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  }
-  html[data-hero="d"] .hero-text .kicker {
-    grid-area: kicker;
-    align-self: start;
-  }
-  html[data-hero="d"] .hero-text .slogan {
-    grid-area: slogan;
-    align-self: end;
-  }
-  html[data-hero="d"] .hero-text .hero-lead {
-    display: block;
-    grid-area: lead;
-    align-self: end;
-  }
-  html[data-hero="d"] .hero-actions {
-    grid-area: actions;
-    margin-top: 20px;
-  }
-}
-
-/* a phone: every option reads the same, the stack on the left above the row */
 @media (max-width: 819px) {
-  .intro.hero .hero-text,
-  html[data-hero="b"] .intro.hero .hero-text {
-    align-items: flex-start;
-    text-align: left;
-  }
-  html[data-hero="b"] .hero-actions {
-    justify-content: flex-start;
+  .intro.hero {
+    --strip-h: min(28vh, calc((100vw - var(--pad) * 2 - 16px) / 3 * 1.45));
   }
   .hero-text .kicker {
     margin-bottom: 12px;
@@ -2176,4 +2099,41 @@ html[data-hero="c"] .hero-actions {
   .hero-actions {
     margin-top: 20px;
   }
+}
+
+/* =========================================  FOOTERS  ===== */
+/* Every page ends on Home's blue, under three overlapping waves: light blue at
+   the back, sky blue, then the footer's own blue in front. The waves stand on
+   the footer's top edge, over whatever colour the page has above. */
+.home-end,
+.site-foot {
+  --wave-h: clamp(56px, 8vw, 120px);
+  position: relative;
+  margin-top: var(--wave-h);
+  background: #334eac;
+  color: #fff;
+}
+.home-end::before,
+.site-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);   /* 1px into the footer: no hairline between wave and blue */
+  height: var(--wave-h);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1f7' d='M0 70C180 20 360 20 540 55S900 110 1080 70 1350 20 1440 45V140H0Z'/%3E%3Cpath fill='%235783e4' d='M0 95C200 55 400 60 620 90S1000 130 1220 95 1400 70 1440 80V140H0Z'/%3E%3Cpath fill='%23334eac' d='M0 118C240 95 460 100 720 118S1180 138 1440 112V140H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* Contatti: the details in a band across the page's foot */
+#contatti {
+  padding-bottom: 0;
+}
+.site-foot {
+  margin-left: calc(var(--pad) * -1);
+  margin-right: calc(var(--pad) * -1);
+  margin-top: calc(var(--wave-h) + clamp(56px, 8vh, 96px));
+  padding: clamp(28px, 5vh, 48px) var(--pad) clamp(28px, 5vh, 48px) var(--text-x);
+}
+.site-foot .legal {
+  margin: 0;
 }

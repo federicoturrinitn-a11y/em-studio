@@ -16,7 +16,7 @@
     <meta property="og:image" content="https://federicoturrinitn-a11y.github.io/em-studio/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- shortcut: the ?v= is bumped by hand so a browser never pairs a new page with old styles; a build step should stamp it if the site gets one -->
-    <link rel="stylesheet" href="styles.css?v=98" />
+    <link rel="stylesheet" href="styles.css?v=99" />
     <script src="main.js?v=71" defer></script>
   </head>
   <body>
@@ -33,9 +33,6 @@
      this flag, so without script the page renders as plain readable content. -->
     <script>
       document.documentElement.classList.add("js");
-      // shortcut: ?hero=b|c|d shows one of the first screen's trial layouts; drop it once one is chosen
-      var hv = /[?&]hero=([bcd])/.exec(location.search);
-      if (hv) document.documentElement.setAttribute("data-hero", hv[1]);
       // back from Lavori, the first paint is already the colour its curtain left on screen
       try {
         if (sessionStorage.getItem("em-from") === "lavori") {
@@ -102,18 +99,13 @@
                   <img src="img/horizon-1.jpg" alt="" />
                 </span>
               </span>
-              <!-- what the studio is, and the one way on (where it sits depends on
-                   the option: ?hero=b|c|d in the address, CSS below) -->
+              <!-- what the studio is, the slogan as large as the screen allows, and the one way on -->
               <div class="hero-text">
                 <p class="kicker">Comunicazione e marketing · Lago di Garda</p>
                 <p class="statement slogan">
                   <span style="--l: 0"><span>Creative thinking.</span></span>
                   <span style="--l: 1"><span>The right people.</span></span>
                   <span style="--l: 2"><span>A project built around you.</span></span>
-                </p>
-                <p class="hero-lead">
-                  EM Studio è uno spazio creativo in continua evoluzione, dove idee,
-                  competenze e punti di vista diversi si incontrano.
                 </p>
                 <div class="hero-actions">
                   <a class="btn" href="lavori.html">Scopri i lavori</a>
@@ -185,7 +177,7 @@
           </div>
         </div>
         <!-- the end of Home: where to go from here -->
-        <div class="home-end">
+        <div class="home-end" data-scene="blue">
           <p class="eyebrow">E adesso?</p>
           <h2>Raccontaci il tuo progetto.</h2>
           <div class="links">
@@ -403,8 +395,10 @@
             <li><a href="https://www.instagram.com/emstudio.social/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>@emstudio.social</a></li>
           </ul>
           </div>
-          <p class="legal">© 2026 EM STUDIO di Emily Santacatterina · P.IVA 02788530224 · <a href="privacy.html">Privacy e cookie</a></p>
         </div>
+        <footer class="site-foot">
+          <p class="legal">© 2026 EM STUDIO di Emily Santacatterina · P.IVA 02788530224 · <a href="privacy.html">Privacy e cookie</a></p>
+        </footer>
       </section>
     </main>
   </body>
