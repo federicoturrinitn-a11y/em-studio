@@ -234,8 +234,6 @@
 
   function scrolled() {
     var y = studio.scrollTop, home = split && active === studio;
-    // at the very top of Home the logo parts around the phone; the first scroll docks it top left, over the bar
-    if (!entering) root.classList.toggle('is-beside', home && y <= 8);
     atmosphere(y);
     root.classList.toggle('is-docked', home && y > 8);
   }
@@ -481,7 +479,7 @@
   // the first screen as it is once the opening is done
   function ready() {
     measure();
-    root.classList.add('is-full', 'is-beside', 'is-text', 'is-strip', 'photos-in');
+    root.classList.add('is-full', 'is-text', 'is-strip', 'photos-in');
     frame.style.clipPath = '';
     flip.classList.add('is-done');
   }
@@ -518,9 +516,9 @@
       widen.onfinish = function () { frame.style.clipPath = ''; root.classList.add('is-full'); widen.cancel(); };
       return later(1150);
     })
-    // the logo goes small to the top centre; then the statement and the photos come up
+    // the logo goes small to the top left corner, where it stays; then the statement and the photos come up
     .then(function () {
-      root.classList.add('is-beside');
+      settle(studio);
       return later(650);
     })
     .then(function () {

@@ -1840,16 +1840,6 @@ html.is-text .hero-text {
   opacity: 1;
   transform: none;
 }
-/* room at the top of the text for the logo, which sits there until the first scroll (main.js) */
-@media (min-width: 820px) {
-  .hero-text {
-    top: calc(var(--pad) + 44px);   /* just under the menu: the logo is the text's first line now */
-    padding-top: calc(var(--logo-h) * var(--low-s, 0.64) + 24px);   /* the logo's size there: --low-s, from main.js */
-  }
-  .intro.hero {
-    --strip-h: min(33vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.35));   /* a little lower, to leave the text room */
-  }
-}
 .hero-text .statement {
   max-width: 22ch;
   margin: 0;
