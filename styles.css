@@ -1732,37 +1732,48 @@ html.is-full .frame {
   clip-path: none;
 }
 /* the clouds of the first version: soft patches of light drifting over the
-   blue, two layers larger than the screen (their edges never show), each on its
-   own slow loop; they only slide, so they cost almost nothing, and they stop
-   while the first screen is scrolled away (main.js .is-away) */
-.frame::before,
-.frame::after {
+   blue, two layers larger than the first part (their edges never show), each on
+   its own slow loop; they only slide, so they cost almost nothing, and they stop
+   while the first part is scrolled away (main.js .is-away). They lie under the
+   whole first part, its fade into the dark blue included, and thin out across
+   that fade: ending at the first screen's edge, they showed it as a line. */
+.sticky::before,
+.sticky::after {
   content: "";
   position: absolute;
   inset: -20%;
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.6s ease;
   will-change: transform;
+  /* the layer's bottom edge is the first part's, at 85.7% of its own height (1.2 / 1.4) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(85.7% - 40vh), transparent calc(85.7% - 4vh));
+  mask-image: linear-gradient(to bottom, #000 calc(85.7% - 40vh), transparent calc(85.7% - 4vh));
 }
-.frame::before {
+/* once the blue fills the first screen it is see-through: the clouds and the fade show under it */
+html.is-full .frame,
+html.is-full .intro.hero {
+  background: transparent;
+}
+.sticky::before {
   background:
     radial-gradient(30% 37% at 21% 33%, rgba(160, 190, 255, 0.6), transparent 70%),
     radial-gradient(25% 32% at 73% 73%, rgba(200, 220, 255, 0.45), transparent 70%);
   animation: glow-a 11s ease-in-out infinite alternate;
 }
-.frame::after {
+.sticky::after {
   background:
     radial-gradient(27% 34% at 67% 21%, rgba(130, 170, 255, 0.55), transparent 70%),
     radial-gradient(23% 30% at 27% 79%, rgba(185, 205, 255, 0.45), transparent 70%);
   animation: glow-b 14s ease-in-out infinite alternate;
 }
-html.is-full .frame::before,
-html.is-full .frame::after {
+html.is-full .sticky::before,
+html.is-full .sticky::after {
   opacity: 1;
 }
-.sticky.is-away .frame::before,
-.sticky.is-away .frame::after {
+.sticky.is-away::before,
+.sticky.is-away::after {
   animation-play-state: paused;
 }
 @keyframes glow-a {
@@ -1776,15 +1787,12 @@ html.is-full .frame::after {
   100% { transform: translate(5%, -10%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .frame::before,
-  .frame::after {
+  .sticky::before,
+  .sticky::after {
     animation: none;
   }
 }
 /* once the card fills the screen, no white left under it to show at its edge while scrolling */
-html.is-full .intro.hero {
-  background: #334eac;
-}
 html.is-full .hero::before {
   display: none;
 }
