@@ -470,11 +470,13 @@
     sz.l = (W - sz.cw) / 2; sz.t = (H - sz.ch) / 2;
     flip.style.cssText = 'left:' + sz.l + 'px;top:' + sz.t + 'px;width:' + sz.cw + 'px;height:' + sz.ch + 'px';
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
-    // the logo, at full size, in the middle of the blue between the menu and the photos
+    // the logo, larger than full size, a little below the middle of the blue between
+    // the menu and the photos; never wider than the screen allows
     var menu = document.querySelector('.corner--tr').getBoundingClientRect(),
-        y = (menu.bottom + strip.offsetTop) / 2;
+        y = menu.bottom + (strip.offsetTop - menu.bottom) * 0.58,
+        s = Math.min(1.35, (W * 0.9) / (parts[0].offsetWidth + parts[1].offsetWidth));
     root.style.setProperty('--low-y', (y - H / 2) + 'px');
-    root.style.setProperty('--low-s', 1);
+    root.style.setProperty('--low-s', s);
   }
   // the first screen as it is once the opening is done
   function ready() {
