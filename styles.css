@@ -1732,9 +1732,11 @@ html.is-full .frame {
   opacity: 0;
   transition: opacity 1.6s ease;
   will-change: transform;
-  /* the layer's bottom edge is the first part's, at 85.7% of its own height (1.2 / 1.4) */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(85.7% - 40vh), transparent calc(85.7% - 4vh));
-  mask-image: linear-gradient(to bottom, #000 calc(85.7% - 40vh), transparent calc(85.7% - 4vh));
+  /* the layer's bottom edge is the first part's, at 85.7% of its own height (1.2 / 1.4);
+     the clouds thin out over the first screen's lower half and are gone before
+     the blue starts turning dark (the last 40vh) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(85.7% - 82vh), transparent calc(85.7% - 42vh));
+  mask-image: linear-gradient(to bottom, #000 calc(85.7% - 82vh), transparent calc(85.7% - 42vh));
 }
 /* once the blue fills the first screen it is see-through: the clouds and the fade show under it */
 html.is-full .frame,
