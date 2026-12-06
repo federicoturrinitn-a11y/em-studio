@@ -16,8 +16,8 @@
     <meta property="og:image" content="https://federicoturrinitn-a11y.github.io/em-studio/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- shortcut: the ?v= is bumped by hand so a browser never pairs a new page with old styles; a build step should stamp it if the site gets one -->
-    <link rel="stylesheet" href="styles.css?v=92" />
-    <script src="main.js?v=69" defer></script>
+    <link rel="stylesheet" href="styles.css?v=94" />
+    <script src="main.js?v=70" defer></script>
   </head>
   <body>
     <!-- the font loads without holding up the first paint: until it arrives the page shows
@@ -99,22 +99,29 @@
                   <img src="img/horizon-1.jpg" alt="" />
                 </span>
               </span>
-              <!-- along the foot, five of our projects, picked for colours that sit with the blue;
-                   the row runs on its own, twice over so it loops without a jump, never stopping -->
-              <div class="strip">
-                <div class="strip-row">
-                  <a href="lavori.html" style="--i: 0"><img src="img/gp-servizi-1.jpg" alt="" /><span>G&amp;P Servizi</span></a>
-                  <a href="lavori.html" style="--i: 1"><img src="img/dolce-riva-3.jpg" alt="" /><span>Dolce Riva Night</span></a>
-                  <a href="lavori.html" style="--i: 2"><img src="img/calzature-dro-1.jpg" alt="" /><span>Calzature Dro</span></a>
-                  <a href="lavori.html" style="--i: 3"><img src="img/sweet-retreat-1.jpg" alt="" /><span>Sweet Retreat</span></a>
-                  <a href="lavori.html" style="--i: 4"><img src="img/desiree-corona-3.jpg" alt="" /><span>Desiree Corona</span></a>
-                  <a href="lavori.html" style="--i: 5" aria-hidden="true" tabindex="-1"><img src="img/gp-servizi-1.jpg" alt="" /><span>G&amp;P Servizi</span></a>
-                  <a href="lavori.html" style="--i: 6" aria-hidden="true" tabindex="-1"><img src="img/dolce-riva-3.jpg" alt="" /><span>Dolce Riva Night</span></a>
-                  <a href="lavori.html" style="--i: 7" aria-hidden="true" tabindex="-1"><img src="img/calzature-dro-1.jpg" alt="" /><span>Calzature Dro</span></a>
-                  <a href="lavori.html" style="--i: 8" aria-hidden="true" tabindex="-1"><img src="img/sweet-retreat-1.jpg" alt="" /><span>Sweet Retreat</span></a>
-                  <a href="lavori.html" style="--i: 9" aria-hidden="true" tabindex="-1"><img src="img/desiree-corona-3.jpg" alt="" /><span>Desiree Corona</span></a>
+              <!-- on the left what the studio is, and the one way on; on the right our
+                   work, one project at a time, large and named (main.js turns them) -->
+              <div class="hero-text">
+                <p class="kicker">Comunicazione e marketing · Lago di Garda</p>
+                <p class="statement slogan">
+                  <span style="--l: 0"><span>Creative thinking.</span></span>
+                  <span style="--l: 1"><span>The right people.</span></span>
+                  <span style="--l: 2"><span>A project built around you.</span></span>
+                </p>
+                <div class="hero-actions">
+                  <a class="btn" href="lavori.html">Scopri i lavori</a>
+                  <a class="hero-link" href="#contatti">Parliamo del tuo progetto →</a>
                 </div>
               </div>
+              <a class="feature" href="lavori.html" aria-label="I nostri lavori">
+                <img src="img/horizon-1.jpg" alt="" data-name="Horizon Music Festival" data-kind="Organizzazione eventi" />
+                <img src="img/calzature-dro-1.jpg" alt="" data-name="Calzature Dro" data-kind="Catena di negozi di scarpe" />
+                <img src="img/gp-servizi-1.jpg" alt="" data-name="G&amp;P Servizi" data-kind="Azienda sicurezza lavoro" />
+                <img src="img/la-lavagna-2.jpg" alt="" data-name="La Lavagna" data-kind="Pizzeria e laboratorio artigianale" />
+                <img src="img/desiree-corona-1.jpg" alt="" data-name="Desiree Corona" data-kind="Centro estetico" />
+                <span class="feature-cap"></span>
+                <span class="feature-count"></span>
+              </a>
               <h1 class="vh">EM Studio — Comunicazione e marketing</h1>
             </div>
           </div>

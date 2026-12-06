@@ -234,8 +234,6 @@
 
   function scrolled() {
     var y = studio.scrollTop, home = split && active === studio;
-    // at the very top of Home the logo sits large in the middle; the first scroll docks it top left, over the bar
-    if (!entering) root.classList.toggle('is-beside', home && y <= 8);
     atmosphere(y);
     root.classList.toggle('is-docked', home && y > 8);
   }
@@ -451,7 +449,9 @@
      one takes over in the same place once the opening is done. */
   var frame = document.querySelector('.frame'),
       flip = frame.querySelector('.flip'),
-      strip = document.querySelector('.strip'),
+      feature = document.querySelector('.feature'),
+      shots = [].slice.call(feature.querySelectorAll('img')),
+      showing = 0, turning = 0,
       hero = document.querySelector('.hero'),
       sz = {};
   [['mark--ink', hero], ['mark--light', frame]].forEach(function (c) {
@@ -470,18 +470,19 @@
     sz.l = (W - sz.cw) / 2; sz.t = (H - sz.ch) / 2;
     flip.style.cssText = 'left:' + sz.l + 'px;top:' + sz.t + 'px;width:' + sz.cw + 'px;height:' + sz.ch + 'px';
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
-    // the logo, larger than full size, a little below the middle of the blue between
-    // the menu and the photos; never wider than the screen allows
-    var menu = document.querySelector('.corner--tr').getBoundingClientRect(),
-        y = menu.bottom + (strip.offsetTop - menu.bottom) * 0.58,
-        s = Math.min(1.35, (W * 0.9) / (parts[0].offsetWidth + parts[1].offsetWidth));
-    root.style.setProperty('--low-y', (y - H / 2) + 'px');
-    root.style.setProperty('--low-s', s);
+  }
+  // our work on the right of the first screen, one project at a time, with its name
+  function turn() {
+    shots.forEach(function (im, i) { im.classList.toggle('on', i === showing); });
+    feature.querySelector('.feature-cap').innerHTML = '<b>' + shots[showing].getAttribute('data-name') + '</b>' + shots[showing].getAttribute('data-kind');
+    feature.querySelector('.feature-count').textContent = ('0' + (showing + 1)).slice(-2) + ' / ' + ('0' + shots.length).slice(-2);
   }
   // the first screen as it is once the opening is done
   function ready() {
     measure();
-    root.classList.add('is-full', 'is-beside', 'is-strip', 'photos-in');
+    root.classList.add('is-full', 'is-text', 'is-strip', 'photos-in');
+    turn();
+    if (!turning && !calm) turning = setInterval(function () { showing = (showing + 1) % shots.length; turn(); }, 4500);
     frame.style.clipPath = '';
     flip.classList.add('is-done');
   }
@@ -518,9 +519,9 @@
       widen.onfinish = function () { frame.style.clipPath = ''; root.classList.add('is-full'); widen.cancel(); };
       return later(1150);
     })
-    // the logo settles large in the middle of the blue; then the photos come up
+    // the logo goes small to the top left corner, as the page's header; then the text and the work come in
     .then(function () {
-      root.classList.add('is-beside');
+      settle(studio);
       return later(650);
     })
     .then(function () {
