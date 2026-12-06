@@ -2015,23 +2015,24 @@ html.is-strip .strip a {
   margin-top: clamp(24px, 3vw, 36px);
 }
 
-/* =========================================  HOME, FIRST SCREEN: EDITORIAL  ===== */
-/* The text at the lower left (kicker, the slogan as the heading, one filled
-   button and a quieter link), our work on the right, one project at a time.
-   These come after the older first-screen rules and set the layout anew. */
+/* =========================================  HOME, FIRST SCREEN: OPTIONS  ===== */
+/* All four keep the running row of photos at the foot (.strip, above). The
+   text sits in the room between the menu and the row; ?hero=b|c|d in the
+   address picks the option (index.html), none means A. */
 .intro.hero .hero-text {
-  top: auto;
-  right: auto;
+  top: calc(var(--pad) * 2 + 40px);
+  bottom: calc(var(--pad) + var(--strip-h) + 4vh);
   left: var(--pad);
-  bottom: calc(var(--pad) + 6vh);
-  width: min(58vw, 820px);
+  right: var(--pad);
+  width: auto;
   padding: 0;
-  display: block;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .hero-text .kicker {
-  max-width: none;   /* not the 44ch of the first part's paragraphs: one line */
-  margin: 0 0 20px;
+  max-width: none;
+  margin: 0 0 18px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -2039,15 +2040,23 @@ html.is-strip .strip a {
   color: #dbe2f5;   /* 5:1 on the blue */
 }
 .intro.hero .hero-text .slogan {
-  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
+  font-size: clamp(2rem, 4vw, 3.9rem);
   white-space: normal;
+}
+.hero-text .hero-lead {
+  display: none;   /* only option D has room for it */
+  max-width: 40ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #dbe2f5;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
-  margin-top: 32px;
+  gap: 12px 28px;
+  margin-top: 28px;
 }
 .hero-actions .btn {
   margin: 0;
@@ -2066,7 +2075,7 @@ html.is-strip .strip a {
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .hero-link:hover {
   opacity: 0.8;
@@ -2075,233 +2084,85 @@ html.is-strip .strip a {
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
-/* the work: an upright frame on the right, the photos crossfading in it */
-.feature {
-  position: absolute;
-  z-index: 3;
-  right: var(--pad);
-  top: calc(var(--pad) * 2 + 56px);
-  bottom: calc(var(--pad) + 6vh);
-  width: min(32vw, 460px);
-  overflow: hidden;
-  border-radius: 14px;
-  background: #283f93;
-  color: #fff;
-  text-decoration: none;
-  box-shadow: 0 30px 60px rgba(9, 25, 86, 0.35);
-  opacity: 0;
-  transform: translateY(32px);
-  transition:
-    opacity 0.9s ease 0.2s,
-    transform 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.2s;
+
+/* A, aligned left: the kicker, the slogan and the two actions stacked on the
+   left edge, the room on the right left to the blue and its clouds */
+.intro.hero .hero-text {
+  align-items: flex-start;
+  text-align: left;
 }
-html.is-strip .feature {
-  opacity: 1;
-  transform: none;
+
+/* B, centred: the same stack in the middle */
+html[data-hero="b"] .intro.hero .hero-text {
+  align-items: center;
+  text-align: center;
 }
-.feature img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.06);
-  transition:
-    opacity 1s ease,
-    transform 6s linear;
+html[data-hero="b"] .hero-actions {
+  justify-content: center;
 }
-.feature img.on {
-  opacity: 1;
-  transform: none;
-}
-.feature::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 55%, rgba(9, 25, 86, 0.8));
-  pointer-events: none;
-}
-.feature-cap {
-  position: absolute;
-  z-index: 1;
-  left: 20px;
-  right: 20px;
-  bottom: 18px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #dbe2f5;
-}
-.feature-cap b {
-  display: block;
-  font-size: 16px;
+
+/* C, one large heading: the slogan as big as the width allows, across the
+   screen, the actions small beside its last line */
+html[data-hero="c"] .intro.hero .hero-text .slogan {
+  font-size: clamp(2.2rem, 6.4vw, 6.6rem);
   font-weight: 600;
-  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
 }
-.feature-count {
-  position: absolute;
-  z-index: 1;
-  top: 16px;
-  right: 18px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+html[data-hero="c"] .intro.hero {
+  --strip-h: min(26vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));   /* a lower row, to give the heading room */
 }
-@media (prefers-reduced-motion: reduce) {
-  .feature img {
-    transition: none;
-    transform: none;
-  }
+html[data-hero="c"] .hero-actions {
+  margin-top: 24px;
 }
-/* a phone, and narrow windows: the text first, the work under it */
-@media (max-width: 819px) {
-  .intro.hero .hero-text {
-    top: calc(var(--pad) * 2 + 40px);
-    bottom: auto;
-    right: var(--pad);
-    width: auto;
+
+/* D, two columns: the slogan on the left; on the right, at its foot, a line
+   on what the studio is and the actions; a thin rule over the row of photos */
+@media (min-width: 820px) {
+  html[data-hero="d"] .intro.hero .hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "kicker kicker" "slogan lead" "slogan actions";
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(32px, 5vw, 96px);
+    align-content: end;
+    padding-bottom: 3vh;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   }
-  .hero-text .kicker {
-    margin-bottom: 14px;
-    font-size: 11px;
+  html[data-hero="d"] .hero-text .kicker {
+    grid-area: kicker;
+    align-self: start;
   }
-  .hero-actions {
-    margin-top: 22px;
+  html[data-hero="d"] .hero-text .slogan {
+    grid-area: slogan;
+    align-self: end;
   }
-  .feature {
-    top: auto;
-    left: var(--pad);
-    width: auto;
-    height: 36vh;
-    bottom: var(--pad);
+  html[data-hero="d"] .hero-text .hero-lead {
+    display: block;
+    grid-area: lead;
+    align-self: end;
+  }
+  html[data-hero="d"] .hero-actions {
+    grid-area: actions;
+    margin-top: 20px;
   }
 }
 
-/* =========================================  HOME, FIRST SCREEN: TRIALS  ===== */
-/* B, centred: the text in the middle of the upper half, the work as a wide,
-   low frame across the foot */
-@media (min-width: 820px) {
-  html[data-hero="b"] .intro.hero .hero-text {
-    left: var(--pad);
-    right: var(--pad);
-    top: calc(var(--pad) * 2 + 56px);
-    bottom: auto;
-    width: auto;
-    text-align: center;
-  }
-  html[data-hero="b"] .hero-text .kicker {
-    margin-inline: auto;
-  }
-  html[data-hero="b"] .intro.hero .hero-text .slogan {
-    font-size: clamp(2rem, 3.6vw, 3.6rem);
-  }
-  html[data-hero="b"] .hero-actions {
-    justify-content: center;
-  }
-  html[data-hero="b"] .feature {
-    left: var(--pad);
-    right: var(--pad);
-    top: auto;
-    bottom: var(--pad);
-    width: auto;
-    height: 36vh;
-  }
-  html[data-hero="b"] .feature img {
-    object-position: 50% 35%;
-  }
-}
-/* C, split: the blue and the text on the left half, the work filling the
-   right half from edge to edge */
-@media (min-width: 820px) {
-  html[data-hero="c"] .intro.hero .hero-text {
-    left: var(--pad);
-    right: auto;
-    top: 0;
-    bottom: 0;
-    width: calc(50vw - var(--pad) * 2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-  }
-  html[data-hero="c"] .intro.hero .hero-text .slogan {
-    font-size: clamp(2rem, 3.6vw, 3.8rem);
-  }
-  html[data-hero="c"] .feature {
-    left: 50%;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: auto;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  html[data-hero="c"] .feature::before {
-    /* a shade at the top, so the menu over the photo stays readable */
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset: 0 0 auto 0;
-    height: 140px;
-    background: linear-gradient(rgba(9, 25, 86, 0.55), transparent);
-    pointer-events: none;
-  }
-}
-/* D, full screen: the work fills the whole first screen under a dark blue
-   veil, the text over it at the lower left (the clouds give way to the photo) */
-html[data-hero="d"] .feature {
-  inset: 0;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  box-shadow: none;
-}
-html[data-hero="d"] .feature::after {
-  background: linear-gradient(rgba(9, 25, 86, 0.55), rgba(9, 25, 86, 0.35) 35%, rgba(9, 25, 86, 0.75));
-}
-html[data-hero="d"] .feature-cap {
-  left: auto;
-  right: var(--pad);
-  bottom: calc(var(--pad) + 6vh);
-  width: min(30vw, 320px);
-  text-align: right;
-}
-html[data-hero="d"] .feature-count {
-  top: auto;
-  right: var(--pad);
-  bottom: calc(var(--pad) + 6vh + 52px);
-}
-html[data-hero="d"] .intro.hero .hero-text {
-  z-index: 4;
-  top: auto;
-  left: var(--pad);
-  right: auto;
-  bottom: calc(var(--pad) + 6vh);
-  width: min(62vw, 860px);
-}
-html[data-hero="d"] .sticky::before,
-html[data-hero="d"] .sticky::after {
-  display: none;
-}
+/* a phone: every option reads the same, the stack on the left above the row */
 @media (max-width: 819px) {
-  html[data-hero="d"] .intro.hero .hero-text {
-    top: auto;
-    right: var(--pad);
-    width: auto;
-    bottom: calc(var(--pad) + 70px);
-  }
-  html[data-hero="d"] .feature-cap {
-    left: var(--pad);
-    right: var(--pad);
-    bottom: var(--pad);
-    width: auto;
+  .intro.hero .hero-text,
+  html[data-hero="b"] .intro.hero .hero-text {
+    align-items: flex-start;
     text-align: left;
   }
-  html[data-hero="d"] .feature-count {
-    top: auto;
-    bottom: calc(var(--pad) + 4px);
-    right: var(--pad);
+  html[data-hero="b"] .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero-text .kicker {
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+  .hero-actions {
+    margin-top: 20px;
   }
 }

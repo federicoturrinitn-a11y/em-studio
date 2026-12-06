@@ -449,9 +449,6 @@
      one takes over in the same place once the opening is done. */
   var frame = document.querySelector('.frame'),
       flip = frame.querySelector('.flip'),
-      feature = document.querySelector('.feature'),
-      shots = [].slice.call(feature.querySelectorAll('img')),
-      showing = 0, turning = 0,
       hero = document.querySelector('.hero'),
       sz = {};
   [['mark--ink', hero], ['mark--light', frame]].forEach(function (c) {
@@ -471,18 +468,10 @@
     flip.style.cssText = 'left:' + sz.l + 'px;top:' + sz.t + 'px;width:' + sz.cw + 'px;height:' + sz.ch + 'px';
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
   }
-  // our work on the right of the first screen, one project at a time, with its name
-  function turn() {
-    shots.forEach(function (im, i) { im.classList.toggle('on', i === showing); });
-    feature.querySelector('.feature-cap').innerHTML = '<b>' + shots[showing].getAttribute('data-name') + '</b>' + shots[showing].getAttribute('data-kind');
-    feature.querySelector('.feature-count').textContent = ('0' + (showing + 1)).slice(-2) + ' / ' + ('0' + shots.length).slice(-2);
-  }
   // the first screen as it is once the opening is done
   function ready() {
     measure();
     root.classList.add('is-full', 'is-text', 'is-strip', 'photos-in');
-    turn();
-    if (!turning && !calm) turning = setInterval(function () { showing = (showing + 1) % shots.length; turn(); }, 4500);
     frame.style.clipPath = '';
     flip.classList.add('is-done');
   }
