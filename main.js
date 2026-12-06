@@ -474,7 +474,7 @@
     // (on a narrow screen the CSS keeps it docked top left instead)
     var s = 0.46, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
         logoH = mark.querySelector('img').offsetHeight * s,
-        y = text.offsetTop + first.offsetTop - 20 - logoH / 2;
+        y = text.offsetTop + first.offsetTop - 24 - logoH / 2;   // 24: the gap over the slogan, as in the CSS
     root.style.setProperty('--low-y', (y - H / 2) + 'px');
     root.style.setProperty('--low-s', s);
   }
