@@ -2104,59 +2104,54 @@ html.is-strip .strip a {
 }
 
 /* =========================================  FOOTERS  ===== */
-/* Every page ends on Home's blue, under three overlapping waves: light blue at
-   the back, sky blue, then the footer's own blue in front. The waves stand on
-   the footer's top edge, over whatever colour the page has above. */
+/* Every page ends on a blue folder, as the Mac draws one: a sky-blue sheet at
+   the back with its tab at the top left, and in front of it, a little lower,
+   the blue sheet with rounded corners that holds the footer. One box draws
+   both: its own colour is the back sheet, the blue front is painted over it
+   (corners from two radial gradients); the tab is ::before, above the box. */
 .home-end,
 .site-foot {
-  --wave-h: clamp(56px, 8vw, 120px);
+  --gap: clamp(8px, 1.2vw, 16px);         /* the page shows down the folder's sides */
+  --r: clamp(18px, 2.4vw, 32px);          /* the corners */
+  --lip: clamp(8px, 1vw, 14px);           /* how much of the back sheet shows above the front */
+  --tab-h: clamp(20px, 2.6vw, 38px);
+  --blue: #334eac;
   position: relative;
-  margin-top: var(--wave-h);
-  background: #334eac;
+  margin-top: var(--tab-h);
+  margin-left: var(--gap);
+  margin-right: var(--gap);
+  padding-top: calc(var(--lip) + clamp(60px, 10vh, 120px));
+  border-radius: 0 var(--r) 0 0;          /* the back sheet; its top left is under the tab */
+  background:
+    radial-gradient(circle at 100% 100%, var(--blue) calc(var(--r) - 0.5px), transparent var(--r)) 0 var(--lip) / var(--r) var(--r) no-repeat,
+    radial-gradient(circle at 0 100%, var(--blue) calc(var(--r) - 0.5px), transparent var(--r)) 100% var(--lip) / var(--r) var(--r) no-repeat,
+    linear-gradient(var(--blue), var(--blue)) var(--r) var(--lip) / calc(100% - var(--r) * 2) var(--r) no-repeat,
+    linear-gradient(var(--blue), var(--blue)) 0 calc(var(--lip) + var(--r)) / 100% 100% no-repeat,
+    #5783e4;
   color: #fff;
 }
+/* the tab: rounded on top, its right side running down into the back sheet */
 .home-end::before,
 .site-foot::before {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: calc(100% - 1px);   /* 1px into the footer: no hairline between wave and blue */
-  height: var(--wave-h);
-  /* front to back: the footer's blue, sky blue, light blue */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%23334eac' d='M0 112C200 92 440 92 640 108S1080 132 1280 112V140H0Z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 140' preserveAspectRatio='none'%3E%3Cpath fill='%235783e4' d='M0 85C160 50 360 50 520 80S880 120 1040 85V140H0Z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 140' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1f7' d='M0 55C220 10 480 10 700 50S1180 100 1400 55V140H0Z'/%3E%3C/svg%3E");
-  background-size: 1280px 100%, 1040px 100%, 1400px 100%;
-  background-repeat: repeat-x;
-  background-position: 0 100%, 0 100%, 0 100%;
-  animation: waves 40s linear infinite;
+  bottom: calc(100% - 1px);   /* 1px into the sheet: no hairline between them */
+  width: calc(var(--tab-h) * 9);
+  height: var(--tab-h);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 40' preserveAspectRatio='none'%3E%3Cpath fill='%235783e4' d='M0 40V14Q0 0 14 0H258C276 0 286 6 296 17L306 29C314 37 322 40 340 40Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
 }
-/* Contatti: the details in a band across the page's foot */
+/* Contatti: the details in a folder across the page's foot */
 #contatti {
   padding-bottom: 0;
 }
 .site-foot {
-  margin-left: calc(var(--pad) * -1);
-  margin-right: calc(var(--pad) * -1);
-  margin-top: calc(var(--wave-h) + clamp(56px, 8vh, 96px));
-  padding: clamp(28px, 5vh, 48px) var(--pad) clamp(28px, 5vh, 48px) var(--text-x);
+  margin-left: calc(var(--pad) * -1 + var(--gap));
+  margin-right: calc(var(--pad) * -1 + var(--gap));
+  margin-top: calc(var(--tab-h) + clamp(56px, 8vh, 96px));
+  padding: calc(var(--lip) + clamp(28px, 5vh, 48px)) var(--pad) clamp(28px, 5vh, 48px) calc(var(--text-x) - var(--gap));
 }
 .site-foot .legal {
   margin: 0;
-}
-/* one tile each per loop: the blue and the light blue to the left, the sky
-   blue the other way, so the three never line up the same */
-@keyframes waves {
-  to {
-    background-position: -1280px 100%, 1040px 100%, -1400px 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-end::before,
-  .site-foot::before {
-    animation: none;
-  }
 }
