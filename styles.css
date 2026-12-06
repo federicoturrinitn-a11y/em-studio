@@ -1885,6 +1885,14 @@ html:not(.js) .slogan > span > span {
   margin-top: 28px;
   padding: 0.6em 1.15em;   /* smaller than the other buttons */
   font-size: 0.72rem;
+  background: #091956;   /* filled with the dark blue, so it stands out on the lighter one */
+  border-color: #091956;
+  color: #fff;
+}
+.hero-text .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
 }
 /* the row of photos along the foot: they come up one after the other */
 .strip {
