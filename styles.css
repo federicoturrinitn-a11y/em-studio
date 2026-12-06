@@ -2121,7 +2121,15 @@ html.is-strip .strip a {
   right: 0;
   bottom: calc(100% - 1px);   /* 1px into the footer: no hairline between wave and blue */
   height: var(--wave-h);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1f7' d='M0 70C180 20 360 20 540 55S900 110 1080 70 1350 20 1440 45V140H0Z'/%3E%3Cpath fill='%235783e4' d='M0 95C200 55 400 60 620 90S1000 130 1220 95 1400 70 1440 80V140H0Z'/%3E%3Cpath fill='%23334eac' d='M0 118C240 95 460 100 720 118S1180 138 1440 112V140H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  /* front to back: the footer's blue, sky blue, light blue */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%23334eac' d='M0 112C200 92 440 92 640 108S1080 132 1280 112V140H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 140' preserveAspectRatio='none'%3E%3Cpath fill='%235783e4' d='M0 85C160 50 360 50 520 80S880 120 1040 85V140H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 140' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1f7' d='M0 55C220 10 480 10 700 50S1180 100 1400 55V140H0Z'/%3E%3C/svg%3E");
+  background-size: 1280px 100%, 1040px 100%, 1400px 100%;
+  background-repeat: repeat-x;
+  background-position: 0 100%, 0 100%, 0 100%;
+  animation: waves 40s linear infinite;
   pointer-events: none;
 }
 /* Contatti: the details in a band across the page's foot */
@@ -2136,4 +2144,17 @@ html.is-strip .strip a {
 }
 .site-foot .legal {
   margin: 0;
+}
+/* one tile each per loop: the blue and the light blue to the left, the sky
+   blue the other way, so the three never line up the same */
+@keyframes waves {
+  to {
+    background-position: -1280px 100%, 1040px 100%, -1400px 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-end::before,
+  .site-foot::before {
+    animation: none;
+  }
 }
