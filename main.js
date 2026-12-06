@@ -472,7 +472,7 @@
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
     // where the statement's heading was: the logo, centred over the statement's lines
     // (on a narrow screen the CSS keeps it docked top left instead)
-    var s = 0.56, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
+    var s = 0.46, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
         logoH = mark.querySelector('img').offsetHeight * s,
         y = text.offsetTop + first.offsetTop - 20 - logoH / 2;
     root.style.setProperty('--low-y', (y - H / 2) + 'px');

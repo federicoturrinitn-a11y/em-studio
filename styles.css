@@ -1221,7 +1221,7 @@ html:not(.js) #shuffle {
 .svc-name {
   display: inline-block;   /* as wide as its words: the photo sits beside them */
   position: relative;
-  font-size: clamp(1.9rem, 5vw, 4.4rem);
+  font-size: clamp(1.5rem, 3.6vw, 3.1rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -1441,11 +1441,12 @@ html:not(.js) #shuffle {
 }
 .svc-body p {
   margin: 0;
+  font-size: 0.92rem;
   line-height: 1.65;
   color: var(--pale);
 }
 .svc-body .svc-tag {
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 500;
   color: #fff;
   margin-bottom: 10px;
@@ -1808,31 +1809,42 @@ html.is-text .hero-text {
   line-height: 1.15;
   color: #fff;
 }
-/* the slogan's last line paler, as it was */
-.slogan span:nth-child(3) {
-  color: #c7cee7;
-}
-/* the slogan: three short lines, each rising in after the one before */
+/* the slogan as it was at the start: large, tight, the last line paler, each
+   line rising out of its own mask, a beat after the one before */
 .hero-text .slogan {
   max-width: none;
-  font-size: clamp(1.35rem, 2.3vw, 2rem);
-  line-height: 1.25;
+  font-size: clamp(1.9rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  white-space: nowrap;
 }
-.slogan span {
+.slogan > span {
   display: block;
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.6s ease calc(0.15s + var(--l) * 0.18s),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.15s + var(--l) * 0.18s);
+  overflow: hidden;
+  padding-bottom: 0.08em;
 }
-html.is-text .slogan span,
-html:not(.js) .slogan span {
-  opacity: 1;
+.slogan > span > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.1s + var(--l) * 0.25s);
+}
+.slogan > span:nth-child(3) {
+  color: #c7cee7;
+}
+html.is-text .slogan > span > span,
+html:not(.js) .slogan > span > span {
   transform: none;
+}
+@media (max-width: 640px) {
+  .hero-text .slogan {
+    white-space: normal;
+  }
 }
 .hero-text .btn {
   margin-top: clamp(14px, 2.6vh, 28px);
+  padding: 0.6em 1.15em;   /* smaller than the other buttons */
+  font-size: 0.72rem;
 }
 /* the row of photos along the foot: they come up one after the other */
 .strip {
