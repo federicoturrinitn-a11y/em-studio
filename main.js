@@ -234,6 +234,8 @@
 
   function scrolled() {
     var y = studio.scrollTop, home = split && active === studio;
+    // at the very top of Home the logo sits large in the middle; the first scroll docks it top left, over the bar
+    if (!entering) root.classList.toggle('is-beside', home && y <= 8);
     atmosphere(y);
     root.classList.toggle('is-docked', home && y > 8);
   }
@@ -468,18 +470,16 @@
     sz.l = (W - sz.cw) / 2; sz.t = (H - sz.ch) / 2;
     flip.style.cssText = 'left:' + sz.l + 'px;top:' + sz.t + 'px;width:' + sz.cw + 'px;height:' + sz.ch + 'px';
     sz.card = 'inset(' + sz.t + 'px ' + sz.l + 'px ' + sz.t + 'px ' + sz.l + 'px round 10px)';
-    // where the statement's heading was: the logo, centred over the statement's lines
-    // (on a narrow screen the CSS keeps it docked top left instead)
-    var s = 0.46, text = hero.querySelector('.hero-text'), first = text.querySelector('.statement'),
-        logoH = mark.querySelector('img').offsetHeight * s,
-        y = text.offsetTop + first.offsetTop - 24 - logoH / 2;   // 24: the gap over the slogan, as in the CSS
+    // the logo, at full size, in the middle of the blue between the menu and the photos
+    var menu = document.querySelector('.corner--tr').getBoundingClientRect(),
+        y = (menu.bottom + strip.offsetTop) / 2;
     root.style.setProperty('--low-y', (y - H / 2) + 'px');
-    root.style.setProperty('--low-s', s);
+    root.style.setProperty('--low-s', 1);
   }
   // the first screen as it is once the opening is done
   function ready() {
     measure();
-    root.classList.add('is-full', 'is-text', 'is-strip', 'photos-in');
+    root.classList.add('is-full', 'is-beside', 'is-strip', 'photos-in');
     frame.style.clipPath = '';
     flip.classList.add('is-done');
   }
@@ -516,9 +516,9 @@
       widen.onfinish = function () { frame.style.clipPath = ''; root.classList.add('is-full'); widen.cancel(); };
       return later(1150);
     })
-    // the logo goes small to the top left corner, where it stays; then the statement and the photos come up
+    // the logo settles large in the middle of the blue; then the photos come up
     .then(function () {
-      settle(studio);
+      root.classList.add('is-beside');
       return later(650);
     })
     .then(function () {

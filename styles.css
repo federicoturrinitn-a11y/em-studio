@@ -182,18 +182,6 @@ html.is-grown.is-top.is-beside .mark {
   transform: translateY(var(--low-y, 0px)) scale(var(--low-s, 1));
   transition-duration: 1s;
 }
-/* on a phone the logo never travels across: once the opening is done it sits
-   in the top left corner, where it stays as the page scrolls */
-@media (max-width: 819px) {
-  html.is-grown.is-beside .mark,
-  html.is-grown.is-top.is-beside .mark {
-    transform: translate(
-        calc(-50% + var(--pad) + var(--logo-w, 300px) * var(--dock-s) / 2),
-        calc(-50% + var(--pad) + var(--logo-h) * var(--dock-s) / 2)
-      )
-      scale(var(--dock-s));
-  }
-}
 html.is-beside .mark .part:first-child {
   transform: translateX(calc(-1 * var(--se, 0px)));
 }
