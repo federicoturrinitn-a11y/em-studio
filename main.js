@@ -330,27 +330,74 @@
     d.classList.add('is-closing');
     setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 900);   // the fold's time in the CSS
   }
-  /* Bring the opened row to the middle of the screen while it unfolds. A smooth
-     scroll to a target worked out in advance jerked: the row above folding away
-     moves everything under it mid-glide. So the scroll is steered frame by frame
-     instead: the row's top is eased to where it should end up, and each frame
-     the scroll makes up whatever the folding above has moved it by. */
-  var steering = 0;
-  function centre(i) {
-    var d = rows[i],
-        h = d.firstElementChild.offsetHeight + 1 + d.querySelector('.svc-body').scrollHeight,
-        free = studio.clientHeight - barH,
-        endY = barH + Math.max(0, (free - h) / 2),   // a row taller than the room starts at its top
-        startY = d.getBoundingClientRect().top, t0 = performance.now(), DUR = 1600;   // the fold's time in the CSS
-    cancelAnimationFrame(steering);
-    studio.style.scrollBehavior = 'auto';
-    (function frame(now) {
-      var t = Math.min(1, (now - t0) / DUR), e = (1 - Math.cos(Math.PI * t)) / 2;   // in and out along a sine, as the fold
-      studio.scrollTop += d.getBoundingClientRect().top - (startY + (endY - startY) * e);
-      if (t < 1) steering = requestAnimationFrame(frame);
-      else studio.style.scrollBehavior = '';
-    })(t0);
+  /* On a wide screen a row opens in the panel beside the list (CSS .svc-panel):
+     the names stay still, and the panel takes a copy of the chosen row's text
+     and photo. Switching service, the old card rises out as the new one comes
+     up; the page itself never moves. */
+  var panel = document.getElementById('svc-panel'),
+      stage = panel.querySelector('.svc-stage'),
+      idx = panel.querySelector('.svc-idx'),
+      on = -1;
+  function card(i) {
+    var d = rows[i], c = document.createElement('div'),
+        h = document.createElement('h3'), sm = document.createElement('small');
+    c.className = 'svc-card';
+    h.textContent = d.querySelector('.svc-name').firstChild.textContent;
+    sm.textContent = d.querySelector('.svc-sub').textContent;
+    h.appendChild(sm);
+    c.appendChild(h);
+    [].forEach.call(d.querySelector('.svc-body').children, function (el) { c.appendChild(el.cloneNode(true)); });
+    // opened before the photos were loaded (settled): load this one now
+    [].forEach.call(c.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    return c;
   }
+  function choose(i) {
+    if (i === on) return;
+    var was = on;
+    on = i;
+    rows.forEach(function (d, k) {
+      d.classList.toggle('is-on', k === i);
+      d.firstElementChild.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+    [].forEach.call(stage.querySelectorAll('.svc-card:not(.is-out)'), function (old) {
+      if (calm || was < 0) return old.remove();
+      old.classList.add('is-out');
+      setTimeout(function () { old.remove(); }, 350);   // the card's way out in the CSS
+    });
+    stage.appendChild(card(i));
+    idx.textContent = ('0' + (i + 1)).slice(-2) + ' / 0' + rows.length;
+    list.classList.add('is-open');
+    wave(-1);
+  }
+  function shut() {
+    if (on < 0) return;
+    rows[on].classList.remove('is-on');
+    rows[on].firstElementChild.setAttribute('aria-expanded', 'false');
+    on = -1;
+    list.classList.remove('is-open');
+    setTimeout(function () { if (on < 0) stage.innerHTML = ''; }, 450);   // once the panel has gone
+  }
+  function step(by) { choose((on + by + rows.length) % rows.length); }
+  panel.querySelector('.svc-prev').addEventListener('click', function () { step(-1); });
+  panel.querySelector('.svc-next').addEventListener('click', function () { step(1); });
+  panel.querySelector('.svc-close').addEventListener('click', function () {
+    var back = rows[on] && rows[on].firstElementChild;
+    shut();
+    if (back) back.focus();
+  });
+  addEventListener('keydown', function (e) {
+    if (on < 0 || active !== studio) return;
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Escape') shut();
+  });
+  /* the window changing between phone and wide: the panel shuts, and rows a
+     phone had unfolded fold away, so the two never show at once */
+  function regroup() {
+    shut();
+    if (!narrow.matches) rows.forEach(function (d) { d.open = false; });
+  }
+  narrow.addEventListener ? narrow.addEventListener('change', regroup) : narrow.addListener(regroup);
   /* Pointing at a name sends a wave down the list: that name swells most,
      the ones beside it less and a beat later, the next ones less again; the
      further ones step back. Leaving the list, the wave settles from there. */
@@ -376,19 +423,16 @@
 
   rows.forEach(function (d, i) {
     var head = d.firstElementChild;
+    head.setAttribute('aria-controls', 'svc-panel');
+    head.setAttribute('aria-expanded', 'false');
     head.addEventListener('click', function (e) {
-      if (d.open) { e.preventDefault(); cancelAnimationFrame(steering); hush(1200); fold(d); return; }
-      if (narrow.matches || calm) return;   // a phone: the CSS unfolds the row, and several can be open
-      hush(2000);
-      wave(-1);
-      // one open at a time on a wide screen: the open one folds away while this one unfolds
-      rows.forEach(function (r) { if (r !== d) fold(r); });
-    });
-    d.addEventListener('toggle', function () {
-      if (narrow.matches) return;
-      var at = rows.findIndex(function (r) { return r.open; });   // -1: all closed
-      list.classList.toggle('is-open', at >= 0);
-      if (d.open) centre(i);   // closing leaves the page where it is: the row folds up under its name
+      if (!narrow.matches) {   // a wide screen: the panel, never the row itself
+        e.preventDefault();
+        if (on === i) shut(); else choose(i);
+        return;
+      }
+      // a phone: the row unfolds in place (CSS); closing, it folds back first
+      if (d.open) { e.preventDefault(); hush(1200); fold(d); }
     });
   });
 
@@ -736,8 +780,10 @@
       encodeURIComponent('Richiesta preventivo') + '&body=' + encodeURIComponent(written);
   });
   // a service's "Contattaci" opens the form with that service already chosen
-  [].forEach.call(document.querySelectorAll('.svc-cta'), function (a) {
-    a.addEventListener('click', function () { document.getElementById('quote').servizio.value = a.getAttribute('data-svc'); });
+  // (asked of the page as a whole: the panel's buttons are copies made later)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.svc-cta');
+    if (a) document.getElementById('quote').servizio.value = a.getAttribute('data-svc');
   });
   if (!navigator.clipboard) copy.hidden = true;   // an old browser: the address is there to write to
   copy.addEventListener('click', function () {
