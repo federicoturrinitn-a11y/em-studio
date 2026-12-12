@@ -1333,8 +1333,13 @@ html:not(.js) #shuffle {
   opacity: 0 !important;
   transition: opacity 0.5s ease !important;
 }
-.svc.is-busy details:not([open]) summary:hover {
+.svc.is-busy details:not([open]) summary:hover,
+.svc.is-busy .custom-row:not(.is-active):hover {
   background-color: transparent;
+}
+/* (the few words beside a name stay, though the pointer is over it) */
+.svc.is-busy .custom-row:hover .svc-sub {
+  opacity: 1;
 }
 /* opened, the photo has moved into the row */
 .svc details[open] .svc-float {

@@ -370,7 +370,7 @@
     });
   }
   splitRows.forEach(function (r, i) {
-    r.addEventListener('mouseenter', function () { if (pointer.matches) wave(i); });
+    r.addEventListener('mouseenter', function () { if (pointer.matches && !list.classList.contains('is-busy')) wave(i); });
   });
   splitList.addEventListener('mouseleave', function () { wave(-1); });
 
@@ -395,7 +395,7 @@
      browser cannot blend them smoothly, and the panel, squeezed thin for a
      moment, grew very tall and pushed the list down. */
   var svcFlips = [], svcWrap = view.querySelector('.split-panel-wrap'), svcLeaving = 0,
-      SVC_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)', SVC_GLIDE = 700;
+      SVC_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)', SVC_GLIDE = 700, svcBusy = 0;
   function svcParts() {
     var out = [];
     splitRows.forEach(function (r) { out.push(r, r.querySelector('.svc-n'), r.querySelector('.svc-name')); });
@@ -409,6 +409,13 @@
         size = els.map(function (el, k) { return k % 3 === 2 ? parseFloat(getComputedStyle(el).fontSize) * (first[k].width / el.offsetWidth || 1) : 0; });
     svcFlips.forEach(function (a) { a.cancel(); });
     svcFlips = [];
+    /* While the rows glide under a still pointer they must not react to it:
+       each name passing under it swelled and brought its photo up, and the
+       glide jerked (CSS .svc.is-busy) */
+    list.classList.add('is-busy');
+    clearTimeout(svcBusy);
+    svcBusy = setTimeout(function () { list.classList.remove('is-busy'); }, SVC_GLIDE + (wait || 0) + 80);
+    wave(-1);
     change();
     var last = els.map(function (el) { return el.getBoundingClientRect(); });
     els.forEach(function (el, k) {
@@ -467,6 +474,12 @@
     svcLeaving = setTimeout(function () { svcWrap.removeAttribute('style'); }, 400);   // the fade's time in the CSS
   }
   $p('panel-close').addEventListener('click', closeSplit);
+  // a click anywhere outside the panel and the names closes it
+  document.addEventListener('click', function (e) {
+    if (activeSplit < 0 || !e.target.closest) return;
+    if (e.target.closest('#split-panel, .split-row')) return;
+    closeSplit();
+  });
   $p('panel-prev').addEventListener('click', function () {
     if (activeSplit >= 0) openSplit((activeSplit - 1 + SERVICES.length) % SERVICES.length);
   });
