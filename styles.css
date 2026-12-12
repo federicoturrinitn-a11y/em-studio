@@ -1549,221 +1549,299 @@ html:not(.js) #shuffle {
   }
 }
 
-/* The panel (wide screens): the five names stay where they are on the left,
-   a little smaller, and the chosen service opens in a panel beside them. The
-   page never moves: the panel sits over the right of the section, so nothing
-   under it changes height. Only transform, opacity and clip-path animate. */
-.svc {
-  position: relative;
+/* The services as the proposal "3 · Pannello": with JS the rows above give
+   way to a list that stays still on the left, and the chosen service opens
+   in a panel beside it (main.js). Without JS the rows above stay. */
+html:not(.js) .split-view,
+html.js .svc .svc-list {
+  display: none !important;
 }
-.svc-panel {
+.split-panel .panel-title {
+  color: #fff;
+}
+.panel-tag[hidden] {
   display: none;
 }
-@media (min-width: 761px) {
-  .svc-panel {
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    z-index: 4;
-    /* level with the list: under the header bar, down to the section's foot */
-    top: calc(var(--pad) * 2 + 40px);
-    bottom: clamp(12px, 2vh, 24px);
-    right: var(--pad);
-    width: calc(60% - var(--pad));
-    box-sizing: border-box;
-    padding: clamp(18px, 2.6vh, 30px) clamp(20px, 2.4vw, 36px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    background: #0c1f66;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-    /* it comes in from the right and fades up; it goes the same way, quicker */
+/* Shared hover photo behavior for custom rows (panel, curtain, horiz, scene) */
+.custom-row {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--svc-n) minmax(0, 1fr) var(--svc-d);
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 48px);
+  padding: var(--svc-py) var(--pad);
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-row:first-child {
+  border-top: 0;
+}
+.custom-row:hover {
+  background: #020823;
+  z-index: 3;
+}
+.custom-row:hover .svc-float {
+  opacity: 1;
+  transform: translateY(-50%) rotate(var(--tilt));
+}
+.custom-row:nth-child(1) .svc-float { --y: -14px; --tilt: 3deg; }
+.custom-row:nth-child(2) .svc-float { --y: 10px;  --tilt: -2deg; }
+.custom-row:nth-child(3) .svc-float { --y: -4px;  --tilt: 2deg; }
+.custom-row:nth-child(4) .svc-float { --y: 14px;  --tilt: -3deg; }
+.custom-row:nth-child(5) .svc-float { --y: -10px; --tilt: 2deg; }
+@media (hover: hover) and (max-width: 1279px) {
+  .custom-row:hover .svc-sub {
     opacity: 0;
-    visibility: hidden;
-    transform: translateX(48px);
-    transition:
-      opacity 0.35s ease,
-      transform 0.45s var(--ease),
-      visibility 0s 0.45s;
-  }
-  .svc.is-open .svc-panel {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition:
-      opacity 0.45s ease,
-      transform 0.6s var(--ease),
-      visibility 0s;
-  }
-  /* the names make room: smaller, from their left edge, and the short
-     descriptions step aside under the panel */
-  .svc.is-open .svc-name {
-    --k: 0.62;
-  }
-  .svc.is-open .svc-sub {
-    opacity: 0;
-  }
-  .svc-name {
-    transform: scale(calc(var(--s, 1) * var(--k, 1)));
-  }
-  /* the chosen name: its band dark, an arrow at the end of the row */
-  .svc details.is-on summary {
-    background-color: #020823;
-  }
-  .svc summary::after {
-    content: "→";
-    position: absolute;
-    left: calc(40% - 1.7em);   /* just before the panel, clear of the longest name */
-    top: 50%;
-    font-size: 1.2rem;
-    opacity: 0;
-    transform: translate(-10px, -50%);
-    transition:
-      opacity 0.3s ease,
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .svc details.is-on summary::after {
-    opacity: 1;
-    transform: translate(0, -50%);
   }
 }
-.svc-panel-top {
+/* the list and the panel side by side: the panel's column grows from nothing */
+.split-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0fr;
+  gap: 0;
+  align-items: stretch;
+  width: 100%;
+  transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), gap 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.split-view.has-active {
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(16px, 2.5vw, 36px);
+  padding-right: var(--pad);
+  box-sizing: border-box;
+}
+.split-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.split-row.is-active {
+  background: #020823;
+}
+.split-row {
+  will-change: grid-template-columns, padding, transform;
+  transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.split-view.has-active .split-row {
+  grid-template-columns: clamp(30px, 3.2vw, 44px) minmax(0, 1fr) auto;
+  padding-block: clamp(14px, 2vh, 24px);
+  transform: translateX(-8px);
+}
+.split-view.has-active .split-row .svc-sub,
+.split-view.has-active .svc-float {
+  display: none;
+}
+.split-view.has-active .split-row:not(.is-active) {
+  opacity: 0.52;
+}
+.split-view.has-active .split-row:not(.is-active):hover {
+  opacity: 0.92;
+}
+.split-view.has-active .split-row .svc-name {
+  font-size: clamp(1.35rem, 2.5vw, 2.4rem);
+}
+.split-arrow {
+  font-size: 18px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.split-row:not(.is-active) .split-arrow {
+  display: none;
+}
+.split-view.has-active .split-row.is-active .split-arrow,
+.split-view.has-active .split-row:hover .split-arrow {
+  display: inline;
+  opacity: 0.9;
+  transform: none;
+}
+.split-panel-wrap {
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.split-panel-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.85s ease, visibility 0s linear 0.95s;
+}
+.split-view.has-active .split-panel-wrap {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.08s, 0s;
+}
+.split-panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: #020823;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: clamp(20px, 2.8vw, 36px);
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.82s ease 0.08s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.split-view.has-active .split-panel {
+  opacity: 1;
+  transform: none;
+}
+.split-panel.is-switching .panel-inner {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.panel-inner {
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: clamp(10px, 2vh, 22px);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--pale);
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
-.svc-idx {
+.panel-idx {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #c7cee7;
   font-variant-numeric: tabular-nums;
 }
-.svc-nav {
+.panel-controls {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
-.svc-nav button {
-  min-width: 34px;
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
+.panel-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: transparent;
   color: #fff;
-  font: 500 13px var(--font);
+  font: 500 12px/1 var(--font);
+  padding: 7px 12px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.svc-nav button:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.6);
+.panel-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
 }
-/* the stage: one card per service, stacked; switching, the old card rises
-   out as the new one comes up from below */
-.svc-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-.svc-card {
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  position: absolute;
-  inset: 0;
+.panel-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
-  /* the text takes the room that is left (and scrolls inside it on a short
-     window); the tags and the button stay at the foot, level with the photo's */
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  grid-template-areas: "head pic" "text pic" "tags pic" "cta pic";
-  column-gap: clamp(18px, 2.4vw, 40px);
-  row-gap: clamp(10px, 1.8vh, 18px);
-  animation: svc-card-in 0.55s var(--ease) both;
+  grid-template-columns: minmax(0, 1.15fr) minmax(170px, 0.85fr);
+  gap: clamp(18px, 2.4vw, 30px);
+  align-items: start;
 }
-.svc-card.is-out {
-  animation: svc-card-out 0.35s ease both;
-  pointer-events: none;
-}
-.svc-card h3 {
-  grid-area: head;
-  margin: 0;
-  font-size: clamp(1.4rem, min(2.6vw, 4.6vh), 2.4rem);
+.panel-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
-.svc-card h3 small {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.85rem;
+.panel-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #c7cee7;
+}
+.panel-tag {
+  margin: 0 0 8px;
+  font-size: 1rem;
   font-weight: 500;
-  color: var(--pale);
+  color: #fff;
 }
-.svc-card > div {
-  grid-area: text;
+.panel-desc {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #c7cee7;
 }
-.svc-card > .tags {
-  grid-area: tags;
+.panel-tags {
+  margin-bottom: 22px;
 }
-.svc-card > .svc-cta {
-  grid-area: cta;
-  justify-self: start;
-  margin-top: 0;
+.panel-tags li {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
 }
-.svc-card .svc-pic {
-  grid-area: pic;
-  max-height: 100%;
+.panel-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+.panel-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-  /* the photo is uncovered from the top as the card comes in, a beat behind the text */
-  animation: svc-card-pic 0.7s var(--ease) 0.08s both;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.svc-card .svc-pic img {
-  animation: svc-card-zoom 1.1s var(--ease) both;
+.panel-pic:hover img {
+  transform: scale(1.04);
 }
-/* the text a beat behind the heading, the tags and the button after it */
-.svc-card > div { animation: svc-in 0.5s var(--ease) 0.06s both; }
-.svc-card > .tags { animation: svc-in 0.5s var(--ease) 0.12s both; }
-.svc-card > .svc-cta { animation: svc-in 0.5s var(--ease) 0.18s both; }
-.svc-card.is-out > * { animation: none; }
-@keyframes svc-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+.panel-cta {
+  display: inline-block;
+  padding: 0.85em 1.7em;
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.panel-cta:hover {
+  background: #c7d6ff;
+  border-color: #c7d6ff;
+  color: #091956;
+}
+
+@media (max-width: 1120px) {
+  .split-view.has-active {
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  }
+  .panel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel-pic {
+    aspect-ratio: 16 / 9;
+    max-height: 220px;
   }
 }
-@keyframes svc-card-out {
-  to {
-    opacity: 0;
-    transform: translateY(-14px);
+@media (max-width: 760px) {
+  .split-view,
+  .split-view.has-active {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+    gap: 20px;
+  }
+  .split-view.has-active .split-row {
+    grid-template-columns: var(--svc-n) minmax(0, 1fr) auto;
+    padding-block: 16px;
+  }
+  .split-panel-wrap {
+    padding: 0 var(--pad);
   }
 }
-@keyframes svc-card-pic {
-  from {
-    clip-path: inset(0 0 100% 0 round 12px);
+@media (max-width: 640px) {
+  .custom-row {
+    grid-template-columns: var(--svc-n) minmax(0, 1fr);
+    row-gap: 8px;
   }
-  to {
-    clip-path: inset(0 0 0 0 round 12px);
-  }
-}
-@keyframes svc-card-zoom {
-  from {
-    transform: scale(1.08);
-  }
-}
-/* the text may run long on a short window: it scrolls inside the card rather than spill */
-.svc-card > div {
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc-panel,
-  .svc.is-open .svc-panel,
-  .svc-card,
-  .svc-card * {
-    transition: none !important;
-    animation: none !important;
+  .custom-row .svc-sub {
+    grid-column: 2;
   }
 }
 /* =====================================================  STUDIO PAGE  ===== */

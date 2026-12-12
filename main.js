@@ -305,103 +305,56 @@
 
   /* ------------------------------------------ the services' examples -- */
 
-  /* Each service has a project as its example. Pointing at a row brings its
-     photo up beside the name (CSS); opening the row uncovers that photo beside
-     the text (CSS), and brings the row to the middle of the screen; closing
-     it folds it up where it is, the page standing still.
-     On a phone none of this: rows open and close on their own (several can
-     be open), so nothing moves under the finger. */
+  /* The five services: a list that stays where it is, and the chosen one
+     opens in a panel beside it (as the proposal "3 · Pannello"). The rows
+     and the panel are made here from the <details> in the page, which stay
+     as they are without JS. Opening, the list's column narrows and the panel's
+     widens (CSS: .split-view.has-active); changing service, the panel's
+     content fades down and back up with the next one. */
   var rows = [].slice.call(document.querySelectorAll('.svc details')),
-      narrow = matchMedia('(max-width: 760px)'),   // as in the CSS: the services' phone layout
-      pointer = matchMedia('(hover: hover)');
-  /* While rows open, close and the page moves under a still pointer, the names
-     slide under it one after another: their photos must not pop up, nor the
-     wave run, until it has all come to rest (CSS: .svc.is-busy) */
-  var list = document.querySelector('.svc'), busy = 0;
-  function hush(ms) {
-    list.classList.add('is-busy');
-    clearTimeout(busy);
-    busy = setTimeout(function () { list.classList.remove('is-busy'); }, ms);
-  }
-  // a row folds back before it closes (on its own the browser would just cut it off)
-  function fold(d) {
-    if (!d.open || d.classList.contains('is-closing')) return;
-    if (calm) { d.open = false; return; }
-    d.classList.add('is-closing');
-    setTimeout(function () { d.open = false; d.classList.remove('is-closing'); }, 900);   // the fold's time in the CSS
-  }
-  /* On a wide screen a row opens in the panel beside the list (CSS .svc-panel):
-     the names stay still, and the panel takes a copy of the chosen row's text
-     and photo. Switching service, the old card rises out as the new one comes
-     up; the page itself never moves. */
-  var panel = document.getElementById('svc-panel'),
-      stage = panel.querySelector('.svc-stage'),
-      idx = panel.querySelector('.svc-idx'),
-      on = -1;
-  function card(i) {
-    var d = rows[i], c = document.createElement('div'),
-        h = document.createElement('h3'), sm = document.createElement('small');
-    c.className = 'svc-card';
-    h.textContent = d.querySelector('.svc-name').firstChild.textContent;
-    sm.textContent = d.querySelector('.svc-sub').textContent;
-    h.appendChild(sm);
-    c.appendChild(h);
-    [].forEach.call(d.querySelector('.svc-body').children, function (el) { c.appendChild(el.cloneNode(true)); });
-    // opened before the photos were loaded (settled): load this one now
-    [].forEach.call(c.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
-    return c;
-  }
-  function choose(i) {
-    if (i === on) return;
-    var was = on;
-    on = i;
-    rows.forEach(function (d, k) {
-      d.classList.toggle('is-on', k === i);
-      d.firstElementChild.setAttribute('aria-expanded', k === i ? 'true' : 'false');
-    });
-    [].forEach.call(stage.querySelectorAll('.svc-card:not(.is-out)'), function (old) {
-      if (calm || was < 0) return old.remove();
-      old.classList.add('is-out');
-      setTimeout(function () { old.remove(); }, 350);   // the card's way out in the CSS
-    });
-    stage.appendChild(card(i));
-    idx.textContent = ('0' + (i + 1)).slice(-2) + ' / 0' + rows.length;
-    list.classList.add('is-open');
-    wave(-1);
-  }
-  function shut() {
-    if (on < 0) return;
-    rows[on].classList.remove('is-on');
-    rows[on].firstElementChild.setAttribute('aria-expanded', 'false');
-    on = -1;
-    list.classList.remove('is-open');
-    setTimeout(function () { if (on < 0) stage.innerHTML = ''; }, 450);   // once the panel has gone
-  }
-  function step(by) { choose((on + by + rows.length) % rows.length); }
-  panel.querySelector('.svc-prev').addEventListener('click', function () { step(-1); });
-  panel.querySelector('.svc-next').addEventListener('click', function () { step(1); });
-  panel.querySelector('.svc-close').addEventListener('click', function () {
-    var back = rows[on] && rows[on].firstElementChild;
-    shut();
-    if (back) back.focus();
+      pointer = matchMedia('(hover: hover)'),
+      list = document.querySelector('.svc'),
+      view = document.getElementById('split-view'),
+      splitList = document.getElementById('split-list'),
+      splitPanel = document.getElementById('split-panel'),
+      activeSplit = -1;
+  function $p(id) { return document.getElementById(id); }
+  // a photo the page has not loaded yet (settled) is loaded at once
+  function srcOf(im) { return im.getAttribute('src') || im.getAttribute('data-src'); }
+  var SERVICES = rows.map(function (d, i) {
+    var tag = d.querySelector('.svc-tag'), text = d.querySelector('.svc-body > div');
+    return {
+      num: d.querySelector('.svc-n').textContent,
+      title: d.querySelector('.svc-name').firstChild.textContent,
+      sub: d.querySelector('.svc-sub').textContent,
+      tag: tag ? tag.textContent : '',
+      desc: text.querySelector('p:not(.svc-tag)').textContent,
+      pic: d.querySelector('.svc-pic img'),
+      cap: d.querySelector('.svc-cap').innerHTML,
+      tags: [].map.call(d.querySelectorAll('.tags li'), function (li) { return li.textContent; }),
+      svc: d.querySelector('.svc-cta').getAttribute('data-svc')
+    };
   });
-  addEventListener('keydown', function (e) {
-    if (on < 0 || active !== studio) return;
-    if (e.key === 'ArrowRight') step(1);
-    else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'Escape') shut();
+  var splitRows = rows.map(function (d, i) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'custom-row split-row';
+    btn.setAttribute('aria-controls', 'split-panel');
+    btn.setAttribute('aria-expanded', 'false');
+    // the row's number, name (with its floating photo) and few words, as in the page
+    [].forEach.call(d.firstElementChild.childNodes, function (n) { btn.appendChild(n.cloneNode(true)); });
+    btn.insertAdjacentHTML('beforeend', '<span class="split-arrow" aria-hidden="true">→</span>');
+    btn.addEventListener('click', function () {
+      if (activeSplit === i) closeSplit(); else openSplit(i);
+    });
+    splitList.appendChild(btn);
+    return btn;
   });
-  /* the window changing between phone and wide: the panel shuts, and rows a
-     phone had unfolded fold away, so the two never show at once */
-  function regroup() {
-    shut();
-    if (!narrow.matches) rows.forEach(function (d) { d.open = false; });
-  }
-  narrow.addEventListener ? narrow.addEventListener('change', regroup) : narrow.addListener(regroup);
+
   /* Pointing at a name sends a wave down the list: that name swells most,
      the ones beside it less and a beat later, the next ones less again; the
      further ones step back. Leaving the list, the wave settles from there. */
-  var names = rows.map(function (d) { return d.querySelector('.svc-name'); }),
+  var names = splitRows.map(function (r) { return r.querySelector('.svc-name'); }),
       SWELL = [1.12, 1.06, 1.025, 1.01], last = 0;
   function wave(at) {
     if (at >= 0) last = at;
@@ -416,24 +369,57 @@
       n.style.setProperty('--d', (0.02 * Math.pow(far, 1.2)).toFixed(3) + 's');
     });
   }
-  rows.forEach(function (d, i) {
-    d.firstElementChild.addEventListener('mouseenter', function () { if (pointer.matches && !list.classList.contains('is-busy')) wave(i); });
+  splitRows.forEach(function (r, i) {
+    r.addEventListener('mouseenter', function () { if (pointer.matches) wave(i); });
   });
-  document.querySelector('.svc-list').addEventListener('mouseleave', function () { wave(-1); });
+  splitList.addEventListener('mouseleave', function () { wave(-1); });
 
-  rows.forEach(function (d, i) {
-    var head = d.firstElementChild;
-    head.setAttribute('aria-controls', 'svc-panel');
-    head.setAttribute('aria-expanded', 'false');
-    head.addEventListener('click', function (e) {
-      if (!narrow.matches) {   // a wide screen: the panel, never the row itself
-        e.preventDefault();
-        if (on === i) shut(); else choose(i);
-        return;
-      }
-      // a phone: the row unfolds in place (CSS); closing, it folds back first
-      if (d.open) { e.preventDefault(); hush(1200); fold(d); }
+  function renderPanel(i) {
+    var s = SERVICES[i];
+    $p('panel-idx').textContent = s.num + ' / 0' + SERVICES.length;
+    $p('panel-title').textContent = s.title;
+    $p('panel-sub').textContent = s.sub;
+    var pTag = $p('panel-tag');
+    pTag.textContent = s.tag; pTag.hidden = !s.tag;
+    $p('panel-desc').textContent = s.desc;
+    $p('panel-img').src = srcOf(s.pic);
+    $p('panel-cap').innerHTML = s.cap;
+    $p('panel-tags').innerHTML = '';
+    s.tags.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $p('panel-tags').appendChild(li); });
+    $p('panel-cta').setAttribute('data-svc', s.svc);
+  }
+  function openSplit(i) {
+    var switching = activeSplit >= 0 && activeSplit !== i;
+    activeSplit = i;
+    splitRows.forEach(function (r, k) {
+      r.classList.toggle('is-active', k === i);
+      r.setAttribute('aria-expanded', k === i ? 'true' : 'false');
     });
+    wave(-1);
+    if (switching) {
+      splitPanel.classList.add('is-switching');
+      setTimeout(function () { renderPanel(i); splitPanel.classList.remove('is-switching'); }, 160);
+    } else {
+      renderPanel(i);
+      view.classList.add('has-active');
+      list.classList.add('is-open');
+    }
+  }
+  function closeSplit() {
+    activeSplit = -1;
+    view.classList.remove('has-active');
+    list.classList.remove('is-open');
+    splitRows.forEach(function (r) {
+      r.classList.remove('is-active');
+      r.setAttribute('aria-expanded', 'false');
+    });
+  }
+  $p('panel-close').addEventListener('click', closeSplit);
+  $p('panel-prev').addEventListener('click', function () {
+    if (activeSplit >= 0) openSplit((activeSplit - 1 + SERVICES.length) % SERVICES.length);
+  });
+  $p('panel-next').addEventListener('click', function () {
+    if (activeSplit >= 0) openSplit((activeSplit + 1) % SERVICES.length);
   });
 
 
@@ -782,7 +768,7 @@
   // a service's "Contattaci" opens the form with that service already chosen
   // (asked of the page as a whole: the panel's buttons are copies made later)
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('.svc-cta');
+    var a = e.target.closest && e.target.closest('.svc-cta, .panel-cta');
     if (a) document.getElementById('quote').servizio.value = a.getAttribute('data-svc');
   });
   if (!navigator.clipboard) copy.hidden = true;   // an old browser: the address is there to write to

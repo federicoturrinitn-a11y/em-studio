@@ -19,8 +19,8 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=110" />
-    <script src="main.js?v=79" defer></script>
+    <link rel="stylesheet" href="styles.css?v=111" />
+    <script src="main.js?v=80" defer></script>
   </head>
   <body>
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
@@ -172,19 +172,39 @@
             <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/garda-trentino-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · APT Altogarda</small>Garda Trentino</span></a><div><p class="svc-tag">Progettiamo esperienze digitali</p><p>Diamo vita a spazi digitali che uniscono estetica, funzionalità e facilità di utilizzo. Progettiamo siti web, e-commerce e landing page in cui struttura, contenuti e identità visiva lavorano insieme, per offrire un&#x27;esperienza intuitiva e coerente con il brand.</p></div><ul class="tags"><li>Website design</li><li>Web development</li><li>E-commerce</li><li>Landing page</li><li>UX/UI design</li><li>Soluzioni digitali</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Web">Contattaci</a></div></div>
           </details>
           </div>
-          <!-- on a wide screen a row opens here, in a panel beside the list: the
-               names stay still on the left and this panel takes the chosen one's
-               text and photo, copied from its row (main.js) -->
-          <div class="svc-panel" id="svc-panel" role="region" aria-label="Dettaglio del servizio">
-            <div class="svc-panel-top">
-              <span class="svc-idx" aria-live="polite"></span>
-              <span class="svc-nav">
-                <button type="button" class="svc-prev" aria-label="Servizio precedente">←</button>
-                <button type="button" class="svc-next" aria-label="Servizio successivo">→</button>
-                <button type="button" class="svc-close">Chiudi ×</button>
-              </span>
+          <!-- with JS the rows above give way to this: the list stays still on
+               the left and the chosen service opens in the panel beside it
+               (main.js makes the rows and fills the panel from the rows above) -->
+          <div class="split-view" id="split-view">
+            <div class="split-list" id="split-list"></div>
+            <div class="split-panel-wrap">
+              <aside class="split-panel" id="split-panel" aria-live="polite">
+                <div class="panel-top">
+                  <span class="panel-idx" id="panel-idx">01 / 05</span>
+                  <div class="panel-controls">
+                    <button class="panel-btn" type="button" id="panel-prev" aria-label="Servizio precedente">←</button>
+                    <button class="panel-btn" type="button" id="panel-next" aria-label="Servizio successivo">→</button>
+                    <button class="panel-btn" type="button" id="panel-close">Chiudi ×</button>
+                  </div>
+                </div>
+                <div class="panel-inner" id="panel-inner">
+                  <div class="panel-grid">
+                    <div>
+                      <h3 class="panel-title" id="panel-title"></h3>
+                      <p class="panel-sub" id="panel-sub"></p>
+                      <p class="panel-tag" id="panel-tag"></p>
+                      <p class="panel-desc" id="panel-desc"></p>
+                      <ul class="tags panel-tags" id="panel-tags"></ul>
+                      <a class="btn panel-cta" id="panel-cta" href="#contatti">Contattaci</a>
+                    </div>
+                    <a class="panel-pic" id="panel-pic" href="lavori.html">
+                      <img id="panel-img" alt="" />
+                      <span class="svc-cap" id="panel-cap"></span>
+                    </a>
+                  </div>
+                </div>
+              </aside>
             </div>
-            <div class="svc-stage"></div>
           </div>
         </div>
         <!-- the end of Home, in the middle of the page: an invitation to talk;
