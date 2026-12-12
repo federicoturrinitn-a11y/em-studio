@@ -1509,6 +1509,42 @@ html.on-chi.is-top .bar,
 html.on-contatti.is-top .bar {
   opacity: 1;
 }
+/* On Studio the band is slim and frosted: just tall enough for the docked
+   logo and the menu, with the text showing blurred through it as it passes.
+   The blur is only here: Studio is a still white page, so it costs little,
+   while on Home's drifting first part it made the scroll lag. */
+html.on-chi {
+  --bar-h: clamp(48px, 2.4vw + 34px, 64px);
+}
+html.on-chi .bar {
+  height: var(--bar-h);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  /* a clean edge with a hairline instead of the fade: a fade would also fade
+     the blur, and the slim band would read as a smudge */
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: 0 1px 0 rgba(9, 25, 86, 0.06);
+}
+/* the logo docks in the middle of the slim band rather than at --pad from the top */
+html.on-chi.is-grown.is-top .mark {
+  transform: translate(
+      calc(-50% + var(--pad) + var(--logo-w, 300px) * var(--dock-s) / 2),
+      calc(-50% + var(--bar-h) / 2)
+    )
+    scale(var(--dock-s));
+}
+/* and the menu too, on the same middle line as the logo (0.65em is half its
+   line); the move glides, as the logo's dock does, when the page changes */
+html.js .corner--tr {
+  transition:
+    opacity 0.9s ease,
+    top 0.8s var(--ease);
+}
+html.on-chi .corner--tr {
+  top: calc(var(--bar-h) / 2 - 0.65em);
+}
 /* on the same left edge as the text on Home */
 .about {
   max-width: calc(var(--text-x) + 1000px);
