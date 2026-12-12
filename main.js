@@ -493,8 +493,8 @@
   /* Home's opening, once the logo has grown in the middle of the white: a
      small card opens under it and the projects flip through it, slowing down;
      the last picture is the dark blue itself, and the card opens to fill the
-     first screen; the logo rises to the upper middle, and a row of five of
-     our projects comes up along the foot. The logo is white wherever the blue
+     first screen; the logo docks in the top left corner, the text comes in
+     and a row of our projects comes up under it. The logo is white wherever the blue
      is under it: the logo seen in the opening is a pair of copies inside the
      first screen (a dark one under the card, a white one inside it); the real
      one takes over in the same place once the opening is done. */

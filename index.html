@@ -19,8 +19,8 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=107" />
-    <script src="main.js?v=75" defer></script>
+    <link rel="stylesheet" href="styles.css?v=108" />
+    <script src="main.js?v=76" defer></script>
   </head>
   <body>
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
@@ -76,8 +76,8 @@
           <div class="sticky">
             <!-- the first screen: on white the logo grows, a card opens under it
                  and the projects flip through it; the card turns dark blue and fills
-                 the screen, the logo rises to the upper middle and a row of five
-                 photos comes up along the foot (main.js) -->
+                 the screen, the logo docks top left, the text comes in and the row
+                 of photos comes up under it (main.js) -->
             <div class="intro hero">
               <!-- the card: the flipbook plays on it; its last picture is the dark
                    blue itself, and it opens to fill the first screen (main.js) -->
@@ -93,9 +93,9 @@
                   <img src="img/horizon-1.jpg" alt="" />
                 </span>
               </span>
-              <!-- what the studio is, the slogan as large as the screen allows, and the one way on -->
+              <!-- what the studio is: a small kicker, the slogan (its first line bold) and the two ways on -->
               <div class="hero-text">
-                <p class="kicker">Comunicazione e marketing · Lago di Garda</p>
+                <p class="kicker">Creative communication &amp; marketing studio</p>
                 <p class="statement slogan">
                   <span style="--l: 0"><span>Creative thinking.</span></span>
                   <span style="--l: 1"><span>The right people.</span></span>
@@ -103,11 +103,12 @@
                 </p>
                 <div class="hero-actions">
                   <a class="btn" href="lavori.html">Scopri i lavori</a>
-                  <a class="hero-link" href="#contatti">Parliamo del tuo progetto →</a>
+                  <a class="hero-link" href="#contatti">Parliamo dei tuoi progetti</a>
                 </div>
               </div>
-              <!-- along the foot, five of our projects, picked for colours that sit with the blue;
-                   the row runs on its own, twice over so it loops without a jump, never stopping -->
+              <!-- under the text, seven of our projects, picked for colours that sit with the blue,
+                   running across the whole width; the row runs on its own, twice over so it loops
+                   without a jump, never stopping -->
               <div class="strip">
                 <div class="strip-row">
                   <a href="lavori.html" style="--i: 0"><img src="img/gp-servizi-1.jpg" alt="" /><span>G&amp;P Servizi</span></a>
@@ -115,69 +116,66 @@
                   <a href="lavori.html" style="--i: 2"><img src="img/calzature-dro-1.jpg" alt="" /><span>Calzature Dro</span></a>
                   <a href="lavori.html" style="--i: 3"><img src="img/sweet-retreat-1.jpg" alt="" /><span>Sweet Retreat</span></a>
                   <a href="lavori.html" style="--i: 4"><img src="img/desiree-corona-3.jpg" alt="" /><span>Desiree Corona</span></a>
-                  <a href="lavori.html" style="--i: 5" aria-hidden="true" tabindex="-1"><img src="img/gp-servizi-1.jpg" alt="" /><span>G&amp;P Servizi</span></a>
-                  <a href="lavori.html" style="--i: 6" aria-hidden="true" tabindex="-1"><img src="img/dolce-riva-3.jpg" alt="" /><span>Dolce Riva Night</span></a>
-                  <a href="lavori.html" style="--i: 7" aria-hidden="true" tabindex="-1"><img src="img/calzature-dro-1.jpg" alt="" /><span>Calzature Dro</span></a>
-                  <a href="lavori.html" style="--i: 8" aria-hidden="true" tabindex="-1"><img src="img/sweet-retreat-1.jpg" alt="" /><span>Sweet Retreat</span></a>
-                  <a href="lavori.html" style="--i: 9" aria-hidden="true" tabindex="-1"><img src="img/desiree-corona-3.jpg" alt="" /><span>Desiree Corona</span></a>
+                  <a href="lavori.html" style="--i: 5"><img src="img/garda-host-1.jpg" alt="" /><span>Garda Host</span></a>
+                  <a href="lavori.html" style="--i: 6"><img src="img/la-lavagna-2.jpg" alt="" /><span>La Lavagna</span></a>
+                  <a href="lavori.html" style="--i: 7" aria-hidden="true" tabindex="-1"><img src="img/gp-servizi-1.jpg" alt="" /><span>G&amp;P Servizi</span></a>
+                  <a href="lavori.html" style="--i: 8" aria-hidden="true" tabindex="-1"><img src="img/dolce-riva-3.jpg" alt="" /><span>Dolce Riva Night</span></a>
+                  <a href="lavori.html" style="--i: 9" aria-hidden="true" tabindex="-1"><img src="img/calzature-dro-1.jpg" alt="" /><span>Calzature Dro</span></a>
+                  <a href="lavori.html" style="--i: 10" aria-hidden="true" tabindex="-1"><img src="img/sweet-retreat-1.jpg" alt="" /><span>Sweet Retreat</span></a>
+                  <a href="lavori.html" style="--i: 11" aria-hidden="true" tabindex="-1"><img src="img/desiree-corona-3.jpg" alt="" /><span>Desiree Corona</span></a>
+                  <a href="lavori.html" style="--i: 12" aria-hidden="true" tabindex="-1"><img src="img/garda-host-1.jpg" alt="" /><span>Garda Host</span></a>
+                  <a href="lavori.html" style="--i: 13" aria-hidden="true" tabindex="-1"><img src="img/la-lavagna-2.jpg" alt="" /><span>La Lavagna</span></a>
                 </div>
               </div>
               <h1 class="vh">EM Studio — Comunicazione e marketing</h1>
             </div>
+            <!-- who we are, in two lines against one of our photos; the whole block opens Studio.
+                 It sits where the blue turns into the dark blue of the services -->
+            <a class="home-about" href="#chi-siamo">
+              <div class="home-about-text">
+                <h2>EM Studio è uno studio creativo</h2>
+                <p>in continua evoluzione, dove idee, competenze e punti di vista diversi si incontrano</p>
+              </div>
+              <span class="home-about-pic"><img src="img/horizon-1.jpg" alt="" loading="lazy" /></span>
+            </a>
           </div>
         </div>
 
         <div class="scene scene--stack dark" data-scene="navy">
-          <div class="wrap">
-            <p class="eyebrow">Servizi 360°</p>
-            <h2>Creative, strategy e digital</h2>
-            <p class="intro-p">
-              La comunicazione comprende competenze diverse, che funzionano al
-              meglio quando dialogano tra loro. Per questo mettiamo in relazione
-              strategia, creatività, digitale e tecnologia, costruendo percorsi
-              coerenti con gli obiettivi del brand.
-            </p>
-          </div>
-        <!-- the six services, their names large and stacked: pointing at one
-             darkens its band and brings up its project's photo beside it (on
-             the right and on the left in turn); opening the row moves that
-             photo to its place beside the text (main.js) -->
+        <!-- the five services, one per row: its number, its name large, and what it
+             covers in a few words. Pointing at one darkens its band and brings up its
+             project's photo beside the name; opening the row shows that photo
+             beside the text (main.js) -->
         <div class="svc">
                   <div class="svc-list">
           <details>
-            <summary><span class="svc-n">01</span><span class="svc-name">Strategy &amp; Consulting<span class="svc-float" aria-hidden="true"><img data-src="img/gp-servizi-1.jpg" alt="" /></span></span><span class="svc-sub">Brand strategy, posizionamento e direzione creativa</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/gp-servizi-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Azienda sicurezza lavoro</small>G&amp;P Servizi</span></a><div><p class="svc-tag">Diamo una direzione alle tue idee</p><p>Affianchiamo brand e aziende nella definizione della propria identità, degli obiettivi e della direzione da seguire. Analizziamo il contesto, individuiamo opportunità e sviluppiamo strategie che mettono in relazione visione, creatività e obiettivi concreti.</p></div><ul class="tags"><li>Strategia</li><li>Consulenza</li><li>Posizionamento</li><li>Analisi di mercato</li><li>Direzione creativa</li><li>Pianificazione</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Strategy &amp; Consulting">Contattaci</a></div></div>
+            <summary><span class="svc-n">01</span><span class="svc-name">Digital Strategy<span class="svc-float" aria-hidden="true"><img data-src="img/gp-servizi-1.jpg" alt="" /></span></span><span class="svc-sub">Brand strategy, posizionamento e direzione creativa</span></summary>
+            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/gp-servizi-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Azienda sicurezza lavoro</small>G&amp;P Servizi</span></a><div><p class="svc-tag">Diamo una direzione alle tue idee</p><p>Affianchiamo brand e aziende nella definizione della propria identità, degli obiettivi e della direzione da seguire. Analizziamo il contesto, individuiamo opportunità e sviluppiamo strategie che mettono in relazione visione, creatività e obiettivi concreti.</p></div><ul class="tags"><li>Strategia</li><li>Consulenza</li><li>Posizionamento</li><li>Analisi di mercato</li><li>Direzione creativa</li><li>Pianificazione</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Digital Strategy">Contattaci</a></div></div>
           </details>
           <details>
-            <summary><span class="svc-n">02</span><span class="svc-name">Photo &amp; Video<span class="svc-float" aria-hidden="true"><img data-src="img/horizon-1.jpg" alt="" /></span></span><span class="svc-sub">Fotografia, video, shooting e storytelling</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/horizon-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Organizzazione eventi</small>Horizon Music Festival</span></a><div><p>Realizziamo contenuti visivi che raccontano brand, prodotti, servizi ed esperienze attraverso fotografia e video. Dallo sviluppo del concept alla produzione, curiamo ogni dettaglio per creare immagini e storie coerenti con l&#x27;identità del brand e pensate per i diversi canali di comunicazione.</p></div><ul class="tags"><li>Fotografia</li><li>Video production</li><li>Reels</li><li>Storytelling</li><li>Shooting di prodotto</li><li>Contenuti per eventi</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Photo &amp; Video">Contattaci</a></div></div>
+            <summary><span class="svc-n">02</span><span class="svc-name">Content creator<span class="svc-float" aria-hidden="true"><img data-src="img/horizon-1.jpg" alt="" /></span></span><span class="svc-sub">Fotografia, video, shooting e storytelling</span></summary>
+            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/horizon-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Organizzazione eventi</small>Horizon Music Festival</span></a><div><p>Realizziamo contenuti visivi che raccontano brand, prodotti, servizi ed esperienze attraverso fotografia e video. Dallo sviluppo del concept alla produzione, curiamo ogni dettaglio per creare immagini e storie coerenti con l&#x27;identità del brand e pensate per i diversi canali di comunicazione.</p></div><ul class="tags"><li>Fotografia</li><li>Video production</li><li>Reels</li><li>Storytelling</li><li>Shooting di prodotto</li><li>Contenuti per eventi</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Content creator">Contattaci</a></div></div>
           </details>
           <details>
-            <summary><span class="svc-n">03</span><span class="svc-name">Branding &amp; Design<span class="svc-float" aria-hidden="true"><img data-src="img/like-home-1.jpg" alt="" /></span></span><span class="svc-sub">Brand identity, grafica e materiali pubblicitari</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/like-home-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Agenzia di interior design</small>Like Home Design</span></a><div><p class="svc-tag">Diamo forma all&#x27;identità dei brand</p><p>Traduciamo valori, personalità e visione in un linguaggio visivo riconoscibile e coerente. Progettiamo identità che prendono forma attraverso colori, tipografia, immagini e materiali, costruendo un sistema grafico capace di distinguere il brand e accompagnarlo in ogni punto di contatto.</p></div><ul class="tags"><li>Brand identity</li><li>Visual identity</li><li>Graphic design</li><li>Art direction</li><li>Packaging</li><li>Materiali pubblicitari</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Branding &amp; Design">Contattaci</a></div></div>
+            <summary><span class="svc-n">03</span><span class="svc-name">Social media<span class="svc-float" aria-hidden="true"><img data-src="img/calzature-dro-1.jpg" alt="" /></span></span><span class="svc-sub">Social media e campagne ads</span></summary>
+            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/calzature-dro-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Catena di negozi di scarpe</small>Calzature Dro</span></a><div><p class="svc-tag">Costruiamo la tua presenza digitale</p><p>Sviluppiamo e gestiamo la comunicazione online dei brand, mettendo in relazione contenuti, canali social e campagne pubblicitarie. Dalla pianificazione editoriale alla gestione quotidiana, lavoriamo per dare continuità alla comunicazione e raggiungere il pubblico attraverso messaggi e contenuti pertinenti.</p></div><ul class="tags"><li>Social media management</li><li>Content planning</li><li>Meta Ads</li><li>Google Ads</li><li>Campagne digitali</li><li>Gestione dei canali</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Social media">Contattaci</a></div></div>
           </details>
           <details>
-            <summary><span class="svc-n">04</span><span class="svc-name">Digital Marketing<span class="svc-float" aria-hidden="true"><img data-src="img/calzature-dro-1.jpg" alt="" /></span></span><span class="svc-sub">Social media e campagne ads</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/calzature-dro-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Catena di negozi di scarpe</small>Calzature Dro</span></a><div><p class="svc-tag">Costruiamo la tua presenza digitale</p><p>Sviluppiamo e gestiamo la comunicazione online dei brand, mettendo in relazione contenuti, canali social e campagne pubblicitarie. Dalla pianificazione editoriale alla gestione quotidiana, lavoriamo per dare continuità alla comunicazione e raggiungere il pubblico attraverso messaggi e contenuti pertinenti.</p></div><ul class="tags"><li>Social media management</li><li>Content planning</li><li>Meta Ads</li><li>Google Ads</li><li>Campagne digitali</li><li>Gestione dei canali</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Digital Marketing">Contattaci</a></div></div>
+            <summary><span class="svc-n">04</span><span class="svc-name">Graphic Design<span class="svc-float" aria-hidden="true"><img data-src="img/like-home-1.jpg" alt="" /></span></span><span class="svc-sub">Brand identity, grafica e materiali pubblicitari</span></summary>
+            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/like-home-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Agenzia di interior design</small>Like Home Design</span></a><div><p class="svc-tag">Diamo forma all&#x27;identità dei brand</p><p>Traduciamo valori, personalità e visione in un linguaggio visivo riconoscibile e coerente. Progettiamo identità che prendono forma attraverso colori, tipografia, immagini e materiali, costruendo un sistema grafico capace di distinguere il brand e accompagnarlo in ogni punto di contatto.</p></div><ul class="tags"><li>Brand identity</li><li>Visual identity</li><li>Graphic design</li><li>Art direction</li><li>Packaging</li><li>Materiali pubblicitari</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Graphic Design">Contattaci</a></div></div>
           </details>
           <details>
-            <summary><span class="svc-n">05</span><span class="svc-name">Web &amp; Digital<span class="svc-float" aria-hidden="true"><img data-src="img/garda-trentino-1.jpg" alt="" /></span></span><span class="svc-sub">Siti web, e-commerce, landing page e UX/UI</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/garda-trentino-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · APT Altogarda</small>Garda Trentino</span></a><div><p class="svc-tag">Progettiamo esperienze digitali</p><p>Diamo vita a spazi digitali che uniscono estetica, funzionalità e facilità di utilizzo. Progettiamo siti web, e-commerce e landing page in cui struttura, contenuti e identità visiva lavorano insieme, per offrire un&#x27;esperienza intuitiva e coerente con il brand.</p></div><ul class="tags"><li>Website design</li><li>Web development</li><li>E-commerce</li><li>Landing page</li><li>UX/UI design</li><li>Soluzioni digitali</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Web &amp; Digital">Contattaci</a></div></div>
-          </details>
-          <details>
-            <summary><span class="svc-n">06</span><span class="svc-name">Analytics &amp; Optimization<span class="svc-float" aria-hidden="true"><img data-src="img/gruppo-toscano-1.jpg" alt="" /></span></span><span class="svc-sub">Analisi, report e monitoraggio delle performance</span></summary>
-            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/gruppo-toscano-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · Agenzia immobiliare</small>Gruppo Toscano</span></a><div><p class="svc-tag">Osserviamo, analizziamo, miglioriamo</p><p>Monitoriamo l&#x27;andamento delle attività per comprendere i risultati, individuare ciò che funziona e riconoscere nuove opportunità. Attraverso l&#x27;analisi dei dati e la lettura delle performance, supportiamo le decisioni e ottimizziamo le attività nel tempo, adattandole all&#x27;evoluzione degli obiettivi.</p></div><ul class="tags"><li>Data analytics</li><li>Monitoraggio dei risultati</li><li>Reportistica</li><li>KPI</li><li>Analisi delle performance</li><li>Ottimizzazione</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Analytics &amp; Optimization">Contattaci</a></div></div>
+            <summary><span class="svc-n">05</span><span class="svc-name">Web<span class="svc-float" aria-hidden="true"><img data-src="img/garda-trentino-1.jpg" alt="" /></span></span><span class="svc-sub">Siti web, e-commerce, landing page e UX/UI</span></summary>
+            <div class="svc-fold"><div class="svc-body"><a class="svc-pic" href="lavori.html"><img data-src="img/garda-trentino-1.jpg" alt="" /><span class="svc-cap"><small>Esempio · APT Altogarda</small>Garda Trentino</span></a><div><p class="svc-tag">Progettiamo esperienze digitali</p><p>Diamo vita a spazi digitali che uniscono estetica, funzionalità e facilità di utilizzo. Progettiamo siti web, e-commerce e landing page in cui struttura, contenuti e identità visiva lavorano insieme, per offrire un&#x27;esperienza intuitiva e coerente con il brand.</p></div><ul class="tags"><li>Website design</li><li>Web development</li><li>E-commerce</li><li>Landing page</li><li>UX/UI design</li><li>Soluzioni digitali</li></ul><a class="btn svc-cta" href="#contatti" data-svc="Web">Contattaci</a></div></div>
           </details>
           </div>
         </div>
-        <!-- the end of Home: where to go from here -->
-        <div class="home-end">
-          <p class="eyebrow">E adesso?</p>
-          <h2>Raccontaci il tuo progetto.</h2>
-          <div class="links">
-            <a class="btn btn--solid" href="#contatti">Contattaci</a>
-            <a class="btn" href="lavori.html">Vedi i lavori</a>
-          </div>
+        <!-- the end of Home, in the middle of the page: an invitation to talk;
+             the footer follows straight on, on the same dark blue -->
+        <div class="home-close">
+          <h2><span>Le idee migliori iniziano spesso</span> <strong>con una chiacchierata</strong></h2>
+          <p>Hai un progetto o una nuova idea? Raccontacelo</p>
+          <a class="btn" href="#contatti">Parliamo del tuo progetto</a>
         </div>
         <!-- the footer, the same on every page (styles.css, FOOTERS) -->
         <footer class="site-foot">
@@ -368,12 +366,11 @@
             <label
               >Di cosa hai bisogno
               <select name="servizio">
-                <option>Strategy &amp; Consulting</option>
-                <option>Photo &amp; Video</option>
-                <option>Branding &amp; Design</option>
-                <option>Digital Marketing</option>
-                <option>Web &amp; Digital</option>
-                <option>Analytics &amp; Optimization</option>
+                <option>Digital Strategy</option>
+                <option>Content creator</option>
+                <option>Social media</option>
+                <option>Graphic Design</option>
+                <option>Web</option>
               </select>
             </label>
             <label class="full"

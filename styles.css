@@ -456,13 +456,6 @@ html.js .view.is-active {
 #contatti::-webkit-scrollbar {
   display: none;
 }
-.scene--stack > .wrap {
-  /* on the same left edge as the rest of Home */
-  max-width: 760px;
-  margin: 0;
-  padding-left: var(--text-x);
-}
-
 /* first screen: a row pinned between em and studio that the vertical
    scroll slides from right to left (main.js sets the height and offset) */
 .hscroll {
@@ -471,8 +464,10 @@ html.js .view.is-active {
      services (main.js follows it with the bar), instead of meeting it at an edge */
   background-image: linear-gradient(to bottom, transparent calc(100% - 40vh), #091956 calc(100% - 2px));
 }
+/* the fade runs under the about block at the foot of the first part, so the
+   services follow it at the mockup's distance rather than a whole fade lower */
 .hscroll .sticky {
-  padding-bottom: 40vh;   /* the room for that fade */
+  padding-bottom: clamp(60px, 9vw, 130px);
 }
 /* the first part reads straight down: the slogan fills the first screen,
    then "Cos'è EM Studio" and the flow follow one under the other, each
@@ -1191,18 +1186,25 @@ html:not(.js) #shuffle {
   display: block;
 }
 
-/* The six services: their names large and stacked in the middle of the page.
-   Pointing at one darkens its band and brings up its project's photo beside
-   it, on the right and on the left in turn; opening the row moves that photo
-   to its place beside the text (main.js). */
+/* The five services, one per row between thin lines: a small number, the
+   name large and bold, and on the right what it covers in a few words (the
+   client's mockup). Pointing at one darkens its band and brings up its
+   project's photo beside the name; opening the row shows that photo beside
+   the text (main.js). */
 .svc {
-  padding-bottom: clamp(110px, 22vh, 220px);
+  --svc-n: clamp(48px, 12vw, 150px);   /* the number's column: the names start after it */
+  --svc-d: clamp(150px, 26vw, 340px);  /* the description's column, on the right */
+  --svc-fs: clamp(1.55rem, 4.2vw, 3.5rem);
+  margin: 0 var(--pad);
 }
 .svc summary {
   position: relative;
-  display: block;
-  padding: clamp(6px, 1vh, 12px) var(--pad);
-  text-align: center;
+  display: grid;
+  grid-template-columns: var(--svc-n) minmax(0, 1fr) var(--svc-d);
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 48px);
+  /* a little air on the right too, so the description sits in from the edge */
+  padding: clamp(26px, 4.1vw, 52px) clamp(0px, 4vw, 64px) clamp(26px, 4.1vw, 52px) 0;
   cursor: pointer;
   list-style: none;
   /* leaving: the band goes a moment later; pointing (below): at once */
@@ -1210,23 +1212,44 @@ html:not(.js) #shuffle {
 }
 /* a thin line between one service and the next */
 .svc details + details {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 .svc summary::-webkit-details-marker {
   display: none;
 }
-/* the number and the line under the name: the opened row says it all */
-.svc-n,
+/* the number, level with the top of the name */
+.svc-n {
+  align-self: start;
+  margin-top: calc(var(--svc-fs) * 0.22);
+  padding-left: clamp(8px, 4vw, 48px);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 .svc-sub {
-  display: none;
+  max-width: 30ch;
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+/* under 1280px the photo beside a long name reaches the description: it
+   steps aside while the photo is up */
+@media (hover: hover) and (max-width: 1279px) {
+  .svc:not(.is-open):not(.is-busy) summary:hover .svc-sub {
+    opacity: 0;
+  }
 }
 .svc-name {
   display: inline-block;   /* as wide as its words: the photo sits beside them */
+  justify-self: start;
   position: relative;
-  font-size: clamp(1.5rem, 3.6vw, 3.1rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: var(--svc-fs);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.1;
+  transform-origin: 0 50%;   /* it swells from its left edge, away from the number */
   /* a wave down the list from the name under the pointer (main.js sets --s
      and --o, and --t and --d: quick to swell, a moment late to settle back):
      it swells most, its neighbours less, each a beat later */
@@ -1248,15 +1271,15 @@ html:not(.js) #shuffle {
     transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
-/* the photo beside the name: on the right, then on the left, in turn */
+/* the photo beside the name: after its words, in the room before the description */
 .svc-float {
   --tilt: 3deg;
   --y: 0px;   /* up or down from the middle of the name */
   position: absolute;
   z-index: 2;
   top: calc(50% + var(--y));
-  --gap: 50px;   /* from the words */
-  left: calc(100% + var(--gap));   /* after the words */
+  --gap: clamp(24px, 3vw, 50px);   /* from the words */
+  left: calc(100% + var(--gap));
   width: clamp(110px, 10vw, 160px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -1270,20 +1293,12 @@ html:not(.js) #shuffle {
     opacity 0.25s cubic-bezier(0.33, 1, 0.68, 1),
     transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
 }
-.svc details:nth-child(even) .svc-float {
-  --tilt: -3deg;
-  left: auto;
-  right: calc(100% + var(--gap));   /* before the words */
-}
 /* each photo a little higher or lower, tilted its own way, so they never line up */
 .svc details:nth-child(1) .svc-float { --y: -14px; --tilt: 3deg; }
-/* the two short names: their photo further out, clear of the longer names
-   above and below them (in em, as the names grow with the screen) */
-.svc details:nth-child(2) .svc-float { --y: 10px;  --tilt: -2deg; --gap: calc(1.6em + 30px); }
+.svc details:nth-child(2) .svc-float { --y: 10px;  --tilt: -2deg; }
 .svc details:nth-child(3) .svc-float { --y: -4px;  --tilt: 2deg; }
 .svc details:nth-child(4) .svc-float { --y: 14px;  --tilt: -3deg; }
-.svc details:nth-child(5) .svc-float { --y: -10px; --tilt: 2deg; --gap: calc(2.4em + 30px); }
-.svc details:nth-child(6) .svc-float { --y: 6px;   --tilt: -2deg; }
+.svc details:nth-child(5) .svc-float { --y: -10px; --tilt: 2deg; }
 .svc-float img,
 .svc-pic img {
   position: absolute;
@@ -1316,9 +1331,10 @@ html:not(.js) #shuffle {
   opacity: 0;
   transition: opacity 0.35s ease;   /* at once: the photo is on its way into the row */
 }
-/* the opened row: the text, and the photo on the side it floated on. It
-   unfolds: its fold is a grid whose one row grows from nothing to the height
-   of what is in it (0fr to 1fr, which every browser can animate) */
+/* the opened row: the text under the name, and the photo under the
+   description, on the side it floated on. It unfolds: its fold is a grid
+   whose one row grows from nothing to the height of what is in it (0fr to
+   1fr, which every browser can animate) */
 .svc-fold {
   display: grid;
   animation: svc-fold 1.6s cubic-bezier(0.37, 0, 0.63, 1);
@@ -1326,21 +1342,16 @@ html:not(.js) #shuffle {
 .svc-body {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  /* on the columns of the row above: the text starts where the name does */
+  grid-template-columns: minmax(0, 1fr) var(--svc-d);
   grid-template-areas: "text pic" "tags pic" "cta pic";
   grid-template-rows: auto auto 1fr;
-  column-gap: clamp(28px, 5vw, 72px);
+  column-gap: clamp(16px, 3vw, 48px);
   row-gap: 20px;
   min-height: 0;
   overflow: hidden;
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: clamp(28px, 4vh, 48px) var(--pad) clamp(40px, 6vh, 72px);
-}
-.svc details:nth-child(even) .svc-body {
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-  grid-template-areas: "pic text" "pic tags" "pic cta";
+  padding: clamp(24px, 3vh, 40px) clamp(0px, 4vw, 64px) clamp(40px, 6vh, 72px) calc(var(--svc-n) + clamp(16px, 3vw, 48px));
 }
 .svc-body > div {
   grid-area: text;
@@ -1500,8 +1511,7 @@ html:not(.js) #shuffle {
    a grid whose one row grows from nothing to the height of what is in it),
    the photo is uncovered from the top, then the text comes up */
 @media (max-width: 760px) {
-  .svc .svc-body,
-  .svc details:nth-child(even) .svc-body {
+  .svc .svc-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "pic" "text" "tags" "cta";
     grid-template-rows: none;
@@ -1510,6 +1520,16 @@ html:not(.js) #shuffle {
   }
   .svc-pic {
     aspect-ratio: 3 / 2;
+  }
+}
+/* a phone: no room on the right, so the description goes under the name */
+@media (max-width: 640px) {
+  .svc summary {
+    grid-template-columns: var(--svc-n) minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .svc-sub {
+    grid-column: 2;
   }
 }
 /* =====================================================  STUDIO PAGE  ===== */
@@ -1609,7 +1629,7 @@ html.on-chi.is-deep .bar::after {
   margin-top: clamp(90px, 14vh, 160px);
 }
 
-/* the end of Home: where to go next */
+/* the end of Studio: where to go next */
 .home-end {
   box-sizing: border-box;
   min-height: 70vh;
@@ -1661,12 +1681,6 @@ html[data-menu="dark"] .corner--tr a {
 html[data-menu="light"] .corner--tr a {
   color: var(--ink);
   text-shadow: none;
-}
-
-/* the opening's button, a touch larger */
-.intro .btn {
-  font-size: 0.95rem;
-  padding: 0.85em 1.6em;
 }
 
 /* =========================================  STUDIO, CENTRED  ===== */
@@ -1732,17 +1746,6 @@ html[data-menu="light"] .corner--tr a {
   }
 }
 
-/* =========================================  SERVICES, CENTRED  ===== */
-/* the heading of "Creative, strategy e digital" on the middle of the page */
-.scene--stack > .wrap {
-  margin-inline: auto;
-  padding-left: var(--pad);
-  text-align: center;
-}
-.scene--stack > .wrap .intro-p {
-  margin-inline: auto;
-}
-
 /* ==========================================  HOME, FIRST SCREEN  ===== */
 /* On white, the logo and the phone; the foot fades into the dark blue of the
    page below. */
@@ -1753,8 +1756,12 @@ html[data-menu="light"] .corner--tr a {
   height: 100vh;
   height: 100dvh;
   min-height: 0;
-  padding: 0;
-  display: block;
+  box-sizing: border-box;
+  /* the text and the row of photos (below) in the middle, under the menu */
+  padding: calc(var(--pad) * 2 + 40px) 0 clamp(24px, 5vh, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
 }
 .hero::before {
@@ -1805,8 +1812,8 @@ html.is-full .frame {
   transition: opacity 1.6s ease;
   will-change: transform;
   /* the layer's bottom edge is the first part's, at 85.7% of its own height (1.2 / 1.4);
-     the clouds thin out over the first screen's lower half and are gone before
-     the blue starts turning dark (the last 40vh) */
+     the clouds thin out from 82vh above the first part's foot (around the
+     about block) and are gone before the blue starts turning dark (the last 40vh) */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(85.7% - 82vh), transparent calc(85.7% - 42vh));
   mask-image: linear-gradient(to bottom, #000 calc(85.7% - 82vh), transparent calc(85.7% - 42vh));
 }
@@ -1878,24 +1885,19 @@ html.is-grown .frame .mark {
 .frame .flip.is-done {
   display: none;   /* the last picture of the flipbook: the blue itself */
 }
-/* the first screen's parts once the blue has filled it: the logo small at the
-   top centre (main.js), the statement in the middle, the photos under it */
+/* The first screen once the blue has filled it (the layout of the client's
+   mockup): at the left margin a small kicker, the slogan (its first line bold)
+   and the two ways on; under them the row of photos, running across the whole
+   width. The two sit together in the middle of the screen, under the menu;
+   their sizes follow the height too, so on a short window they still fit. */
 .intro.hero {
-  /* upright, about 3:4 as in the reference */
-  --strip-h: min(36vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.35));
+  /* one photo of the row: about a fifth of the width, a little wider than tall */
+  --tile: clamp(128px, min(19.8vw, 34vh), 340px);
 }
 .hero-text {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  left: var(--pad);
-  right: var(--pad);
-  top: calc(var(--pad) * 2 + 56px);
-  bottom: calc(var(--pad) + var(--strip-h) + 12px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  padding: 0 var(--pad);
   color: #fff;
   opacity: 0;
   transform: translateY(24px);
@@ -1907,83 +1909,109 @@ html.is-text .hero-text {
   opacity: 1;
   transform: none;
 }
-.hero-text .statement {
-  max-width: 22ch;
-  margin: 0;
-  font-size: var(--fs-l);
+.hero-text .kicker {
+  max-width: none;
+  margin: 0 0 clamp(8px, 1.2vw, 16px);
+  font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
   color: #fff;
 }
-/* the slogan as it was at the start: large, tight, the last line paler, each
-   line rising out of its own mask, a beat after the one before */
+/* the three lines the same size: the first bold, the other two regular */
 .hero-text .slogan {
   max-width: none;
-  font-size: clamp(1.6rem, 3.2vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.06;
-  white-space: nowrap;
+  margin: 0;
+  font-size: clamp(1.5rem, min(4.5vw, 7.2vh), 4.6rem);   /* the longest line still on one line on a phone */
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+  color: #fff;
 }
+.slogan > span:first-child {
+  font-weight: 700;
+}
+/* each line rises out of its own mask, a beat after the one before */
 .slogan > span {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 .slogan > span > span {
   display: inline-block;
   transform: translateY(110%);
   transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.1s + var(--l) * 0.25s);
 }
-.slogan > span:nth-child(3) {
-  color: #c7cee7;
-}
 html.is-text .slogan > span > span,
 html:not(.js) .slogan > span > span {
   transform: none;
 }
-@media (max-width: 640px) {
-  .hero-text .slogan {
-    white-space: normal;
-  }
+/* two small controls on one row: a dark pill and a bold link */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(14px, 1.8vw, 24px);
+  margin-top: clamp(18px, 2.6vw, 34px);
 }
-.hero-text .btn {
-  margin-top: 28px;
-  padding: 0.6em 1.15em;   /* smaller than the other buttons */
-  font-size: 0.72rem;
+.hero-actions .btn {
+  padding: 0.6em 1.15em;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
   background: #091956;   /* filled with the dark blue, so it stands out on the lighter one */
   border-color: #091956;
   color: #fff;
 }
-.hero-text .btn:hover {
+.hero-actions .btn:hover {
   background: #fff;
   border-color: #fff;
   color: #091956;
 }
-/* the row of photos along the foot: they come up one after the other */
-.strip {
-  --gap: clamp(8px, 0.8vw, 12px);
-  position: absolute;
-  z-index: 3;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: var(--pad);
-  height: var(--strip-h);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-  --n: 5;   /* photos in view at once */
-  --w: calc((100vw - var(--pad) * 2 - var(--gap) * (var(--n) - 1)) / var(--n));
+.hero-link {
+  color: #fff;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 4px;
 }
-/* the row runs leftwards for ever: it holds the five twice, and moves by one set
-   (half the row plus the gap between the sets) before starting again */
+.hero-link:hover {
+  text-decoration: underline;
+}
+/* a phone: the two controls are still small, but each has room enough for a finger */
+@media (hover: none) {
+  .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+}
+.hero-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* the row of photos: rounded, a little wider than tall, from edge to edge of
+   the screen; they come up one after the other */
+.strip {
+  --gap: clamp(10px, 2.2vw, 20px);
+  position: relative;
+  z-index: 3;
+  height: calc(var(--tile) * 0.82);
+  margin-top: clamp(36px, 8vw, 72px);
+  overflow: hidden;
+}
+/* the row runs leftwards for ever: it holds the seven twice, and moves by one
+   set (half the row plus the gap between the sets) before starting again; a
+   set is wider than any common screen, so the row never shows its end */
 .strip-row {
   display: flex;
   gap: var(--gap);
   width: max-content;
   height: 100%;
-  animation: strip-run 38s linear infinite;
+  animation: strip-run 52s linear infinite;
 }
 @keyframes strip-run {
   to {
@@ -1996,10 +2024,10 @@ html:not(.js) .slogan > span > span {
   }
 }
 .strip a {
-  flex: 0 0 var(--w);
+  flex: 0 0 var(--tile);
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 12px;
   opacity: 0;
   transform: translateY(48px);
   transition:
@@ -2018,7 +2046,7 @@ html.is-strip .strip a {
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-/* a touch of the blue over each, so the five sit together on it; it lifts on hover */
+/* a touch of the blue over each, so they sit together on it; it lifts on hover */
 .strip a::after {
   content: "";
   position: absolute;
@@ -2032,17 +2060,17 @@ html.is-strip .strip a {
 .strip a:hover::after {
   background: transparent;
 }
-/* the project's name, up from the foot of the photo on hover */
+/* the project's name, up from the foot of the photo on hover only */
 .strip a span {
   position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 48px 14px 12px;
+  padding: 40px 12px 10px;
   background: linear-gradient(transparent, rgba(9, 25, 86, 0.85));
   color: #fff;
-  font-size: var(--fs-small);
+  font-size: 12px;
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
@@ -2055,21 +2083,6 @@ html.is-strip .strip a {
   opacity: 1;
   transform: none;
 }
-@media (max-width: 819px) {
-  .intro.hero {
-    --strip-h: min(28vh, calc((100vw - var(--pad) * 2 - 16px) / 3 * 1.45));
-  }
-  .strip {
-    --n: 3;
-  }
-}
-/* no pointer to hover with: the names stay on */
-@media (hover: none) {
-  .strip a span {
-    opacity: 1;
-    transform: none;
-  }
-}
 /* for screen readers and search engines only */
 .vh {
   position: absolute;
@@ -2079,100 +2092,124 @@ html.is-strip .strip a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.hero + .track {
-  padding-top: clamp(90px, 16vh, 180px);
+
+/* =========================================  HOME, ABOUT  ===== */
+/* Who we are, under the row: two lines set right, against one of our photos
+   on the right; the whole block opens Studio. On a phone the photo goes under
+   the text. */
+.home-about {
+  position: relative;
+  z-index: 1;   /* over the drifting light */
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(24px, 5.4vw, 80px);
+  max-width: 1180px;
+  margin: clamp(56px, 8vw, 120px) auto 0;
+  padding: 0 calc(var(--pad) + 5vw);
+  color: #fff;
+  text-decoration: none;
 }
-.hblock--wide .btn {
-  margin-top: clamp(24px, 3vw, 36px);
+.home-about-text {
+  padding-top: clamp(20px, 5vw, 64px);
+  text-align: right;
+}
+.home-about h2 {
+  margin: 0 0 0.35em;
+  font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.home-about p {
+  max-width: 30ch;
+  margin: 0 0 0 auto;
+  font-size: clamp(0.9rem, 1.85vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+.home-about-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 8;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.home-about-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.home-about:hover .home-about-pic img {
+  transform: scale(1.04);
+}
+.home-about:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+@media (max-width: 640px) {
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding: 0 var(--pad);
+  }
+  /* one column: the text reads from the left edge, as the rest of the page */
+  .home-about-text {
+    padding-top: 0;
+    text-align: left;
+  }
+  .home-about p {
+    margin-left: 0;
+  }
 }
 
-/* =========================================  HOME, FIRST SCREEN  ===== */
-/* Between the menu and the running row of photos at the foot (.strip, above):
-   the kicker, the slogan as large as the screen allows, and the two actions,
-   on the left edge. Type and gaps follow the height too, so on a short window
-   the text stays above the row. */
-.intro.hero {
-  --strip-h: min(26vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));
-}
-.intro.hero .hero-text {
-  top: calc(var(--pad) * 2 + 40px);
-  bottom: calc(var(--pad) + var(--strip-h) + 4vh);
-  left: var(--pad);
-  right: var(--pad);
-  width: auto;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  text-align: left;
-}
-.hero-text .kicker {
-  max-width: none;
-  margin: 0 0 clamp(10px, 2.2vh, 18px);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #dbe2f5;   /* 5:1 on the blue */
-}
-.intro.hero .hero-text .slogan {
-  font-size: clamp(1.8rem, min(6.4vw, 8.6vh), 6.6rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-  white-space: normal;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  margin-top: clamp(14px, 3vh, 24px);
-}
-.hero-actions .btn {
-  margin: 0;
-  padding: 0.9em 1.6em;
-  font-size: 0.85rem;
-  min-height: 44px;
+/* =========================================  HOME, CLOSING  ===== */
+/* the end of Home, in the middle: an invitation to talk and a small pill; the
+   footer (same dark blue) follows straight on and carries the business's details */
+.home-close {
   box-sizing: border-box;
-}
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  padding: clamp(96px, 15.5vw, 220px) var(--pad) clamp(40px, 6vw, 72px);
+  text-align: center;
   color: #fff;
-  font-size: 0.9rem;
+}
+.home-close h2 {
+  margin: 0 auto;
+  font-size: clamp(1.05rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.home-close h2 span,
+.home-close h2 strong {
+  display: block;
+}
+.home-close h2 strong {
+  font-size: 1.55em;
+  font-weight: 700;
+}
+.home-close p {
+  margin: clamp(14px, 2.2vw, 28px) auto 0;
+  font-size: clamp(0.8rem, 1.6vw, 1.1rem);
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 1px;
-  transition: opacity 0.2s ease;
 }
-.hero-link:hover {
-  opacity: 0.8;
+.home-close .btn {
+  margin-top: clamp(18px, 3vw, 34px);
+  padding: 0.6em 1.3em;
+  font-size: 12px;
+  /* darker than the page, as the mockup's pill is darker than its blue */
+  background: #020823;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
 }
-.hero-actions a:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-/* a short window (a laptop with the browser's bars): a lower row of photos */
-@media (min-width: 820px) and (max-height: 820px) {
-  .intro.hero {
-    --strip-h: min(24vh, calc((100vw - var(--pad) * 2 - 40px) / 5 * 1.1));
-  }
-}
-@media (max-width: 819px) {
-  .intro.hero {
-    --strip-h: min(28vh, calc((100vw - var(--pad) * 2 - 16px) / 3 * 1.45));
-  }
-  .hero-text .kicker {
-    margin-bottom: 12px;
-    font-size: 11px;
-  }
-  .hero-actions {
-    margin-top: 20px;
-  }
+.home-close .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
 }
 
 /* =========================================  FOOTERS  ===== */
