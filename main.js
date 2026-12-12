@@ -430,7 +430,10 @@
     if (entering && v === studio) enter();
     else {
       entering = false;
-      root.classList.remove('is-entering', 'is-opening');
+      // is-held too: it was set at load for Home's opening (before we knew we came
+      // back from Lavori, or before the hash moved off Home), and only enter() lets
+      // it go; left on, Home could never be scrolled again
+      root.classList.remove('is-entering', 'is-opening', 'is-held');
       root.classList.add('is-revealed');
       ready();
       settle(v);
