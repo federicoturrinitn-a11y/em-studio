@@ -42,11 +42,12 @@ def main():
         sys.exit("index.html has no <body> block to extract")
     markup = body.group(1).strip()
 
-    # project photos travel inside the file too, as data URIs
+    # project photos (and the footer's logo) travel inside the file too, as data URIs
     def inline(m):
+        kind = "png" if m.group(0).endswith(".png") else "jpeg"
         with open(os.path.join(HERE, m.group(0)), "rb") as fh:
-            return "data:image/jpeg;base64," + base64.b64encode(fh.read()).decode("ascii")
-    markup = re.sub(r"img/[\w-]+\.jpg", inline, markup)
+            return "data:image/%s;base64," % kind + base64.b64encode(fh.read()).decode("ascii")
+    markup = re.sub(r"img/[\w-]+\.(?:jpg|png)", inline, markup)
 
     out = u"<title>%s</title>\n\n<style>\n%s\n</style>\n\n%s\n\n<script>\n%s\n</script>\n" % (
         title, css.strip(), markup, js.strip()

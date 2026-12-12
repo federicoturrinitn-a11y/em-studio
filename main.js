@@ -338,7 +338,8 @@
      rises as one block. Once in, the element gets its own markup back. */
   var risers = calm || !('IntersectionObserver' in window) ? [] :
     [].slice.call(document.querySelectorAll('#studio h2, #studio h3, #studio p, #chi-siamo h2, #chi-siamo h3, #chi-siamo p'))
-      .filter(function (el) { return !el.closest('.intro, .steps, .hint, .svc') && el.textContent.trim(); });
+      // the footer is left still: its line sits too low on the screen to ever be seen coming in
+      .filter(function (el) { return !el.closest('.intro, .steps, .hint, .svc, .site-foot') && el.textContent.trim(); });
 
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
