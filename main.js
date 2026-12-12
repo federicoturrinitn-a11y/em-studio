@@ -80,7 +80,9 @@
     root.classList.toggle('on-chi', v.id === 'chi-siamo');
     root.classList.toggle('on-studio', v.id === 'studio');
     jump(v, 0);
+    footReset();
     if (v.id === 'studio') size();
+    footSize();
   }
 
   // every page wears the logo small in the top left corner
@@ -156,6 +158,8 @@
     lift();
     settle(active);
     if (active === studio) scrolled(); else wear(active.id === 'chi-siamo' ? 'paper' : 'navy');
+    footReset();
+    footSize();   // Studio left at its foot: back to the white logo, no band
   });
 
   /* Studio's first part reads straight down: the slogan fills the first
@@ -238,6 +242,43 @@
     root.classList.toggle('is-docked', home && y > 8);
   }
   studio.addEventListener('scroll', scrolled, { passive: true });
+
+  /* The Studio page ends on dark blue (its closing call, then the footer).
+     As soon as that blue comes under the white band at the top, the band
+     goes (is-foot, CSS), so it never whitens the blue; once the blue reaches
+     the middle of the logo and menu line, they turn white on it; once it
+     fills the top of the screen, the band comes back in blue (is-deep), so
+     the type scrolling up never runs into the menu. Back up, the dark tone
+     and the white band return. Where the blue starts and where the band and
+     the menu are is measured in footSize (load, resize, page change), so the
+     scroll only reads scrollTop. */
+  var chi = document.getElementById('chi-siamo'),
+      chiEnd = chi.querySelector('.home-end'),
+      chiMenu = document.querySelector('.corner--tr'),
+      endTop = Infinity, chiBar = 0, chiLine = 0, foot = 0;
+  function footSize() {
+    if (active !== chi) return;
+    endTop = chiEnd.offsetTop;
+    chiBar = bar.offsetHeight;
+    var r = chiMenu.getBoundingClientRect();
+    chiLine = r.top + r.height / 2;
+    footScroll();
+  }
+  function footScroll() {
+    var edge = endTop - chi.scrollTop,   // the blue's top on the screen
+        f = active !== chi ? 0 : edge <= 0 ? 3 : edge <= chiLine ? 2 : edge < chiBar ? 1 : 0;
+    if (f === foot) return;
+    root.classList.toggle('is-foot', f > 0);
+    root.classList.toggle('is-deep', f === 3);
+    if ((f >= 2) !== (foot >= 2)) setTone(f >= 2 ? 'dark' : 'light');
+    foot = f;
+  }
+  // leaving the page, or coming back to it: no blue under the bar
+  function footReset() {
+    foot = 0;
+    root.classList.remove('is-foot', 'is-deep');
+  }
+  chi.addEventListener('scroll', footScroll, { passive: true });
 
   /* ------------------------------------------ the services' examples -- */
 
@@ -403,11 +444,16 @@
   }
   addEventListener('resize', size);
   addEventListener('load', size);
+  addEventListener('resize', footSize);
+  addEventListener('load', footSize);
   // the web font and the pictures arrive late and change the heights: measure again when a section does
   if (window.ResizeObserver) {
-    var again = 0;
+    var again = 0, againFoot = 0;
     var ro = new ResizeObserver(function () { cancelAnimationFrame(again); again = requestAnimationFrame(size); });
     sceneEls.forEach(function (el) { ro.observe(el); });
+    // and the Studio page's blocks above its closing call, for where the blue starts
+    var roFoot = new ResizeObserver(function () { cancelAnimationFrame(againFoot); againFoot = requestAnimationFrame(footSize); });
+    [].forEach.call(chi.children, function (el) { if (el !== chiEnd) roFoot.observe(el); });
   }
   size();
 

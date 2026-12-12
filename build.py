@@ -49,6 +49,12 @@ def main():
             return "data:image/%s;base64," % kind + base64.b64encode(fh.read()).decode("ascii")
     markup = re.sub(r"img/[\w-]+\.(?:jpg|png)", inline, markup)
 
+    # so do the self-hosted Montserrat files the @font-face rules point at
+    def inline_font(m):
+        with open(os.path.join(HERE, m.group(1)), "rb") as fh:
+            return "url(data:font/woff2;base64,%s)" % base64.b64encode(fh.read()).decode("ascii")
+    css = re.sub(r"url\((fonts/[\w.-]+\.woff2)\)", inline_font, css)
+
     out = u"<title>%s</title>\n\n<style>\n%s\n</style>\n\n%s\n\n<script>\n%s\n</script>\n" % (
         title, css.strip(), markup, js.strip()
     )

@@ -16,19 +16,13 @@
     <meta property="og:image" content="https://federicoturrinitn-a11y.github.io/em-studio/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- shortcut: the ?v= is bumped by hand so a browser never pairs a new page with old styles; a build step should stamp it if the site gets one -->
-    <link rel="stylesheet" href="styles.css?v=106" />
-    <script src="main.js?v=74" defer></script>
+    <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
+     subset alongside the stylesheet means the text swaps to it sooner -->
+    <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=107" />
+    <script src="main.js?v=75" defer></script>
   </head>
   <body>
-    <!-- the font loads without holding up the first paint: until it arrives the page shows
-     in its own colour with a fallback face, never as a blank white screen -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
      this flag, so without script the page renders as plain readable content. -->
     <script>

@@ -1,3 +1,23 @@
+/* Montserrat is served from the site itself (fonts/, SIL OFL — see fonts/OFL.txt), so a
+   visit makes no request to a third party. One variable file per subset covers weights
+   300–700; swap shows the fallback face until it arrives, never invisible text. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonts/montserrat-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* palette and type from "EM Studio — Landing page (6)" */
 :root {
   --blue: #334eac;
@@ -1511,6 +1531,20 @@ html.on-contatti.is-top .bar {
 html.on-chi .bar {
   /* the logo and the menu end about --pad + 26px down: solid white to past that, then the fade */
   height: calc(var(--pad) * 2 + 64px);
+  /* the band itself is drawn by ::before (white) and ::after (dark blue, at the page's end) */
+  background: none;
+  /* the base .bar's mask would fade the white too early: off here */
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html.on-chi .bar::before,
+html.on-chi .bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
+}
+html.on-chi .bar::before {
   background: linear-gradient(
     to bottom,
     #fff 0%,
@@ -1520,9 +1554,30 @@ html.on-chi .bar {
     rgba(255, 255, 255, 0.18) 90%,
     rgba(255, 255, 255, 0) 100%
   );
-  /* the base .bar's mask would fade the white too early: off here */
-  -webkit-mask-image: none;
-  mask-image: none;
+}
+/* At the end of Studio, on its dark blue (closing call and footer): as soon as
+   the blue comes under the band the white goes (is-foot), so it never whitens
+   the blue, and the logo and the menu turn white as the blue reaches them
+   (data-tone="dark"); once the blue fills the top of the screen the band comes
+   back in the same blue (is-deep), so the big type scrolling up never runs
+   into the menu. All set by main.js; scrolling back up undoes it. */
+html.on-chi .bar::after {
+  background: linear-gradient(
+    to bottom,
+    #091956 0%,
+    #091956 55%,
+    rgba(9, 25, 86, 0.85) 65%,
+    rgba(9, 25, 86, 0.5) 78%,
+    rgba(9, 25, 86, 0.18) 90%,
+    rgba(9, 25, 86, 0) 100%
+  );
+  opacity: 0;
+}
+html.on-chi.is-foot .bar::before {
+  opacity: 0;
+}
+html.on-chi.is-deep .bar::after {
+  opacity: 1;
 }
 /* on the same left edge as the text on Home */
 .about {
