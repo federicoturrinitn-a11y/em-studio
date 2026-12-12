@@ -100,13 +100,13 @@ html.menu-dark .corner--tr a{color:#fff;transition:color .2s;}
    and turns white once the photo has landed */
 .project.is-open{opacity:1;visibility:visible;transition:opacity .45s ease,background-color .5s ease;}
 .project.is-parting{background-color:transparent;}
-/* A slim frosted band behind the logo and the menu, so the project page scrolls
-   under them cleanly: just tall enough for the two, with the page showing blurred
-   through it as it passes. A crisp edge with a hairline rather than a fade: a fade
-   would also fade the blur, and the slim band would read as a smudge. */
-html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;right:0;height:var(--bar-h);
-  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:0 1px 0 rgba(9,25,86,.06);}
+/* A slim band behind the logo and the menu that is only a blur, as on Home: the
+   project page going under them turns soft, with no tint, so it never reads as a
+   lighter strip. No saturate(): it shifts the colours and shows where the band is.
+   It runs a little past --bar-h and the blur dissolves downward there, so it has no edge. */
+html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;right:0;height:calc(var(--bar-h) + 16px);
+  background:transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);}
 /* the menu on the band's middle line, level with the logo (0.65em is half its line) */
 html.is-project .corner--tr{top:calc(var(--bar-h) / 2 - .65em);}
 .p-top,.p-hero,.p-body,.p-gallery,.p-next{max-width:1240px;margin-left:auto;margin-right:auto;}
