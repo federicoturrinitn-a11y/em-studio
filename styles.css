@@ -1192,10 +1192,21 @@ html:not(.js) #shuffle {
    project's photo beside the name; opening the row shows that photo beside
    the text (main.js). */
 .svc {
-  --svc-n: clamp(48px, 12vw, 150px);   /* the number's column: the names start after it */
-  --svc-d: clamp(150px, 26vw, 340px);  /* the description's column, on the right */
-  --svc-fs: clamp(1.55rem, 4.2vw, 3.5rem);
-  margin: 0 var(--pad);
+  --svc-n: clamp(40px, 6.5vw, 96px);   /* the number's column: the names start after it */
+  --svc-d: clamp(160px, 27vw, 370px);  /* the description's column, on the right */
+  /* the names and row padding scale so the five closed rows fill the full
+     height under the top header bar on any desktop viewport */
+  --svc-fs: clamp(1.65rem, min(4.6vw, 7.8vh), 4rem);
+  --svc-py: clamp(14px, calc((100svh - var(--pad) * 2 - 40px - clamp(12px, 2vh, 24px) - 5 * var(--svc-fs) * 1.1) / 10), 68px);
+  /* full width edge-to-edge, and full height below the top header bar */
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: calc(var(--pad) * 2 + 40px) 0 clamp(12px, 2vh, 24px);
 }
 .svc summary {
   position: relative;
@@ -1203,8 +1214,7 @@ html:not(.js) #shuffle {
   grid-template-columns: var(--svc-n) minmax(0, 1fr) var(--svc-d);
   align-items: center;
   column-gap: clamp(16px, 3vw, 48px);
-  /* a little air on the right too, so the description sits in from the edge */
-  padding: clamp(26px, 4.1vw, 52px) clamp(0px, 4vw, 64px) clamp(26px, 4.1vw, 52px) 0;
+  padding: var(--svc-py) var(--pad);
   cursor: pointer;
   list-style: none;
   /* leaving: the band goes a moment later; pointing (below): at once */
@@ -1217,11 +1227,11 @@ html:not(.js) #shuffle {
 .svc summary::-webkit-details-marker {
   display: none;
 }
-/* the number, level with the top of the name */
+/* the number, level with the top of the name, on the page's left edge (--pad)
+   as the text above it */
 .svc-n {
   align-self: start;
   margin-top: calc(var(--svc-fs) * 0.22);
-  padding-left: clamp(8px, 4vw, 48px);
   font-size: 11px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -1280,7 +1290,7 @@ html:not(.js) #shuffle {
   top: calc(50% + var(--y));
   --gap: clamp(24px, 3vw, 50px);   /* from the words */
   left: calc(100% + var(--gap));
-  width: clamp(110px, 10vw, 160px);
+  width: clamp(90px, min(10vw, 17vh), 160px);   /* smaller on a short window, as the rows */
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 8px;
@@ -1351,7 +1361,7 @@ html:not(.js) #shuffle {
   min-height: 0;
   overflow: hidden;
   width: 100%;
-  padding: clamp(24px, 3vh, 40px) clamp(0px, 4vw, 64px) clamp(40px, 6vh, 72px) calc(var(--svc-n) + clamp(16px, 3vw, 48px));
+  padding: clamp(14px, 2.6vh, 36px) var(--pad) clamp(20px, 4vh, 48px) calc(var(--pad) + var(--svc-n) + clamp(16px, 3vw, 48px));
 }
 .svc-body > div {
   grid-area: text;
@@ -1368,6 +1378,9 @@ html:not(.js) #shuffle {
   position: relative;
   display: block;
   aspect-ratio: 4 / 5;
+  /* never taller than the screen leaves under the band and the row's name,
+     so the opened row fits on one screen (the photo is cropped, not squeezed) */
+  max-height: clamp(200px, 100svh - var(--pad) * 2 - 40px - var(--svc-py) * 2 - var(--svc-fs) * 1.1 - 9vh, 520px);
   overflow: hidden;
   border-radius: 12px;
   color: #fff;
@@ -1515,7 +1528,7 @@ html:not(.js) #shuffle {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "pic" "text" "tags" "cta";
     grid-template-rows: none;
-    padding-top: 8px;
+    padding: 8px var(--pad) clamp(20px, 4vh, 48px);
     overflow: hidden;
   }
   .svc-pic {
@@ -1524,6 +1537,9 @@ html:not(.js) #shuffle {
 }
 /* a phone: no room on the right, so the description goes under the name */
 @media (max-width: 640px) {
+  .svc {
+    --svc-py: clamp(14px, 3vh, 26px);
+  }
   .svc summary {
     grid-template-columns: var(--svc-n) minmax(0, 1fr);
     row-gap: 8px;
