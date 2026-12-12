@@ -1551,20 +1551,17 @@ html.on-contatti.is-top .bar {
 html.on-chi .bar {
   /* the logo and the menu end about --pad + 26px down: solid white to past that, then the fade */
   height: calc(var(--pad) * 2 + 64px);
-  /* the band itself is drawn by ::before (white) and ::after (dark blue, at the page's end) */
+  /* the band itself is drawn by ::before (white) */
   background: none;
   /* the base .bar's mask would fade the white too early: off here */
   -webkit-mask-image: none;
   mask-image: none;
 }
-html.on-chi .bar::before,
-html.on-chi .bar::after {
+html.on-chi .bar::before {
   content: "";
   position: absolute;
   inset: 0;
   transition: opacity 0.4s ease;
-}
-html.on-chi .bar::before {
   background: linear-gradient(
     to bottom,
     #fff 0%,
@@ -1575,29 +1572,19 @@ html.on-chi .bar::before {
     rgba(255, 255, 255, 0) 100%
   );
 }
-/* At the end of Studio, on its dark blue (closing call and footer): as soon as
-   the blue comes under the band the white goes (is-foot), so it never whitens
-   the blue, and the logo and the menu turn white as the blue reaches them
-   (data-tone="dark"); once the blue fills the top of the screen the band comes
-   back in the same blue (is-deep), so the big type scrolling up never runs
-   into the menu. All set by main.js; scrolling back up undoes it. */
-html.on-chi .bar::after {
-  background: linear-gradient(
-    to bottom,
-    #091956 0%,
-    #091956 55%,
-    rgba(9, 25, 86, 0.85) 65%,
-    rgba(9, 25, 86, 0.5) 78%,
-    rgba(9, 25, 86, 0.18) 90%,
-    rgba(9, 25, 86, 0) 100%
-  );
-  opacity: 0;
-}
+/* At the end of every page, on its dark blue (the closing call and the footer):
+   as soon as the blue comes under the band, the band goes altogether (is-foot,
+   set by main.js) and stays gone down to the foot, so no band or fade ever
+   sits over the closing or the footer; on Studio the logo and the menu turn
+   white as the blue reaches them (data-tone="dark"). Scrolling back up brings
+   the band back. */
 html.on-chi.is-foot .bar::before {
   opacity: 0;
 }
-html.on-chi.is-deep .bar::after {
-  opacity: 1;
+html.on-studio.is-foot .bar,
+html.on-contatti.is-foot .bar {
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 /* on the same left edge as the text on Home */
 .about {

@@ -233,6 +233,7 @@
   function size() {
     sceneTops = sceneEls.map(function (el) { return el.offsetTop; });
     barH = bar.offsetHeight;
+    if (active === studio) homeEndTop = topIn(homeEnd, studio);   // the services open and close: again here
     scrolled();
   }
 
@@ -240,45 +241,67 @@
     var y = studio.scrollTop, home = split && active === studio;
     atmosphere(y);
     root.classList.toggle('is-docked', home && y > 8);
+    footScroll();
   }
   studio.addEventListener('scroll', scrolled, { passive: true });
 
-  /* The Studio page ends on dark blue (its closing call, then the footer).
-     As soon as that blue comes under the white band at the top, the band
-     goes (is-foot, CSS), so it never whitens the blue; once the blue reaches
-     the middle of the logo and menu line, they turn white on it; once it
-     fills the top of the screen, the band comes back in blue (is-deep), so
-     the type scrolling up never runs into the menu. Back up, the dark tone
-     and the white band return. Where the blue starts and where the band and
-     the menu are is measured in footSize (load, resize, page change), so the
+  /* Every page ends on dark blue: Home on its closing chat, Studio on its
+     closing call, Contatti on the footer, and the footer under each. As soon
+     as that blue comes under the band at the top, the band goes altogether
+     (is-foot, CSS) and stays gone down to the foot, so no band or fade ever
+     sits over the closing or the footer; on Studio, once the blue reaches the
+     middle of the logo and menu line, they turn white on it (on Home and
+     Contatti they already are). Back up, the band (and on Studio the dark
+     tone) return. Where the blue starts and where the band and the menu are
+     is measured in footSize and size (load, resize, page change), so the
      scroll only reads scrollTop. */
   var chi = document.getElementById('chi-siamo'),
       chiEnd = chi.querySelector('.home-end'),
       chiMenu = document.querySelector('.corner--tr'),
-      endTop = Infinity, chiBar = 0, chiLine = 0, foot = 0;
+      endTop = Infinity, chiBar = 0, chiLine = 0, foot = 0,
+      homeEnd = studio.querySelector('.home-close'), homeEndTop = Infinity,
+      con = document.getElementById('contatti'),
+      conEnd = con.querySelector('.site-foot'), conEndTop = Infinity, conBar = 0;
+  // where an element starts in its scrolling page, measured from the page's top
+  function topIn(el, page) {
+    return el.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop;
+  }
   function footSize() {
-    if (active !== chi) return;
-    endTop = chiEnd.offsetTop;
-    chiBar = bar.offsetHeight;
-    var r = chiMenu.getBoundingClientRect();
-    chiLine = r.top + r.height / 2;
+    if (active === chi) {
+      endTop = chiEnd.offsetTop;
+      chiBar = bar.offsetHeight;
+      var r = chiMenu.getBoundingClientRect();
+      chiLine = r.top + r.height / 2;
+    } else if (active === studio) {
+      homeEndTop = topIn(homeEnd, studio);
+    } else if (active === con) {
+      conEndTop = topIn(conEnd, con);
+      conBar = bar.offsetHeight;
+    }
     footScroll();
   }
   function footScroll() {
-    var edge = endTop - chi.scrollTop,   // the blue's top on the screen
-        f = active !== chi ? 0 : edge <= 0 ? 3 : edge <= chiLine ? 2 : edge < chiBar ? 1 : 0;
+    var edge, f = 0;   // the blue's top on the screen
+    if (active === chi) {
+      edge = endTop - chi.scrollTop;
+      f = edge <= chiLine ? 2 : edge < chiBar ? 1 : 0;
+    } else if (active === studio) {
+      f = homeEndTop - studio.scrollTop < barH ? 1 : 0;
+    } else if (active === con) {
+      f = conEndTop - con.scrollTop < conBar ? 1 : 0;
+    }
     if (f === foot) return;
     root.classList.toggle('is-foot', f > 0);
-    root.classList.toggle('is-deep', f === 3);
-    if ((f >= 2) !== (foot >= 2)) setTone(f >= 2 ? 'dark' : 'light');
+    if (active === chi && (f >= 2) !== (foot >= 2)) setTone(f >= 2 ? 'dark' : 'light');
     foot = f;
   }
-  // leaving the page, or coming back to it: no blue under the bar
+  // leaving the page, or coming back to it: the band back
   function footReset() {
     foot = 0;
-    root.classList.remove('is-foot', 'is-deep');
+    root.classList.remove('is-foot');
   }
   chi.addEventListener('scroll', footScroll, { passive: true });
+  con.addEventListener('scroll', footScroll, { passive: true });
 
   /* ------------------------------------------ the services' examples -- */
 
