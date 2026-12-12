@@ -424,6 +424,15 @@
           dx = row ? f.left - l.left : (f.left - rf.left) - (l.left - rl.left),
           dy = row ? f.top - l.top : (f.top - rf.top) - (l.top - rl.top),
           s = k % 3 === 2 ? size[k] / parseFloat(getComputedStyle(el).fontSize) : 1;
+      // the row's line and dark band (::before) stretch or draw in to the row's new size
+      if (row && l.width && l.height && (Math.abs(f.width - l.width) > 0.5 || Math.abs(f.height - l.height) > 0.5)) {
+        try {
+          svcFlips.push(el.animate([
+            { transformOrigin: '0 0', transform: 'scale(' + f.width / l.width + ', ' + f.height / l.height + ')' },
+            { transformOrigin: '0 0', transform: 'none' }
+          ], { duration: SVC_GLIDE, easing: SVC_EASE, delay: wait || 0, fill: 'backwards', pseudoElement: '::before' }));
+        } catch (err) {}   // a browser that cannot animate it: it changes at once, as before
+      }
       if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(s - 1) < 0.005) return;
       svcFlips.push(el.animate([
         { transformOrigin: '0 0', transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')' },

@@ -1334,7 +1334,7 @@ html:not(.js) #shuffle {
   transition: opacity 0.5s ease !important;
 }
 .svc.is-busy details:not([open]) summary:hover,
-.svc.is-busy .custom-row:not(.is-active):hover {
+.svc.is-busy .custom-row:not(.is-active):hover::before {
   background-color: transparent;
 }
 /* (the few words beside a name stay, though the pointer is over it) */
@@ -1571,8 +1571,8 @@ html.js .svc .svc-list {
 .custom-row {
   width: 100%;
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
   background: transparent;
+  isolation: isolate;   /* its band (::before) under its words, not under the page */
   color: #fff;
   font: inherit;
   text-align: left;
@@ -1585,12 +1585,25 @@ html.js .svc .svc-list {
   padding: var(--svc-py) var(--pad);
   transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.custom-row:first-child {
+/* the row's line and dark band are drawn on their own layer, so that when
+   the list narrows or widens they glide to their new width with the names
+   (main.js) instead of snapping to it */
+.custom-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-row:first-child::before {
   border-top: 0;
 }
 .custom-row:hover {
-  background: #020823;
   z-index: 3;
+}
+.custom-row:hover::before {
+  background: #020823;
 }
 .custom-row:hover .svc-float {
   opacity: 1;
@@ -1628,7 +1641,7 @@ html.js .svc .svc-list {
   flex-direction: column;
   justify-content: center;
 }
-.split-row.is-active {
+.split-row.is-active::before {
   background: #020823;
 }
 .split-row {
