@@ -100,13 +100,13 @@ html.menu-dark .corner--tr a{color:#fff;transition:color .2s;}
    and turns white once the photo has landed */
 .project.is-open{opacity:1;visibility:visible;transition:opacity .45s ease,background-color .5s ease;}
 .project.is-parting{background-color:transparent;}
-/* A slim band behind the logo and the menu that is only a blur, as on Home: the
-   project page going under them turns soft, with no tint, so it never reads as a
-   lighter strip. No saturate(): it shifts the colours and shows where the band is.
-   It runs a little past --bar-h and the blur dissolves downward there, so it has no edge. */
-html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;right:0;height:calc(var(--bar-h) + 16px);
-  background:transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);}
+/* A slim white band behind the logo and the menu, as on Studio: solid white at the
+   very top so they always read, even over a dark photo; then a long soft fade to
+   nothing below them, so the band has no edge and never shows as a strip. The
+   project scrolling up is covered by the white as it nears the top. A plain
+   gradient: no blur and no mask are needed. */
+html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;right:0;height:calc(var(--bar-h) + 24px);
+  background:linear-gradient(to bottom,#fff 0%,#fff 50%,rgba(255,255,255,.85) 62%,rgba(255,255,255,.5) 76%,rgba(255,255,255,.18) 89%,rgba(255,255,255,0) 100%);}
 /* the menu on the band's middle line, level with the logo (0.65em is half its line) */
 html.is-project .corner--tr{top:calc(var(--bar-h) / 2 - .65em);}
 .p-top,.p-hero,.p-body,.p-gallery,.p-next{max-width:1240px;margin-left:auto;margin-right:auto;}
@@ -424,11 +424,11 @@ html.is-project .corner--tr{top:calc(var(--bar-h) / 2 - .65em);}
 
   /* ------------------------------------------ back to the home page -- */
 
-  // the logo takes the page back to its start: the project closed, the row back to the first photo
+  // the logo takes you Home, with the same leave as the menu's Home link
+  // (leave() is a hoisted function declaration below)
   mark.addEventListener('click', function () {
     if (leaveStart) return;
-    if (openIdx >= 0) { close(); page.scrollTop = 0; }
-    tx = Math.round(x / loop) * loop;   // the nearest turn of the loop where the first photo leads
+    leave('index.html#home');
   });
 
   /* Home, Studio and Contatti live on the home page. Rather than cut to it,

@@ -1509,23 +1509,30 @@ html.on-chi.is-top .bar,
 html.on-contatti.is-top .bar {
   opacity: 1;
 }
-/* On Studio the band is slim and only a blur: the text going under the docked
-   logo and the menu turns soft, with no tint, so it never reads as a lighter
-   strip. The blur is only here: Studio is a still white page, so it costs
-   little, while on Home's drifting first part it made the scroll lag. */
+/* On Studio the band is slim and white: solid white at the very top, behind the
+   docked logo and the menu, so they always read, even over a dark photo; then a
+   long soft fade to nothing below them, so the band has no edge and never shows
+   as a strip. The text scrolling up is covered by the white as it nears the top.
+   A plain gradient: no blur and no mask are needed. */
 html.on-chi {
   --bar-h: clamp(48px, 2.4vw + 34px, 64px);
 }
 html.on-chi .bar {
-  /* a little taller than the band, so the fade sits below the logo and menu line */
-  height: calc(var(--bar-h) + 16px);
-  background: transparent;
-  /* blur only: a saturate() would shift the colours and show where the band is */
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  /* the blur dissolves downward, as Home's bar does, so it has no edge */
-  -webkit-mask-image: linear-gradient(#000 60%, transparent);
-  mask-image: linear-gradient(#000 60%, transparent);
+  /* taller than the band, so the fade runs on below the logo and menu line */
+  height: calc(var(--bar-h) + 24px);
+  /* opaque down to just past the logo and menu line, then an eased fade */
+  background: linear-gradient(
+    to bottom,
+    #fff 0%,
+    #fff 50%,
+    rgba(255, 255, 255, 0.85) 62%,
+    rgba(255, 255, 255, 0.5) 76%,
+    rgba(255, 255, 255, 0.18) 89%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  /* the base .bar's mask would fade the white too early: off here */
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 /* the logo docks in the middle of the slim band rather than at --pad from the top */
 html.on-chi.is-grown.is-top .mark {
