@@ -411,11 +411,12 @@
   size();
 
 
-  // the logo takes Home and Studio back to their top, and Contatti to Home
+  // the logo takes Studio and Contatti to Home (the curtain, as from the menu),
+  // and Home itself back to its top
   mark.addEventListener('click', function () {
     if (!split) return;
-    if (active.id === 'contatti') location.hash = '#home';
-    else active.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    if (active === studio) active.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    else location.hash = '#home';
   });
 
   /* ------------------------------------------------------ the sequence -- */
