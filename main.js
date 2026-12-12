@@ -388,6 +388,42 @@
     s.tags.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $p('panel-tags').appendChild(li); });
     $p('panel-cta').setAttribute('data-svc', s.svc);
   }
+  /* Opening and closing, the list changes its layout at once (narrower, the
+     names smaller, the rows closer) and every row, number and name then
+     glides from where it was to where it now is (FLIP): only transforms move,
+     so nothing jumps. Animating the columns' widths themselves jerked: the
+     browser cannot blend them smoothly, and the panel, squeezed thin for a
+     moment, grew very tall and pushed the list down. */
+  var svcFlips = [], svcWrap = view.querySelector('.split-panel-wrap'), svcLeaving = 0,
+      SVC_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)', SVC_GLIDE = 700;
+  function svcParts() {
+    var out = [];
+    splitRows.forEach(function (r) { out.push(r, r.querySelector('.svc-n'), r.querySelector('.svc-name')); });
+    return out;
+  }
+  function svcRelayout(change, wait) {
+    if (calm) return change();
+    var els = svcParts(),
+        first = els.map(function (el) { return el.getBoundingClientRect(); }),   // where they are seen now, mid-glide too
+        // how big a name is seen now: its type size times any glide still under way
+        size = els.map(function (el, k) { return k % 3 === 2 ? parseFloat(getComputedStyle(el).fontSize) * (first[k].width / el.offsetWidth || 1) : 0; });
+    svcFlips.forEach(function (a) { a.cancel(); });
+    svcFlips = [];
+    change();
+    var last = els.map(function (el) { return el.getBoundingClientRect(); });
+    els.forEach(function (el, k) {
+      var f = first[k], l = last[k], row = k % 3 === 0, rf = first[k - k % 3], rl = last[k - k % 3],
+          // a number or a name moves within its row, which moves itself: only its own share
+          dx = row ? f.left - l.left : (f.left - rf.left) - (l.left - rl.left),
+          dy = row ? f.top - l.top : (f.top - rf.top) - (l.top - rl.top),
+          s = k % 3 === 2 ? size[k] / parseFloat(getComputedStyle(el).fontSize) : 1;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(s - 1) < 0.005) return;
+      svcFlips.push(el.animate([
+        { transformOrigin: '0 0', transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')' },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: SVC_GLIDE, easing: SVC_EASE, delay: wait || 0, fill: 'backwards' }));
+    });
+  }
   function openSplit(i) {
     var switching = activeSplit >= 0 && activeSplit !== i;
     activeSplit = i;
@@ -401,18 +437,34 @@
       setTimeout(function () { renderPanel(i); splitPanel.classList.remove('is-switching'); }, 160);
     } else {
       renderPanel(i);
-      view.classList.add('has-active');
-      list.classList.add('is-open');
+      clearTimeout(svcLeaving);
+      svcWrap.removeAttribute('style');
+      svcRelayout(function () {
+        view.classList.add('has-active');
+        list.classList.add('is-open');
+      });
     }
   }
   function closeSplit() {
+    if (activeSplit < 0) return;
     activeSplit = -1;
-    view.classList.remove('has-active');
-    list.classList.remove('is-open');
-    splitRows.forEach(function (r) {
-      r.classList.remove('is-active');
-      r.setAttribute('aria-expanded', 'false');
-    });
+    // the panel fades out where it is, out of the way, and then the list widens back
+    var v = view.getBoundingClientRect(), w = svcWrap.getBoundingClientRect();
+    svcRelayout(function () {
+      svcWrap.style.cssText = 'left:' + (w.left - v.left) + 'px;top:' + (w.top - v.top) +
+        'px;width:' + w.width + 'px;height:' + w.height + 'px;right:auto';
+      view.classList.remove('has-active');
+      list.classList.remove('is-open');
+      splitRows.forEach(function (r) {
+        r.classList.remove('is-active');
+        r.setAttribute('aria-expanded', 'false');
+      });
+    }, 250);   // the panel's fade in the CSS, nearly over
+    // its position follows the list's new place: the section may have moved
+    var v2 = view.getBoundingClientRect();
+    svcWrap.style.top = (w.top - v2.top) + 'px';
+    clearTimeout(svcLeaving);
+    svcLeaving = setTimeout(function () { svcWrap.removeAttribute('style'); }, 400);   // the fade's time in the CSS
   }
   $p('panel-close').addEventListener('click', closeSplit);
   $p('panel-prev').addEventListener('click', function () {

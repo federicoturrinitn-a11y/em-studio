@@ -1601,14 +1601,16 @@ html.js .svc .svc-list {
     opacity: 0;
   }
 }
-/* the list and the panel side by side: the panel's column grows from nothing */
+/* the list and the panel side by side. The columns change at once: the rows,
+   numbers and names glide from where they were (main.js, relayout) and the
+   panel slides in, so nothing is seen to jump */
 .split-view {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 0fr;
   gap: 0;
   align-items: stretch;
   width: 100%;
-  transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), gap 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .split-view.has-active {
   grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
@@ -1625,13 +1627,31 @@ html.js .svc .svc-list {
   background: #020823;
 }
 .split-row {
-  will-change: grid-template-columns, padding, transform;
-  transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.45s ease, opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* closing, the few words come back once the names have nearly settled */
+.split-view:not(.has-active) .split-row .svc-sub {
+  animation: split-sub-in 0.5s ease 0.45s both;
+}
+@keyframes split-sub-in {
+  from {
+    opacity: 0;
+  }
 }
 .split-view.has-active .split-row {
   grid-template-columns: clamp(30px, 3.2vw, 44px) minmax(0, 1fr) auto;
   padding-block: clamp(14px, 2vh, 24px);
-  transform: translateX(-8px);
+  /* 8px to the left, as a place (not a transform) so the glide ends there */
+  left: -8px;
+}
+/* closed, the panel is out of the page's flow: its text, squeezed into the
+   empty column, would otherwise make the list very tall. While it fades out
+   main.js holds it where it was. */
+.split-view:not(.has-active) .split-panel-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
 }
 .split-view.has-active .split-row .svc-sub,
 .split-view.has-active .svc-float {
@@ -1645,6 +1665,7 @@ html.js .svc .svc-list {
 }
 .split-view.has-active .split-row .svc-name {
   font-size: clamp(1.35rem, 2.5vw, 2.4rem);
+  white-space: nowrap;   /* "Content creator" on one line beside its arrow */
 }
 .split-arrow {
   font-size: 18px;
@@ -1667,15 +1688,18 @@ html.js .svc .svc-list {
   display: flex;
   align-items: center;
 }
+/* one after the other. Opening: the list draws in to the left first (main.js,
+   0.7s), then the panel comes in. Closing: the panel goes first, quickly,
+   then the list widens back (main.js waits for it). */
 .split-panel-wrap {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.85s ease, visibility 0s linear 0.95s;
+  transition: opacity 0.3s ease, visibility 0s linear 0.35s;
 }
 .split-view.has-active .split-panel-wrap {
   opacity: 1;
   visibility: visible;
-  transition-delay: 0.08s, 0s;
+  transition: opacity 0.55s ease 0.6s, visibility 0s;
 }
 .split-panel {
   width: 100%;
@@ -1686,11 +1710,12 @@ html.js .svc .svc-list {
   padding: clamp(20px, 2.8vw, 36px);
   opacity: 0;
   transform: translateX(28px);
-  transition: opacity 0.82s ease 0.08s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.4, 0, 1, 1);
 }
 .split-view.has-active .split-panel {
   opacity: 1;
   transform: none;
+  transition: opacity 0.55s ease 0.6s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
 }
 .split-panel.is-switching .panel-inner {
   opacity: 0;
