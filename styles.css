@@ -1891,7 +1891,7 @@ html.js .svc .svc-list {
 
 /* the page about the studio: white, one column of sections under the logo */
 #chi-siamo {
-  background: #fff;
+  background: var(--blue);
 }
 /* the page scrolls under the menu: the frosted bar (white here) keeps it clean */
 html.on-chi.is-top .bar,
@@ -2025,66 +2025,250 @@ html[data-menu="light"] .corner--tr a {
   text-shadow: none;
 }
 
-/* =========================================  STUDIO, CENTRED  ===== */
-/* the whole Studio page reads on the middle of the screen */
-#chi-siamo .about {
-  margin-inline: auto;
-  max-width: 1100px;
-  padding-left: var(--pad);
-  text-align: center;
+/* =====================================  STUDIO, BLUE AND WHITE BANDS  ===== */
+/* The page as the mockup: the statement on Home's blue, who we are and our
+   strength on white with our photos, the team and the closing call back on
+   the blue, the footer on the dark blue. main.js turns the logo and the menu
+   white or dark with the band under them. */
+.st-hero,
+.st-blue {
+  background: var(--blue);
+  color: #fff;
 }
-#chi-siamo .statement,
-#chi-siamo h2,
-#chi-siamo .intro-p {
-  margin-inline: auto;
+.st-white {
+  background: #fff;
+  color: var(--navy);
 }
-/* one centred column of text instead of two side by side */
-#chi-siamo .cols {
-  grid-template-columns: 1fr;
-  max-width: 60ch;
-  margin-inline: auto;
-  gap: 0;
+#chi-siamo .eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: inherit;
 }
-#chi-siamo .team-head {
+#chi-siamo .btn--solid {
+  padding: 0.62em 1.35em;
+  font-size: 0.8rem;
+}
+.st-blue .btn--solid {
+  border-color: var(--navy);
+}
+.st-blue .btn--solid:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--navy);
+}
+
+/* the opening: two lines, the second bold, and the few words under them */
+.st-hero {
+  box-sizing: border-box;
+  min-height: 88vh;
+  min-height: 88svh;
+  display: flex;
   flex-direction: column;
   justify-content: center;
-}
-#chi-siamo .team-head .lead {
-  max-width: 60ch;
-}
-/* the flow: each dot at the middle of its column, the line from the first to the last */
-#chi-siamo .steps::before {
-  left: 10%;
-  right: 10%;
-}
-#chi-siamo .steps li {
-  padding: 84px clamp(8px, 1.2vw, 20px) 0;
-}
-#chi-siamo .steps li::before {
-  left: calc(50% - 9px);
-}
-/* Studio's closing call on the dark blue of the footer under it, as Home's is */
-#chi-siamo .home-end {
   align-items: center;
   text-align: center;
-  padding-left: var(--pad);
-  background: #091956;
+  padding: calc(var(--pad) * 2 + 60px) var(--pad) clamp(60px, 9vh, 110px);
 }
-#chi-siamo .home-end h2 {
-  max-width: 20ch;
+.st-hero-title,
+.st-end-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
-#chi-siamo .home-end .links {
+.st-hero-title span,
+.st-hero-title strong,
+.st-end-title span,
+.st-end-title strong {
+  display: block;
+}
+.st-hero-title strong,
+.st-end-title strong {
+  font-weight: 700;
+}
+.st-hero-p {
+  max-width: 46ch;
+  margin: clamp(26px, 3.6vw, 48px) auto 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* a heading in two voices: the bold line in blue, the rest in navy */
+.st-title {
+  margin: 0 0 clamp(22px, 2.8vw, 36px);
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.st-title strong {
+  display: block;
+  font-weight: 700;
+  color: var(--blue);
+}
+.st-title span {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.78em;
+  line-height: 1.35;
+  color: var(--navy);
+}
+.st-blue .st-title strong {
+  color: #fff;
+}
+.st-p {
+  max-width: 44ch;
+  margin: 0 0 clamp(26px, 3vw, 40px);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.st-p strong {
+  font-weight: 700;
+}
+.st-title--c,
+.st-p--c {
+  margin-inline: auto;
+}
+.st-p--c {
+  max-width: 50ch;
+}
+
+/* our photos, in the rounded cards of the mockup */
+.st-pic {
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  background: var(--navy);
+}
+.st-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* who we are: the photo on the left, the words on the right */
+.st-who {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(32px, 6.5vw, 110px);
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vh, 150px) var(--pad) clamp(40px, 7vh, 90px);
+}
+.st-pic--who {
+  aspect-ratio: 9 / 8;
+}
+.st-who-text {
+  max-width: 34em;
+}
+
+/* our strength: centred, between two photos set askew at the sides */
+.st-force {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(120px, 20vh, 230px) clamp(var(--pad), 22vw, 300px) clamp(120px, 20vh, 230px);
+  text-align: center;
+}
+.st-pic--tilt {
+  position: absolute;
+  width: clamp(130px, 14.5vw, 210px);
+  aspect-ratio: 14 / 15;
+  box-shadow: 0 24px 50px rgba(9, 25, 86, 0.18);
+}
+.st-pic--l {
+  left: clamp(12px, 7vw, 110px);
+  bottom: clamp(40px, 8vh, 90px);
+  transform: rotate(-6deg);
+}
+.st-pic--r {
+  right: clamp(12px, 6vw, 100px);
+  top: clamp(36px, 6vh, 70px);
+  transform: rotate(7deg);
+}
+
+/* the team: the four of us in dark cards, dealt again by Rimescola */
+.st-mix {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(90px, 14vh, 160px) var(--pad) clamp(70px, 12vh, 140px);
+  text-align: center;
+}
+.st-mix .people {
+  max-width: 760px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+  gap: clamp(10px, 1.3vw, 16px);
+}
+.st-mix .people li {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
+  min-height: 74px;
+  padding: 14px 12px;
+  border-radius: clamp(12px, 1.3vw, 18px);
+  background: var(--navy);
+  color: #fff;
 }
-@media (max-width: 640px) {
-  /* on a phone the steps run down: each dot over its step */
-  #chi-siamo .steps li {
-    padding: 26px 0 0;
+.st-mix .people b {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.st-mix .people span {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* the closing call, still on the blue, then the footer */
+.st-end {
+  padding: clamp(70px, 12vh, 140px) var(--pad) clamp(90px, 14vh, 160px);
+  text-align: center;
+}
+.st-end-title {
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+}
+.st-end .st-p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 900px) {
+  .st-who {
+    grid-template-columns: 1fr;
   }
-  #chi-siamo .steps li::before,
-  #chi-siamo .steps li:nth-child(even)::before {
-    left: calc(50% - 6px);
-    top: 0;
+  .st-pic--who {
+    max-width: 560px;
+  }
+  /* the two photos go above and below the words, still askew */
+  .st-force {
+    padding: clamp(80px, 12vh, 120px) var(--pad);
+  }
+  .st-pic--tilt {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: clamp(120px, 34vw, 190px);
+  }
+  .st-pic--l {
+    margin: 0 0 48px 6%;
+  }
+  .st-pic--r {
+    order: 9;
+    margin: 48px 6% 0 auto;
+  }
+  .st-force {
+    display: flex;
+    flex-direction: column;
+  }
+  .st-mix .people {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

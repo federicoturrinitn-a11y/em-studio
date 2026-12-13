@@ -72,7 +72,7 @@
 
   function show(v) {
     if (v.id === 'contatti') wear('navy');
-    if (v.id === 'chi-siamo') wear('paper');
+    if (v.id === 'chi-siamo') wear('blue');
     rewatch(v);
     views.forEach(function (x) { x.classList.toggle('is-active', x === v); });
     current(v);
@@ -92,7 +92,7 @@
 
   // the colour a page opens in, and the logo's tone on it
   function dress(v) {
-    return SCENES[v === studio ? sceneEls[0].getAttribute('data-scene') : v.id === 'contatti' ? 'navy' : 'paper'];
+    return SCENES[v === studio ? sceneEls[0].getAttribute('data-scene') : v.id === 'contatti' ? 'navy' : 'blue'];
   }
 
   /* The next page's colour falls over the screen like a curtain, under the
@@ -157,7 +157,7 @@
     if (!e.persisted || !active) return;
     lift();
     settle(active);
-    if (active === studio) scrolled(); else wear(active.id === 'chi-siamo' ? 'paper' : 'navy');
+    if (active === studio) scrolled(); else wear(active.id === 'chi-siamo' ? 'blue' : 'navy');
     footReset();
     footSize();   // Studio left at its foot: back to the white logo, no band
   });
@@ -165,8 +165,7 @@
   /* Studio's first part reads straight down: the slogan fills the first
      screen, and each block after it fades up as the scroll brings it in. */
   var studio = document.getElementById('studio'),
-      steps = document.getElementById('steps'),
-      stepEls = [].slice.call(steps.children);
+      stepEls = [].slice.call(document.querySelectorAll('#steps > li'));
 
   /* ------------------------------------------------------- colour -- */
 
@@ -255,10 +254,15 @@
      tone) return. Where the blue starts and where the band and the menu are
      is measured in footSize and size (load, resize, page change), so the
      scroll only reads scrollTop. */
+  /* Studio alternates blue and white bands (the opening, who we are, the
+     team and the call, the footer): the logo and the menu wear the tone of
+     the band under their line, and the white band at the top shows only
+     while white is all that is under it. */
   var chi = document.getElementById('chi-siamo'),
-      chiEnd = chi.querySelector('.home-end'),
+      chiBands = [].slice.call(chi.querySelectorAll('.st-hero, .st-white, .st-blue, .site-foot')),
+      chiTops = [], chiDark = chiBands.map(function (el) { return !el.classList.contains('st-white'); }),
       chiMenu = document.querySelector('.corner--tr'),
-      endTop = Infinity, chiBar = 0, chiLine = 0, foot = 0,
+      chiBar = 0, chiLine = 0, foot = 0,
       homeEnd = studio.querySelector('.home-close'), homeEndTop = Infinity,
       con = document.getElementById('contatti'),
       conEnd = con.querySelector('.site-foot'), conEndTop = Infinity, conBar = 0;
@@ -268,7 +272,7 @@
   }
   function footSize() {
     if (active === chi) {
-      endTop = chiEnd.offsetTop;
+      chiTops = chiBands.map(function (el) { return topIn(el, chi); });
       chiBar = bar.offsetHeight;
       var r = chiMenu.getBoundingClientRect();
       chiLine = r.top + r.height / 2;
@@ -281,10 +285,11 @@
     footScroll();
   }
   function footScroll() {
-    var edge, f = 0;   // the blue's top on the screen
+    var f = 0;   // 1: blue under the band, so no band
     if (active === chi) {
-      edge = endTop - chi.scrollTop;
-      f = edge <= chiLine ? 2 : edge < chiBar ? 1 : 0;
+      var y = chi.scrollTop, under = chiBand(y + chiLine);
+      f = chiDark[chiBand(y)] || chiTops.some(function (t, i) { return chiDark[i] && t > y && t < y + chiBar; }) ? 1 : 0;
+      setTone(chiDark[under] ? 'dark' : 'light');
     } else if (active === studio) {
       f = homeEndTop - studio.scrollTop < barH ? 1 : 0;
     } else if (active === con) {
@@ -292,8 +297,13 @@
     }
     if (f === foot) return;
     root.classList.toggle('is-foot', f > 0);
-    if (active === chi && (f >= 2) !== (foot >= 2)) setTone(f >= 2 ? 'dark' : 'light');
     foot = f;
+  }
+  // which of Studio's bands is at this height of the page
+  function chiBand(p) {
+    var j = 0;
+    while (j + 1 < chiTops.length && chiTops[j + 1] <= p) j++;
+    return j;
   }
   // leaving the page, or coming back to it: the band back
   function footReset() {
@@ -578,9 +588,9 @@
     var again = 0, againFoot = 0;
     var ro = new ResizeObserver(function () { cancelAnimationFrame(again); again = requestAnimationFrame(size); });
     sceneEls.forEach(function (el) { ro.observe(el); });
-    // and the Studio page's blocks above its closing call, for where the blue starts
+    // and the Studio page's bands, for where each blue and white starts
     var roFoot = new ResizeObserver(function () { cancelAnimationFrame(againFoot); againFoot = requestAnimationFrame(footSize); });
-    [].forEach.call(chi.children, function (el) { if (el !== chiEnd) roFoot.observe(el); });
+    chiBands.forEach(function (el) { roFoot.observe(el); });
   }
   size();
 
@@ -795,8 +805,12 @@
   slots = slots.slice(0, 4);
 
   function pick() {
-    var rest = pool.slice(1).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
-    return [pool[0]].concat(rest).sort(function () { return Math.random() - 0.5; });
+    var now = slots.map(function (li) { return li.innerHTML; }).join(), next;
+    do {   // never the same order twice in a row
+      var rest = pool.slice(1).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+      next = [pool[0]].concat(rest).sort(function () { return Math.random() - 0.5; });
+    } while (next.join() === now);
+    return next;
   }
 
   document.getElementById('shuffle').addEventListener('click', function () {

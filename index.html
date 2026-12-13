@@ -19,8 +19,8 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=118" />
-    <script src="main.js?v=89" defer></script>
+    <link rel="stylesheet" href="styles.css?v=119" />
+    <script src="main.js?v=90" defer></script>
   </head>
   <body>
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
@@ -231,150 +231,87 @@
       <!-- The studio itself: who we are, the team and how a project runs.
            A whole page of its own, like Contatti, that scrolls down. -->
       <section class="view" id="chi-siamo" aria-label="Studio">
-        <div class="about">
-          <p class="statement">
-            Le storie più interessanti sono quelle che sanno distinguersi.
-          </p>
-          <p class="intro-p">
-            Ci piace guardare oltre, trovare il valore dietro ogni realtà e
-            trasformarlo in idee, identità e progetti creativi.
-          </p>
-
-          <p class="eyebrow">Chi siamo</p>
-          <h2>
-            EM Studio è uno studio creativo in continua evoluzione, dove idee,
-            competenze e punti di vista diversi si incontrano.
+        <!-- the first screen, on Home's blue: the statement, its lines under it -->
+        <div class="st-hero">
+          <h2 class="st-hero-title">
+            <span>Le storie interessanti sono quelle</span>
+            <strong>che sanno distinguersi</strong>
           </h2>
-          <div class="cols">
-            <p>
-              Diamo forma alle idee attraverso strategia, branding, design,
-              fotografia, video e comunicazione digitale, dando vita a progetti
-              che spaziano dall'identità di un brand alla sua presenza online.
-            </p>
-            <p>
-              Un team di professionisti che collabora, sperimenta e cambia forma
-              in base ai progetti, mantenendo sempre una visione condivisa.
+          <p class="st-hero-p">
+            Ci piace guardare oltre, trovare il valore dietro ogni realtà
+            e trasformarlo in idee, identità e progetti creativi.
+          </p>
+        </div>
+
+        <!-- who we are: one of our photos beside the words -->
+        <div class="st-white">
+          <div class="st-who">
+            <figure class="st-pic st-pic--who">
+              <img src="img/studio/chi-siamo.jpg" alt="Il catalogo Atelier impaginato da EM Studio" width="900" height="800" loading="lazy" />
+            </figure>
+            <div class="st-who-text">
+              <p class="eyebrow">Chi siamo</p>
+              <h2 class="st-title">
+                <strong>EM Studio è più di uno studio creativo</strong>
+                <span>è uno spazio in continua evoluzione, dove idee, competenze e punti di vista diversi si incontrano</span>
+              </h2>
+              <p class="st-p">
+                Ogni realtà ha qualcosa che la distingue.
+                <strong>Noi guardiamo oltre</strong>, troviamo nuove prospettive e
+                le trasformiamo in <strong>strategie, identità e progetti creativi.</strong>
+              </p>
+              <a class="btn btn--solid" href="lavori.html">Scopri i nostri progetti</a>
+            </div>
+          </div>
+
+          <!-- what makes the difference, between two of our photos set askew -->
+          <div class="st-force">
+            <figure class="st-pic st-pic--tilt st-pic--l">
+              <img src="img/studio/forza-1.jpg" alt="Un artigiano scolpisce la pietra, dal progetto Pedretti" width="560" height="600" loading="lazy" />
+            </figure>
+            <figure class="st-pic st-pic--tilt st-pic--r">
+              <img src="img/studio/forza-2.jpg" alt="Fuochi d'artificio sul palco di un festival, dal progetto Horizon" width="560" height="600" loading="lazy" />
+            </figure>
+            <p class="eyebrow">Il nostro punto di forza</p>
+            <h2 class="st-title st-title--c">
+              <strong>Dietro un buon progetto<br />non c'è solo creatività</strong>
+            </h2>
+            <p class="st-p st-p--c">
+              Servono idee, visione e qualcuno che sappia trasformarle in realtà.
+              Noi mettiamo insieme <strong>le competenze giuste</strong>, cambiamo prospettiva
+              e diamo forma a <strong>progetti che spaccano</strong>.
             </p>
           </div>
-          <a class="btn" href="lavori.html">Scopri i nostri progetti</a>
+        </div>
 
-          <p class="eyebrow">Il nostro punto di forza</p>
-          <h2>Dietro un buon progetto non c'è solo creatività.</h2>
-          <p class="intro-p">
-            Servono idee, visione e qualcuno che sappia trasformarle in realtà.
-            Noi mettiamo insieme le competenze giuste, cambiamo prospettiva e
-            diamo forma a progetti che spaccano.
-          </p>
-
-          <p class="eyebrow">The creative mix</p>
-          <h2>Non tutti i progetti hanno bisogno dello stesso team.</h2>
-          <div class="team-head">
-            <p class="lead">
+        <!-- the team and the closing call, on the blue -->
+        <div class="st-blue">
+          <div class="st-mix">
+            <p class="eyebrow">The creative mix</p>
+            <h2 class="st-title st-title--c">
+              <strong>Non tutti i progetti hanno<br />bisogno dello stesso team</strong>
+            </h2>
+            <p class="st-p st-p--c">
               Ogni progetto ha il suo mix. Le competenze entrano in gioco quando
               servono, mantenendo un'unica direzione creativa.
             </p>
-            <button class="btn btn--solid" id="shuffle" type="button">
-              Rimescola il team
-            </button>
+            <button class="btn btn--solid" id="shuffle" type="button">Rimescola il team</button>
+            <!-- the team; Rimescola deals them again in a new order (main.js) -->
+            <ul class="people" id="people">
+              <li><b>Emily</b><span>Direzione creativa</span></li>
+              <li><b>Federico</b><span>Sviluppatore</span></li>
+              <li><b>Angela</b><span>Videomaker</span></li>
+              <li><b>Fabiana</b><span>Social media</span></li>
+            </ul>
           </div>
-          <!-- all eight are the pool; main.js deals four of them, Emily always in -->
-          <ul class="people" id="people">
-            <li>
-              <i style="background: #334eac">E</i><b>Emily</b
-              ><span>Direzione creativa</span>
-            </li>
-            <li>
-              <i style="background: #091956">G</i><b>Giulia R.</b
-              ><span>Strategia</span>
-            </li>
-            <li>
-              <i style="background: #5783e4">M</i><b>Marco T.</b
-              ><span>Fotografia</span>
-            </li>
-            <li>
-              <i style="background: #ad988a">S</i><b>Sara L.</b
-              ><span>Video</span>
-            </li>
-            <li>
-              <i style="background: #2c4a9e">L</i><b>Luca B.</b
-              ><span>Sviluppo web</span>
-            </li>
-            <li>
-              <i style="background: #5783e4">C</i><b>Chiara V.</b
-              ><span>Social &amp; ads</span>
-            </li>
-            <li>
-              <i style="background: #334eac">D</i><b>Davide M.</b
-              ><span>Grafica</span>
-            </li>
-            <li>
-              <i style="background: #ad988a">E</i><b>Elena F.</b
-              ><span>Data &amp; analytics</span>
-            </li>
-          </ul>
-        <!-- the flow closes the page: five steps on a straight line, each one
-         lighting up as the scroll brings it in -->
-        <div class="hblock flow" id="flow">
-          <p class="eyebrow">Il nostro flusso di lavoro</p>
-          <p class="flow-title">La creatività è solo una parte del lavoro.</p>
-          <p class="intro-p">
-            Dietro ogni progetto ci sono ascolto, scelte e una direzione precisa.
-            Partiamo dagli obiettivi, troviamo nuove prospettive e mettiamo
-            insieme le competenze giuste per trasformare le idee in qualcosa di
-            concreto.
-          </p>
-          <ol class="steps" id="steps">
-            <li>
-              <span class="n">01</span>
-              <h3><span>Ascolto</span></h3>
-              <p>
-                Entriamo nella realtà del cliente e comprendiamo persone,
-                obiettivi, esigenze e contesto.
-              </p>
-            </li>
-            <li>
-              <span class="n">02</span>
-              <h3><span>Analisi</span></h3>
-              <p>
-                Studiamo ciò che esiste già per individuare punti di
-                forza, criticità e opportunità.
-              </p>
-            </li>
-            <li>
-              <span class="n">03</span>
-              <h3><span>Strategia</span></h3>
-              <p>
-                Costruiamo una direzione chiara, capace di guidare tutte
-                le scelte creative.
-              </p>
-            </li>
-            <li>
-              <span class="n">04</span>
-              <h3><span>Produzione</span></h3>
-              <p>
-                Trasformiamo la strategia in contenuti, immagini, video e
-                comunicazione.
-              </p>
-            </li>
-            <li>
-              <span class="n">05</span>
-              <h3><span>Evoluzione</span></h3>
-              <p>
-                Osserviamo i risultati e utilizziamo ciò che impariamo per
-                migliorare il progetto nel tempo.
-              </p>
-            </li>
-          </ol>
-        </div>
-        </div>
-        <!-- the end of Studio, as at the end of Home: where to go from here -->
-        <div class="home-end dark">
-          <p class="eyebrow">Let's talk</p>
-          <h2>Le idee migliori iniziano spesso con una chiacchierata.</h2>
-          <p class="intro-p">Hai un progetto o una nuova idea? Raccontacelo.</p>
-          <div class="links">
-            <a class="btn btn--solid" href="tel:+393201551726">Beviamoci un caffè ↗</a>
-            <a class="btn" href="#contatti">Parliamo del tuo progetto ↗</a>
+
+          <div class="st-end">
+            <h2 class="st-end-title">
+              <span>Le idee migliori iniziano spesso</span>
+              <strong>con una chiacchierata</strong>
+            </h2>
+            <p class="st-p st-p--c">Hai un progetto o una nuova idea? Raccontacelo.</p>
+            <a class="btn btn--solid" href="#contatti">Parliamo del tuo progetto</a>
           </div>
         </div>
         <footer class="site-foot">
