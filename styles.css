@@ -190,7 +190,10 @@ html.is-grown.is-top .mark {
       calc(-50% + var(--pad) + var(--logo-h) * var(--dock-s) / 2)
     )
     scale(var(--dock-s));
-  transition-duration: 0.8s;
+  /* the same slow, calm glide as on the Lavori page */
+  transition:
+    transform 1.6s var(--ease),
+    opacity 0.6s ease;
 }
 
 /* On Home, before the page scrolls, the logo parts around the phone: em to
