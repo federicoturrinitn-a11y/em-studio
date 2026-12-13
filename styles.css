@@ -2058,11 +2058,12 @@ html[data-menu="light"] .corner--tr a {
   color: var(--navy);
 }
 
-/* the opening: two lines, the second bold, and the few words under them */
+/* the opening: two lines, the second bold, and the few words under them,
+   on a blue that fills the whole first screen */
 .st-hero {
   box-sizing: border-box;
-  min-height: 88vh;
-  min-height: 88svh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2078,9 +2079,17 @@ html[data-menu="light"] .corner--tr a {
   letter-spacing: -0.015em;
   line-height: 1.08;
 }
-.st-hero-title span,
+/* by class, never "span": the text's rise (main.js) wraps its lines in spans
+   of its own, which must keep their own size and display */
+/* while a text rises its lines' masks reach a little below it (.rl) and give
+   that back with a negative margin, which escaped through the text's own
+   margin: the text stood a pixel or two taller, then shrank as it was handed
+   back. Kept inside, it keeps the size it will have. */
+#chi-siamo .rv-on {
+  display: flow-root;
+}
+.st-l,
 .st-hero-title strong,
-.st-end-title span,
 .st-end-title strong {
   display: block;
 }
@@ -2109,7 +2118,7 @@ html[data-menu="light"] .corner--tr a {
   font-weight: 700;
   color: var(--blue);
 }
-.st-title span {
+.st-title .st-sub {
   display: block;
   margin-top: 0.15em;
   font-size: 0.78em;
