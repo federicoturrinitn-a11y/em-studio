@@ -19,8 +19,8 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=122" />
-    <script src="main.js?v=90" defer></script>
+    <link rel="stylesheet" href="styles.css?v=123" />
+    <script src="main.js?v=91" defer></script>
   </head>
   <body>
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
@@ -31,8 +31,8 @@
       try {
         if (sessionStorage.getItem("em-from") === "lavori") {
           var h = location.hash;
-          document.body.style.backgroundColor = h === "#contatti" ? "#091956" : h === "#chi-siamo" ? "#ffffff" : "#334eac";
-          document.documentElement.setAttribute("data-tone", h === "#chi-siamo" ? "light" : "dark");
+          document.body.style.backgroundColor = h === "#contatti" ? "#091956" : "#334eac";
+          document.documentElement.setAttribute("data-tone", "dark");
           // and the first screen already filled: without this its white opening
           // paper (.intro.hero) showed until main.js caught up, a white flash
           document.documentElement.classList.add("is-full");

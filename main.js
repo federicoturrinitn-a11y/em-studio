@@ -129,14 +129,31 @@
     clearTimeout(swap);
     fall(dress(v));
     swap = setTimeout(function () {
+      var again = v === studio && !calm;
+      if (again) hideHome();
       show(v);
       lift();
       settle(v);
       land(false);
+      // back on Home its words and photos come in again, as at the opening,
+      // rather than being there already as the curtain goes
+      if (again) requestAnimationFrame(function () {
+        requestAnimationFrame(function () { root.classList.add('is-text', 'is-strip'); });
+      });
     }, calm ? 0 : FALL + 150);         // the curtain down, plus a beat
   }
 
   addEventListener('hashchange', go);
+
+  // Home's words and photos back to where they start, at once: going out
+  // through their transitions they would only turn round halfway
+  function hideHome() {
+    root.classList.add('is-reset');
+    root.classList.remove('is-text', 'is-strip');
+    getComputedStyle(document.querySelector('.hero-text')).opacity;   // commit the hidden state
+    document.querySelector('.strip a') && getComputedStyle(document.querySelector('.strip a')).opacity;
+    root.classList.remove('is-reset');
+  }
 
   /* Lavori is a page of its own. Rather than cut to it, close the logo back
      to the middle as on any change of page, turn the colour to its white, then

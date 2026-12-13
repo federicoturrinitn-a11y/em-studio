@@ -2573,6 +2573,13 @@ html.is-strip .strip a {
   opacity: 1;
   transform: none;
 }
+/* back on Home from another page: the words and the photos go back to their
+   start at once, under the curtain, to come in again (main.js) */
+html.is-reset .hero-text,
+html.is-reset .slogan > span > span,
+html.is-reset .strip a {
+  transition: none !important;
+}
 .strip img {
   position: absolute;
   inset: 0;
