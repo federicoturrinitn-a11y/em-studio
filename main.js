@@ -590,6 +590,15 @@
 
   function rewatch(v) {
     if (!seen) return;
+    // Studio's words come in again on every visit: back to hidden, under the
+    // curtain, with their own markup, to rise as the page shows again
+    if (v.id === 'chi-siamo') risers.forEach(function (el) {
+      if (el.closest('.view') !== v) return;
+      clearTimeout(el.riseT);
+      if (el.riseFrom != null) { el.innerHTML = el.riseFrom; el.riseFrom = null; }
+      el.classList.remove('rv-on', 'rv-in');
+      el.classList.add('rv');
+    });
     risers.concat(stepEls).forEach(function (el) {
       if (el.closest('.view') !== v || (el.tagName === 'LI' ? el.classList.contains('on') : !el.classList.contains('rv'))) return;
       seen.unobserve(el);
