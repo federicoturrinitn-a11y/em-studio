@@ -2301,11 +2301,35 @@ html[data-menu="light"] .corner--tr a {
   padding: clamp(70px, 12vh, 140px) var(--pad) clamp(90px, 14vh, 160px);
   text-align: center;
 }
+/* the same look as the end of Home (.home-close): a smaller first line, the
+   second larger and bold, the line under it and the dark pill */
 .st-end-title {
-  margin-bottom: clamp(22px, 2.6vw, 34px);
+  margin-bottom: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.st-end-title strong {
+  font-size: 1.55em;
 }
 .st-end .st-p {
-  color: rgba(255, 255, 255, 0.9);
+  margin-top: clamp(14px, 2.2vw, 28px);
+  font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  font-weight: 500;
+  color: #fff;
+}
+.st-end .btn {
+  margin-top: clamp(18px, 3vw, 34px);
+  padding: 0.6em 1.3em;
+  font-size: 12px;
+  background: #091956;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.st-end .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
 }
 
 @media (max-width: 900px) {
@@ -2510,10 +2534,11 @@ html.is-text .hero-text {
 .hero-text .slogan {
   max-width: none;
   margin: 0;
-  /* the whole width: the longest line ("A project built around you.", about
-     13.4 times the type size) reaches the right margin, as long as the
-     three lines leave room for the photos under them (10.5vh) */
-  font-size: min(calc((100vw - 2 * var(--pad)) / 13.4), 10.5vh);
+  /* nearly the whole width: the longest line ("A project built around you.",
+     about 13.4 times the type size) stops a little short of the right margin
+     (/15.2, about 88%), as long as the three lines leave room for the photos
+     under them (9.3vh) */
+  font-size: min(calc((100vw - 2 * var(--pad)) / 15.2), 9.3vh);
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.1;
