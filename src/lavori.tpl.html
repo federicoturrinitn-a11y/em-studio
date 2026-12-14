@@ -208,6 +208,9 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
       still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function pad(n) { return ('0' + n).slice(-2); }
+  // where a cover is cut, when its subject is not in the middle (projects.json "pos"); the same everywhere it shows
+  function posOf(p) { return p.pos || ''; }
+  function coverTag(p, extra) { return '<img src="' + p.photos[0] + '" alt=""' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + (extra || '') + '>'; }
 
   // one card per project; the script lays them out and wraps them round
   var cards = projects.map(function (p, i) {
@@ -215,7 +218,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     a.className = 'w-card';
     a.href = '#';
     a.setAttribute('aria-label', p.name + ' — ' + p.kind);
-    a.innerHTML = '<img src="' + p.photos[0] + '" alt="" draggable="false">';
+    a.innerHTML = coverTag(p, ' draggable="false"');
     a.addEventListener('click', function (e) { e.preventDefault(); if (!dragged && ready) choose(i, a); });
     return a;
   });
@@ -354,6 +357,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     var p = projects[i], nx = projects[(i + 1) % N];
     page.querySelector('.p-count').textContent = pad(i + 1) + ' / ' + pad(N);
     hero.querySelector('img').src = p.photos[0];
+    hero.querySelector('img').style.objectPosition = posOf(p);
     page.querySelector('.p-name').textContent = p.name;
     page.querySelector('.p-meta').textContent = p.kind;
     var list = page.querySelector('.p-list');
@@ -362,6 +366,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     page.querySelector('.p-gallery').innerHTML = p.photos.slice(1).map(function (s) { return '<img src="' + s + '" alt="" loading="lazy">'; }).join('');
     page.querySelector('.p-next-name').textContent = nx.name;
     page.querySelector('.p-next-pic img').src = nx.photos[0];
+    page.querySelector('.p-next-pic img').style.objectPosition = posOf(nx);
     page.scrollTop = 0;
   }
 
@@ -387,7 +392,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     var b = hero.getBoundingClientRect(),
         m = document.createElement('div');
     m.className = 'morph';
-    m.innerHTML = '<img src="' + projects[i].photos[0] + '" alt="">';
+    m.innerHTML = coverTag(projects[i]);
     m.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
     document.body.appendChild(m);
     m.getBoundingClientRect();   // commit the start before moving
