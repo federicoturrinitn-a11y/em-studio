@@ -1838,22 +1838,16 @@ html.js .svc .svc-list {
 }
 /* what it includes: one quiet line, the items set apart by dots */
 .panel-tags {
-  gap: 4px 0;
+  gap: 8px;
   margin-bottom: clamp(22px, 2.4vw, 30px);
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  align-self: stretch;
 }
+/* each in its own rounded pill */
 .panel-tags li {
-  border: 0;
-  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
   font-size: 0.78rem;
   color: #fff;
-}
-.panel-tags li:not(:last-child)::after {
-  content: "·";
-  margin: 0 0.6em;
-  color: #9fb0e8;
 }
 .panel-pic {
   position: relative;

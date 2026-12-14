@@ -385,7 +385,6 @@
     btn.setAttribute('aria-expanded', 'false');
     // the row's number, name (with its floating photo) and few words, as in the page
     [].forEach.call(d.firstElementChild.childNodes, function (n) { btn.appendChild(n.cloneNode(true)); });
-    btn.insertAdjacentHTML('beforeend', '<span class="split-arrow" aria-hidden="true">→</span>');
     btn.addEventListener('click', function () {
       if (activeSplit === i) closeSplit(); else openSplit(i);
     });
