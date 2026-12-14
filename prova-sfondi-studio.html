@@ -139,13 +139,13 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
 
   // ---------- 3 · dots ----------
   var cv = document.querySelector('#bg3 canvas'), cx = cv.getContext('2d'), dpr = 1, dots = [], waves = [],
-      en, dox, doy;   // 3b: each dot's glow and push, fading slowly, so the pointer leaves a wake
+      en;   // 3b: each dot's size, shrinking back slowly, so the pointer leaves a wake
   function sizeDots() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr;
     var gap = W < 700 ? 22 : 28; dots = [];
     for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) dots.push(x, y);
-    en = new Float32Array(dots.length / 2); dox = new Float32Array(en.length); doy = new Float32Array(en.length);
+    en = new Float32Array(dots.length / 2);
   }
   function ripple(x, y) { waves.push({ x: x, y: y, t: performance.now() }); if (waves.length > 4) waves.shift(); }
   function stepDots(now, trail, dt) {
@@ -154,16 +154,15 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
     cx.fillStyle = '#fff';
     var R = trail ? (W < 700 ? 170 : 280) : 150, push = trail ? 30 : 14,
         // what is left after this frame, by the clock, not by the frame: the same wake on any screen
-        fadeE = Math.pow(0.4, dt), fadeP = Math.pow(0.35, dt);
+        fadeE = Math.pow(0.2, dt);
     for (var i = 0; i < dots.length; i += 2) {
       var x = dots[i], y = dots[i + 1], dx = x - ptr.x, dy = y - ptr.y, d = Math.sqrt(dx * dx + dy * dy) || 1,
           k = d < R ? 1 - d / R : 0, r = 1.1 + k * k * 2.6, a = 0.22 + k * 0.6, ox = dx / d * k * push, oy = dy / d * k * push;
       if (trail) {
         // a dot keeps what the pointer gave it and lets it go slowly: the wake
         var n = i / 2, e = en[n] = Math.max(en[n] * fadeE, k);
-        if (Math.abs(ox) > Math.abs(dox[n])) dox[n] += (ox - dox[n]) * 0.25; else dox[n] *= fadeP;
-        if (Math.abs(oy) > Math.abs(doy[n])) doy[n] += (oy - doy[n]) * 0.25; else doy[n] *= fadeP;
-        ox = dox[n]; oy = doy[n]; r = 1.1 + e * e * 3; a = 0.22 + e * 0.65;
+        // only the size stays behind: the dots go back to their places at once, so the wake has no gaps
+        r = 1.1 + e * e * 3; a = 0.22 + e * 0.65;
       }
       for (var j = 0; j < waves.length; j++) {
         var w = waves[j], age = (now - w.t) / 1000, ring = age * 520, wd = Math.sqrt((x - w.x) * (x - w.x) + (y - w.y) * (y - w.y)),
