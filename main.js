@@ -475,17 +475,7 @@
     wave(-1);
     if (switching) {
       splitPanel.classList.add('is-switching');
-      setTimeout(function () {
-        renderPanel(i);
-        // a swipe: the next one comes in from the side opposite to where the last one went
-        var dir = splitPanel.getAttribute('data-dir');
-        if (dir) {
-          splitPanel.setAttribute('data-dir', dir + '-in');
-          splitPanel.getBoundingClientRect();
-        }
-        splitPanel.classList.remove('is-switching');
-        splitPanel.removeAttribute('data-dir');
-      }, 160);
+      setTimeout(function () { renderPanel(i); splitPanel.classList.remove('is-switching'); }, 160);
     } else {
       renderPanel(i);
       clearTimeout(svcLeaving);
@@ -527,24 +517,64 @@
   addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && activeSplit >= 0) closeSplit();
   });
-  /* On a phone a sideways swipe on the card goes to the next service (to the
-     left) or the one before (to the right), round the five; the content slides
-     out the way the finger went. A mostly vertical move is the page's scroll
-     and is left alone. */
-  var svcTouch = null;
+  /* On a phone the card's content follows a sideways drag of the finger; let
+     go past 60px and it slides off that way while the next service (dragged
+     left) or the one before (dragged right) comes in from the other side,
+     round the five; short of that it springs back. A move that starts mostly
+     vertical is the page's scroll and is left alone (CSS: touch-action). */
+  var svcTouch = null, svcInner = $p('panel-inner'), svcSliding = false;
+  function svcSlide(next, dir) {   // dir: -1 the content leaves to the left, 1 to the right
+    var w = splitPanel.offsetWidth * 0.5;
+    svcSliding = true;
+    svcInner.style.transition = 'transform 0.2s ease-in, opacity 0.2s ease-in';
+    svcInner.style.transform = 'translateX(' + dir * w + 'px)';
+    svcInner.style.opacity = '0';
+    setTimeout(function () {
+      activeSplit = next;
+      splitRows.forEach(function (r, k) {
+        r.classList.toggle('is-active', k === next);
+        r.setAttribute('aria-expanded', k === next ? 'true' : 'false');
+      });
+      renderPanel(next);
+      svcInner.style.transition = 'none';
+      svcInner.style.transform = 'translateX(' + -dir * w + 'px)';
+      svcInner.getBoundingClientRect();   // commit the far side before it comes in
+      svcInner.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+      svcInner.style.transform = '';
+      svcInner.style.opacity = '';
+      setTimeout(function () { svcInner.style.transition = ''; svcSliding = false; }, 420);
+    }, 200);
+  }
   splitPanel.addEventListener('touchstart', function (e) {
-    var t = e.touches[0];
-    svcTouch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+    if (svcSliding || e.touches.length !== 1) { svcTouch = null; return; }
+    svcTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY, drag: null };
   }, { passive: true });
-  splitPanel.addEventListener('touchend', function (e) {
+  splitPanel.addEventListener('touchmove', function (e) {
     if (!svcTouch || activeSplit < 0) return;
-    var t = e.changedTouches[0], dx = t.clientX - svcTouch.x, dy = t.clientY - svcTouch.y;
-    svcTouch = null;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    var n = SERVICES.length;
-    splitPanel.setAttribute('data-dir', dx < 0 ? 'next' : 'prev');
-    openSplit((activeSplit + (dx < 0 ? 1 : -1) + n) % n);
+    var dx = e.touches[0].clientX - svcTouch.x, dy = e.touches[0].clientY - svcTouch.y;
+    if (svcTouch.drag === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) svcTouch.drag = Math.abs(dx) > Math.abs(dy);
+    if (!svcTouch.drag) return;
+    svcTouch.dx = dx;
+    svcInner.style.transition = 'none';
+    svcInner.style.transform = 'translateX(' + dx + 'px)';
+    svcInner.style.opacity = String(1 - Math.min(Math.abs(dx) / 320, 0.6));
   }, { passive: true });
+  function svcRelease() {
+    if (!svcTouch) return;
+    var dx = svcTouch.dx || 0, drag = svcTouch.drag;
+    svcTouch = null;
+    if (!drag) return;
+    if (Math.abs(dx) > 60) {
+      var n = SERVICES.length;
+      svcSlide((activeSplit + (dx < 0 ? 1 : -1) + n) % n, dx < 0 ? -1 : 1);
+    } else {   // not far enough: back into place
+      svcInner.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+      svcInner.style.transform = '';
+      svcInner.style.opacity = '';
+    }
+  }
+  splitPanel.addEventListener('touchend', svcRelease, { passive: true });
+  splitPanel.addEventListener('touchcancel', svcRelease, { passive: true });
 
 
   /* ------------------------------------------------- the text rising -- */

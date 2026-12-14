@@ -449,6 +449,10 @@ html.js .view.is-active {
   inset: 0;
   display: block;
   overflow-y: auto;
+  /* up and down only: anything a little wider than the screen (on a phone
+     Home was 20px wider) must never let the page slide sideways */
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
   overscroll-behavior: contain;
   /* no scrollbar: it appeared only once the opening let the page scroll, and
      narrowed the page so everything slid left; the wheel and touch still scroll */
@@ -1745,23 +1749,10 @@ html.js .svc .svc-list {
 .panel-inner {
   transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* a swipe on a phone (main.js): the content leaves the way the finger went
-   and the next one comes in from the other side */
-.split-panel.is-switching[data-dir="next"] .panel-inner {
-  transform: translateX(-32px);
-}
-.split-panel.is-switching[data-dir="prev"] .panel-inner {
-  transform: translateX(32px);
-}
-.split-panel[data-dir="next-in"] .panel-inner,
-.split-panel[data-dir="prev-in"] .panel-inner {
-  transition: none;
-}
-.split-panel[data-dir="next-in"] .panel-inner {
-  transform: translateX(32px);
-}
-.split-panel[data-dir="prev-in"] .panel-inner {
-  transform: translateX(-32px);
+/* on a phone the card's content follows a sideways drag (main.js): the
+   browser keeps only the vertical scroll for itself here */
+.split-panel {
+  touch-action: pan-y pinch-zoom;
 }
 .panel-top {
   display: flex;
