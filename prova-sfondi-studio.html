@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#334eac" />
+<title>Prova sfondi · Studio</title>
+<!-- A test page, not linked from the site: the opening of Studio with six
+     backgrounds to compare. The bar at the bottom (or the keys 1–6) switches
+     between them. -->
+<style>
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/montserrat-latin.woff2) format("woff2");}
+:root{--blue:#334eac;--navy:#091956;--pad:clamp(16px,3.2vw,46px);}
+html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Montserrat",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;}
+
+/* the opening of Studio, as on the site */
+.hero{position:relative;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--pad);overflow:hidden;isolation:isolate;}
+.hero h1{position:relative;z-index:5;margin:0;font-size:clamp(2rem,4.5vw,4.2rem);font-weight:400;letter-spacing:-.015em;line-height:1.08;}
+.hero h1 span,.hero h1 strong{display:block;}
+.hero h1 strong{font-weight:700;}
+.hero p{position:relative;z-index:5;max-width:46ch;margin:clamp(26px,3.6vw,48px) auto 0;font-size:clamp(1.05rem,1.25vw,1.2rem);line-height:1.5;color:rgba(255,255,255,.9);}
+.logo{position:fixed;z-index:20;top:clamp(16px,2.4vw,30px);left:var(--pad);height:clamp(16px,1.6vw,22px);filter:brightness(0) invert(1);}
+
+/* every background is a layer under the words; only the chosen one shows */
+.bg{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none;}
+.bg.on{opacity:1;visibility:visible;transition:opacity .6s ease;}
+.bg canvas{display:block;width:100%;height:100%;}
+
+/* 1 · a light that follows the mouse; above the photos when the two go together (1 + 4) */
+#bg1{z-index:1;}
+.glow{position:absolute;left:0;top:0;width:75vmax;height:75vmax;margin:-37.5vmax 0 0 -37.5vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(160,180,255,.12) 45%,rgba(255,255,255,0) 100%);will-change:transform;}
+.glow--2{width:55vmax;height:55vmax;margin:-27.5vmax 0 0 -27.5vmax;
+  background:radial-gradient(closest-side,rgba(9,25,86,.55),rgba(9,25,86,0) 100%);}
+
+/* 2 · words drifting */
+.word{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.075);will-change:transform;user-select:none;}
+
+/* 4 · the team's photos, slow and soft under the blue */
+.reel{position:absolute;top:50%;left:0;display:flex;gap:3vw;height:78vh;transform:translateY(-50%);will-change:transform;}
+.reel img{height:100%;width:auto;border-radius:24px;object-fit:cover;filter:blur(5px) saturate(.8);opacity:.5;}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,78,172,.55),rgba(51,78,172,.75));}
+
+/* 5 · soft shapes */
+.blob{position:absolute;left:0;top:0;border-radius:50%;filter:blur(60px);will-change:transform;mix-blend-mode:screen;}
+
+/* the bar to switch */
+.bar{position:fixed;z-index:30;left:50%;bottom:clamp(14px,2.6vw,28px);transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(9,25,86,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;}
+.bar button{flex:none;border:0;border-radius:999px;padding:.62em 1.05em;background:none;color:rgba(255,255,255,.75);font:600 12px "Montserrat",system-ui,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.bar button:hover{color:#fff;}
+.bar button[aria-pressed="true"]{background:#fff;color:var(--navy);}
+@media (max-width:600px){.bar{flex-wrap:wrap;justify-content:center;box-sizing:border-box;width:calc(100vw - 24px);border-radius:22px;}}
+.note{position:fixed;z-index:30;top:clamp(16px,2.4vw,30px);right:var(--pad);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+</style>
+</head>
+<body>
+<img class="logo" src="img/logo.png" alt="EM Studio" />
+<div class="note" id="note">Prova sfondi · 1/6</div>
+
+<section class="hero" id="hero">
+  <div class="bg" data-bg="1" id="bg1"><div class="glow glow--2"></div><div class="glow"></div></div>
+  <div class="bg" data-bg="2" id="bg2"></div>
+  <div class="bg" data-bg="3" id="bg3"><canvas></canvas></div>
+  <div class="bg" data-bg="4" id="bg4"><div class="reel"></div><div class="veil"></div></div>
+  <div class="bg" data-bg="5" id="bg5"></div>
+
+  <h1><span>Le storie interessanti sono quelle</span> <strong>che sanno distinguersi</strong></h1>
+  <p>Ci piace guardare oltre, trovare il valore dietro ogni realtà e trasformarlo in idee, identità e progetti creativi.</p>
+</section>
+
+<nav class="bar" aria-label="Sfondi">
+  <button data-pick="1">1 · Luce</button>
+  <button data-pick="2">2 · Parole</button>
+  <button data-pick="3">3 · Punti</button>
+  <button data-pick="4">4 · Foto team</button>
+  <button data-pick="5">5 · Forme</button>
+  <button data-pick="6">1 + 4</button>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+  var hero = document.getElementById('hero'),
+      note = document.getElementById('note'),
+      W = 0, H = 0,
+      // where the pointer is; on a phone nobody hovers, so it wanders by itself until touched
+      ptr = { x: 0, y: 0, tx: 0, ty: 0, live: false, last: 0 },
+      fine = matchMedia('(hover: hover)').matches,
+      t0 = performance.now(),
+      current = 0;
+
+  function size() { W = hero.clientWidth; H = hero.clientHeight; sizeDots(); }
+
+  function aim(x, y) { ptr.tx = x; ptr.ty = y; ptr.live = true; ptr.last = performance.now(); }
+  hero.addEventListener('pointermove', function (e) { aim(e.clientX, e.clientY); });
+  hero.addEventListener('pointerdown', function (e) { aim(e.clientX, e.clientY); ripple(e.clientX, e.clientY); });
+
+  function lerp(a, b, k) { return a + (b - a) * k; }
+
+  // ---------- 1 · light ----------
+  var glows = [].slice.call(document.querySelectorAll('#bg1 .glow'));
+  var g2 = { x: 0, y: 0 };
+  function stepGlow(t) {
+    glows[1].style.transform = 'translate(' + ptr.x + 'px,' + ptr.y + 'px)';
+    // a darker shade trails behind, on the other side, so the blue has depth
+    g2.x = lerp(g2.x, W - ptr.x * 0.6, 0.02); g2.y = lerp(g2.y, H - ptr.y * 0.6, 0.02);
+    glows[0].style.transform = 'translate(' + g2.x + 'px,' + g2.y + 'px)';
+  }
+
+  // ---------- 2 · words ----------
+  var WORDS = ['strategia', 'foto', 'video', 'social', 'brand', 'web', 'eventi', 'identità', 'contenuti', 'grafica', 'idee'];
+  var words = WORDS.map(function (w, i) {
+    var el = document.createElement('span');
+    el.className = 'word'; el.textContent = w;
+    document.getElementById('bg2').appendChild(el);
+    return { el: el, x: Math.random(), y: (i + 0.5) / WORDS.length, v: (0.006 + Math.random() * 0.01) * (i % 2 ? 1 : -1),
+             s: 6 + Math.random() * 8, ox: 0, oy: 0 };
+  });
+  function sizeWords() {
+    // on a phone the words would be too small to read as shapes: twice the size
+    var k = W < 700 ? 2 : 1;
+    words.forEach(function (w) { w.el.style.fontSize = w.s * k + 'vw'; w.wd = w.el.offsetWidth; });
+  }
+  function stepWords(dt) {
+    words.forEach(function (w) {
+      w.x += w.v * dt;
+      var span = (W + w.wd) / W;
+      if (w.x > 1) w.x -= span; if (w.x < -w.wd / W) w.x += span;
+      var px = w.x * W, py = w.y * H - w.wd * 0.04;
+      // pushed away by the pointer, and back again
+      var cx = px + w.wd / 2, cy = py, dx = cx - ptr.x, dy = cy - ptr.y, d = Math.sqrt(dx * dx + dy * dy) || 1,
+          R = Math.max(W, H) * 0.28, f = d < R ? (1 - d / R) * 90 : 0;
+      w.ox = lerp(w.ox, dx / d * f, 0.08); w.oy = lerp(w.oy, dy / d * f, 0.08);
+      w.el.style.transform = 'translate(' + (px + w.ox) + 'px,' + (py + w.oy - w.el.offsetHeight / 2) + 'px)';
+    });
+  }
+
+  // ---------- 3 · dots ----------
+  var cv = document.querySelector('#bg3 canvas'), cx = cv.getContext('2d'), dpr = 1, dots = [], waves = [];
+  function sizeDots() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    var gap = W < 700 ? 22 : 28; dots = [];
+    for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) dots.push(x, y);
+  }
+  function ripple(x, y) { waves.push({ x: x, y: y, t: performance.now() }); if (waves.length > 4) waves.shift(); }
+  function stepDots(now) {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = '#fff';
+    var R = 150;
+    for (var i = 0; i < dots.length; i += 2) {
+      var x = dots[i], y = dots[i + 1], dx = x - ptr.x, dy = y - ptr.y, d = Math.sqrt(dx * dx + dy * dy) || 1,
+          k = d < R ? 1 - d / R : 0, r = 1.1 + k * k * 2.6, a = 0.22 + k * 0.6, ox = dx / d * k * 14, oy = dy / d * k * 14;
+      for (var j = 0; j < waves.length; j++) {
+        var w = waves[j], age = (now - w.t) / 1000, ring = age * 520, wd = Math.sqrt((x - w.x) * (x - w.x) + (y - w.y) * (y - w.y)),
+            band = Math.max(0, 1 - Math.abs(wd - ring) / 60) * Math.max(0, 1 - age / 1.6);
+        r += band * 2.4; a += band * 0.5;
+      }
+      cx.globalAlpha = Math.min(a, 1);
+      cx.beginPath(); cx.arc(x + ox, y + oy, r, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    waves = waves.filter(function (w) { return now - w.t < 1700; });
+  }
+
+  // ---------- 4 · team photos ----------
+  var reel = document.querySelector('#bg4 .reel'), reelX = 0, reelW = 0;
+  ['team-1', 'team-2', 'team-3', 'team-1', 'team-2', 'team-3'].forEach(function (n) {
+    var im = document.createElement('img'); im.src = 'img/studio/' + n + '.jpg'; im.alt = '';
+    im.onload = function () { reelW = reel.scrollWidth / 2; };
+    reel.appendChild(im);
+  });
+  function stepReel(dt) {
+    if (!reelW) return;
+    reelX -= dt * 22; if (reelX < -reelW) reelX += reelW;
+    // a little of the pointer in it too, as if the photos were further away
+    var px = (ptr.x / W - 0.5) * -30, py = (ptr.y / H - 0.5) * -18;
+    reel.style.transform = 'translate(' + (reelX + px) + 'px,calc(-50% + ' + py + 'px))';
+  }
+
+  // ---------- 5 · shapes ----------
+  var BL = [['#6f86e0', 0.62], ['#9b7fd8', 0.5], ['#1d2f7a', 0.7], ['#5fa8e8', 0.42]];
+  var blobs = BL.map(function (b, i) {
+    var el = document.createElement('div'); el.className = 'blob';
+    el.style.background = b[0]; el.style.opacity = 0.55;
+    if (i === 2) el.style.mixBlendMode = 'multiply';
+    document.getElementById('bg5').appendChild(el);
+    return { el: el, s: b[1], p: Math.random() * 6.28, q: Math.random() * 6.28, sp: 0.07 + i * 0.025 };
+  });
+  function sizeBlobs() { blobs.forEach(function (b) { var d = Math.max(W, H) * b.s; b.d = d; b.el.style.width = b.el.style.height = d + 'px'; }); }
+  function stepBlobs(t) {
+    blobs.forEach(function (b, i) {
+      var x = W * (0.5 + 0.38 * Math.sin(t * b.sp + b.p)) - b.d / 2,
+          y = H * (0.5 + 0.34 * Math.cos(t * b.sp * 1.3 + b.q)) - b.d / 2,
+          sc = 1 + 0.18 * Math.sin(t * b.sp * 2 + i);
+      b.el.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
+    });
+  }
+
+  // ---------- the loop ----------
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05), t = (now - t0) / 1000; last = now;
+    // nobody pointing (a phone, or the mouse gone still a while): it wanders on its own
+    if (!ptr.live || (!fine && now - ptr.last > 2500)) {
+      ptr.live = false;
+      ptr.tx = W * (0.5 + 0.32 * Math.sin(t * 0.35)); ptr.ty = H * (0.5 + 0.28 * Math.sin(t * 0.52 + 1));
+    }
+    ptr.x = lerp(ptr.x, ptr.tx, 0.07); ptr.y = lerp(ptr.y, ptr.ty, 0.07);
+    if (current === 1 || current === 6) stepGlow(t);
+    if (current === 2) stepWords(dt);
+    if (current === 3) stepDots(now);
+    if (current === 4 || current === 6) stepReel(dt);
+    if (current === 5) stepBlobs(t);
+    requestAnimationFrame(frame);
+  }
+
+  function pick(n) {
+    current = n;
+    [1, 2, 3, 4, 5].forEach(function (i) {
+      document.getElementById('bg' + i).classList.toggle('on', i === n || (n === 6 && (i === 1 || i === 4)));
+    });
+    [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-pick') === n)); });
+    note.textContent = 'Prova sfondi · ' + n + '/6';
+    history.replaceState(null, '', '#' + n);
+  }
+  [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) {
+    b.addEventListener('click', function () { pick(+b.getAttribute('data-pick')); });
+  });
+  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 6) pick(n); });
+
+  addEventListener('resize', function () { size(); sizeWords(); sizeBlobs(); });
+  size(); sizeWords(); sizeBlobs();
+  ptr.x = ptr.tx = W / 2; ptr.y = ptr.ty = H / 2; g2.x = W / 2; g2.y = H / 2;
+  var start = +(location.hash || '').slice(1);
+  pick(start >= 1 && start <= 6 ? start : 1);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
