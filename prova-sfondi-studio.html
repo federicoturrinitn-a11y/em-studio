@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
 </head>
 <body>
 <img class="logo" src="img/logo.png" alt="EM Studio" />
-<div class="note" id="note">Prova sfondi · 1/6</div>
+<div class="note" id="note">Prova sfondi · 1</div>
 
 <section class="hero" id="hero">
   <div class="bg" data-bg="1" id="bg1"><div class="glow glow--2"></div><div class="glow"></div></div>
@@ -73,6 +73,7 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
   <button data-pick="1">1 · Luce</button>
   <button data-pick="2">2 · Parole</button>
   <button data-pick="3">3 · Punti</button>
+  <button data-pick="7">3b · Punti con scia</button>
   <button data-pick="4">4 · Foto team</button>
   <button data-pick="5">5 · Forme</button>
   <button data-pick="6">1 + 4</button>
@@ -137,22 +138,33 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
   }
 
   // ---------- 3 · dots ----------
-  var cv = document.querySelector('#bg3 canvas'), cx = cv.getContext('2d'), dpr = 1, dots = [], waves = [];
+  var cv = document.querySelector('#bg3 canvas'), cx = cv.getContext('2d'), dpr = 1, dots = [], waves = [],
+      en, dox, doy;   // 3b: each dot's glow and push, fading slowly, so the pointer leaves a wake
   function sizeDots() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr;
     var gap = W < 700 ? 22 : 28; dots = [];
     for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) dots.push(x, y);
+    en = new Float32Array(dots.length / 2); dox = new Float32Array(en.length); doy = new Float32Array(en.length);
   }
   function ripple(x, y) { waves.push({ x: x, y: y, t: performance.now() }); if (waves.length > 4) waves.shift(); }
-  function stepDots(now) {
+  function stepDots(now, trail, dt) {
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx.clearRect(0, 0, W, H);
     cx.fillStyle = '#fff';
-    var R = 150;
+    var R = trail ? (W < 700 ? 170 : 280) : 150, push = trail ? 30 : 14,
+        // what is left after this frame, by the clock, not by the frame: the same wake on any screen
+        fadeE = Math.pow(0.4, dt), fadeP = Math.pow(0.35, dt);
     for (var i = 0; i < dots.length; i += 2) {
       var x = dots[i], y = dots[i + 1], dx = x - ptr.x, dy = y - ptr.y, d = Math.sqrt(dx * dx + dy * dy) || 1,
-          k = d < R ? 1 - d / R : 0, r = 1.1 + k * k * 2.6, a = 0.22 + k * 0.6, ox = dx / d * k * 14, oy = dy / d * k * 14;
+          k = d < R ? 1 - d / R : 0, r = 1.1 + k * k * 2.6, a = 0.22 + k * 0.6, ox = dx / d * k * push, oy = dy / d * k * push;
+      if (trail) {
+        // a dot keeps what the pointer gave it and lets it go slowly: the wake
+        var n = i / 2, e = en[n] = Math.max(en[n] * fadeE, k);
+        if (Math.abs(ox) > Math.abs(dox[n])) dox[n] += (ox - dox[n]) * 0.25; else dox[n] *= fadeP;
+        if (Math.abs(oy) > Math.abs(doy[n])) doy[n] += (oy - doy[n]) * 0.25; else doy[n] *= fadeP;
+        ox = dox[n]; oy = doy[n]; r = 1.1 + e * e * 3; a = 0.22 + e * 0.65;
+      }
       for (var j = 0; j < waves.length; j++) {
         var w = waves[j], age = (now - w.t) / 1000, ring = age * 520, wd = Math.sqrt((x - w.x) * (x - w.x) + (y - w.y) * (y - w.y)),
             band = Math.max(0, 1 - Math.abs(wd - ring) / 60) * Math.max(0, 1 - age / 1.6);
@@ -211,7 +223,7 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
     ptr.x = lerp(ptr.x, ptr.tx, 0.07); ptr.y = lerp(ptr.y, ptr.ty, 0.07);
     if (current === 1 || current === 6) stepGlow(t);
     if (current === 2) stepWords(dt);
-    if (current === 3) stepDots(now);
+    if (current === 3 || current === 7) stepDots(now, current === 7, dt);
     if (current === 4 || current === 6) stepReel(dt);
     if (current === 5) stepBlobs(t);
     requestAnimationFrame(frame);
@@ -220,22 +232,22 @@ html,body{margin:0;height:100%;background:var(--blue);color:#fff;font-family:"Mo
   function pick(n) {
     current = n;
     [1, 2, 3, 4, 5].forEach(function (i) {
-      document.getElementById('bg' + i).classList.toggle('on', i === n || (n === 6 && (i === 1 || i === 4)));
+      document.getElementById('bg' + i).classList.toggle('on', i === n || (n === 6 && (i === 1 || i === 4)) || (n === 7 && i === 3));
     });
     [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-pick') === n)); });
-    note.textContent = 'Prova sfondi · ' + n + '/6';
+    note.textContent = 'Prova sfondi · ' + (n === 7 ? '3b' : n);
     history.replaceState(null, '', '#' + n);
   }
   [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) {
     b.addEventListener('click', function () { pick(+b.getAttribute('data-pick')); });
   });
-  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 6) pick(n); });
+  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 7) pick(n); });
 
   addEventListener('resize', function () { size(); sizeWords(); sizeBlobs(); });
   size(); sizeWords(); sizeBlobs();
   ptr.x = ptr.tx = W / 2; ptr.y = ptr.ty = H / 2; g2.x = W / 2; g2.y = H / 2;
   var start = +(location.hash || '').slice(1);
-  pick(start >= 1 && start <= 6 ? start : 1);
+  pick(start >= 1 && start <= 7 ? start : 1);
   requestAnimationFrame(frame);
 })();
 </script>
