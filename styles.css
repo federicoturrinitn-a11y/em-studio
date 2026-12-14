@@ -2494,24 +2494,17 @@ html.is-text .hero-text {
   opacity: 1;
   transform: none;
 }
-.hero-text .kicker {
-  max-width: none;
-  margin: 0 0 clamp(8px, 1.2vw, 16px);
-  font-size: clamp(11px, 0.85vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: #fff;
-}
 /* the three lines the same size: the first bold, the other two regular */
 .hero-text .slogan {
   max-width: none;
   margin: 0;
-  font-size: clamp(1.5rem, min(4.5vw, 7.2vh), 4.6rem);   /* the longest line still on one line on a phone */
+  /* the whole width: the longest line ("A project built around you.", about
+     13.4 times the type size) reaches the right margin, as long as the
+     three lines leave room for the photos under them (10.5vh) */
+  font-size: min(calc((100vw - 2 * var(--pad)) / 13.4), 10.5vh);
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.22;
+  line-height: 1.1;
   color: #fff;
 }
 .slogan > span:first-child {
