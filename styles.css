@@ -1745,6 +1745,24 @@ html.js .svc .svc-list {
 .panel-inner {
   transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* a swipe on a phone (main.js): the content leaves the way the finger went
+   and the next one comes in from the other side */
+.split-panel.is-switching[data-dir="next"] .panel-inner {
+  transform: translateX(-32px);
+}
+.split-panel.is-switching[data-dir="prev"] .panel-inner {
+  transform: translateX(32px);
+}
+.split-panel[data-dir="next-in"] .panel-inner,
+.split-panel[data-dir="prev-in"] .panel-inner {
+  transition: none;
+}
+.split-panel[data-dir="next-in"] .panel-inner {
+  transform: translateX(32px);
+}
+.split-panel[data-dir="prev-in"] .panel-inner {
+  transform: translateX(-32px);
+}
 .panel-top {
   display: flex;
   align-items: center;

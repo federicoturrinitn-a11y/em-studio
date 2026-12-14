@@ -475,7 +475,17 @@
     wave(-1);
     if (switching) {
       splitPanel.classList.add('is-switching');
-      setTimeout(function () { renderPanel(i); splitPanel.classList.remove('is-switching'); }, 160);
+      setTimeout(function () {
+        renderPanel(i);
+        // a swipe: the next one comes in from the side opposite to where the last one went
+        var dir = splitPanel.getAttribute('data-dir');
+        if (dir) {
+          splitPanel.setAttribute('data-dir', dir + '-in');
+          splitPanel.getBoundingClientRect();
+        }
+        splitPanel.classList.remove('is-switching');
+        splitPanel.removeAttribute('data-dir');
+      }, 160);
     } else {
       renderPanel(i);
       clearTimeout(svcLeaving);
@@ -517,6 +527,24 @@
   addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && activeSplit >= 0) closeSplit();
   });
+  /* On a phone a sideways swipe on the card goes to the next service (to the
+     left) or the one before (to the right), round the five; the content slides
+     out the way the finger went. A mostly vertical move is the page's scroll
+     and is left alone. */
+  var svcTouch = null;
+  splitPanel.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    svcTouch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  splitPanel.addEventListener('touchend', function (e) {
+    if (!svcTouch || activeSplit < 0) return;
+    var t = e.changedTouches[0], dx = t.clientX - svcTouch.x, dy = t.clientY - svcTouch.y;
+    svcTouch = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var n = SERVICES.length;
+    splitPanel.setAttribute('data-dir', dx < 0 ? 'next' : 'prev');
+    openSplit((activeSplit + (dx < 0 ? 1 : -1) + n) % n);
+  }, { passive: true });
 
 
   /* ------------------------------------------------- the text rising -- */
