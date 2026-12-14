@@ -1782,62 +1782,103 @@ html.js .svc .svc-list {
   border-color: #fff;
   color: #091956;
 }
+/* inside the card: the words on the left, read top to bottom (what it
+   covers, the name, the line that sums it up, the text, what it includes,
+   the call); the example's photo on the right, its caption under it */
 .panel-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(170px, 0.85fr);
-  gap: clamp(18px, 2.4vw, 30px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(180px, 0.8fr);
+  gap: clamp(22px, 3vw, 44px);
   align-items: start;
 }
-.panel-title {
-  margin: 0 0 6px;
-  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+.panel-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
+/* what it covers, small, over the name */
 .panel-sub {
-  margin: 0 0 18px;
-  font-size: 13px;
-  color: #c7cee7;
+  order: -1;
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb0e8;
+}
+.panel-title {
+  margin: 0 0 clamp(14px, 1.6vw, 20px);
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
 }
 .panel-tag {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  margin: 0 0 10px;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   font-weight: 500;
+  line-height: 1.35;
   color: #fff;
 }
 .panel-desc {
-  margin: 0 0 18px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  max-width: 42ch;
+  margin: 0 0 clamp(18px, 2vw, 26px);
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: #c7cee7;
 }
+/* what it includes: one quiet line, the items set apart by dots */
 .panel-tags {
-  margin-bottom: 22px;
+  gap: 4px 0;
+  margin-bottom: clamp(22px, 2.4vw, 30px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  align-self: stretch;
 }
 .panel-tags li {
+  border: 0;
+  padding: 0;
+  font-size: 0.78rem;
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.35);
+}
+.panel-tags li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.6em;
+  color: #9fb0e8;
 }
 .panel-pic {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 5;
-  border-radius: 12px;
-  overflow: hidden;
   color: #fff;
   text-decoration: none;
 }
 .panel-pic img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 12px;
+  transition: opacity 0.4s ease;
 }
 .panel-pic:hover img {
-  transform: scale(1.04);
+  opacity: 0.85;
+}
+/* the caption under the photo, not over it */
+.panel-pic .svc-cap {
+  position: static;
+  padding: 12px 0 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.panel-pic .svc-cap small {
+  margin-bottom: 4px;
+  font-size: 10px;
+  color: #9fb0e8;
+  opacity: 1;
 }
 .panel-cta {
   display: inline-block;
@@ -1861,7 +1902,7 @@ html.js .svc .svc-list {
   .panel-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .panel-pic {
+  .panel-pic img {
     aspect-ratio: 16 / 9;
     max-height: 220px;
   }
