@@ -467,9 +467,7 @@ html.js .view.is-active {
    scroll slides from right to left (main.js sets the height and offset) */
 .hscroll {
   position: relative;
-  /* under the first screen the blue turns gradually into the dark blue of the
-     services (main.js follows it with the bar), instead of meeting it at an edge */
-  background-image: linear-gradient(to bottom, transparent calc(100% - 40vh), #091956 calc(100% - 2px));
+  /* the whole of Home is the same blue: no fade into the services under it */
 }
 /* the fade runs under the about block at the foot of the first part, so the
    services follow it at the mockup's distance rather than a whole fade lower */
@@ -1279,12 +1277,12 @@ html:not(.js) #shuffle {
 }
 /* the band darkens */
 .svc details[open] summary {
-  background-color: #020823;
+  background-color: #091956;
 }
 @media (hover: hover) {
   .svc summary:hover {
     z-index: 3;   /* its photo, inside the scaled name, over the rows below */
-    background-color: #020823;
+    background-color: #091956;
     transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
@@ -1610,7 +1608,7 @@ html.js .svc .svc-list {
   z-index: 3;
 }
 .custom-row:hover::before {
-  background: #020823;
+  background: #091956;
 }
 .custom-row:hover .svc-float {
   opacity: 1;
@@ -1649,7 +1647,7 @@ html.js .svc .svc-list {
   justify-content: center;
 }
 .split-row.is-active::before {
-  background: #020823;
+  background: #091956;
 }
 .split-row {
   transition: background-color 0.45s ease, opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1743,7 +1741,7 @@ html.js .svc .svc-list {
 .split-panel {
   width: 100%;
   box-sizing: border-box;
-  background: #020823;
+  background: #091956;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: clamp(20px, 2.8vw, 36px);
@@ -2839,7 +2837,7 @@ html.is-reset .strip a {
   padding: 0.6em 1.3em;
   font-size: 12px;
   /* darker than the page, as the mockup's pill is darker than its blue */
-  background: #020823;
+  background: #091956;
   border-color: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
