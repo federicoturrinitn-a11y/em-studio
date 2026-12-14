@@ -1867,9 +1867,12 @@ html.js .svc .svc-list {
   opacity: 0.85;
 }
 /* the caption under the photo, not over it */
+/* under the photo, centred on it and clear of it */
 .panel-pic .svc-cap {
   position: static;
-  padding: 12px 0 0;
+  display: block;
+  padding: 18px 8px 0;
+  text-align: center;
   background: none;
   font-size: 0.95rem;
   font-weight: 600;
@@ -1878,7 +1881,7 @@ html.js .svc .svc-list {
   text-transform: none;
 }
 .panel-pic .svc-cap small {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-size: 10px;
   color: #9fb0e8;
   opacity: 1;
