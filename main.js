@@ -1,9 +1,32 @@
 (function () {
   'use strict';
 
-  // Safari on the iPhone shows a pressed button (:active, styles.css) only
-  // where a touch listener is about; this one does nothing else
-  document.addEventListener('touchstart', function () {}, { passive: true });
+  // a button gives in under the finger or the mouse and springs back when let
+  // go. Played here rather than with CSS :active, which lasts only as long as
+  // the press: a quick tap still shows the whole of it. It moves "scale", not
+  // "transform", so it adds to the hover's lift instead of undoing it
+  var PRESSABLE = '.btn, .hero-link';
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest(PRESSABLE);
+    if (!b || !b.animate || e.button > 0) return;
+    if (b._press) b._press.cancel();
+    var down = b._press = b.animate([{ scale: '1' }, { scale: '0.92' }],
+                                    { duration: 110, easing: 'ease-out', fill: 'forwards' });
+    function release() {
+      document.removeEventListener('pointerup', release, true);
+      document.removeEventListener('pointercancel', release, true);
+      down.finished.then(function () {
+        if (b._press !== down) return;
+        var up = b._press = b.animate(
+          [{ scale: '0.92' }, { scale: '1.05', offset: 0.5 }, { scale: '1' }],
+          { duration: 380, easing: 'ease-out' });
+        down.cancel();
+        up.onfinish = function () { if (b._press === up) b._press = null; };
+      }, function () {});
+    }
+    document.addEventListener('pointerup', release, true);
+    document.addEventListener('pointercancel', release, true);
+  }, true);
 
   var root = document.documentElement,
       mark = document.querySelector('.mark'),

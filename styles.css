@@ -102,9 +102,10 @@ a {
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  /* the release springs back a touch past its size, like a real button */
+  /* pressed, it gives in and springs back: played by main.js on its own
+     "scale", so it adds to the lift below */
   transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.3s var(--ease),
     background 0.3s,
     color 0.3s;
 }
@@ -112,11 +113,6 @@ a {
   transform: translateY(-2px);
   background: var(--navy);
   color: #fff;
-}
-/* pressed: it gives in a little at once, and comes back on release */
-.btn:active {
-  transform: scale(0.94);
-  transition-duration: 0.08s, 0.3s, 0.3s;
 }
 .btn--solid {
   background: var(--navy);
