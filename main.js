@@ -403,9 +403,7 @@
 
   function renderPanel(i) {
     var s = SERVICES[i];
-    $p('panel-idx').textContent = s.num + ' / 0' + SERVICES.length;
     $p('panel-title').textContent = s.title;
-    $p('panel-sub').textContent = s.sub;
     var pTag = $p('panel-tag');
     pTag.textContent = s.tag; pTag.hidden = !s.tag;
     $p('panel-desc').textContent = s.desc;
@@ -509,18 +507,15 @@
     clearTimeout(svcLeaving);
     svcLeaving = setTimeout(function () { svcWrap.removeAttribute('style'); }, 400);   // the fade's time in the CSS
   }
-  $p('panel-close').addEventListener('click', closeSplit);
-  // a click anywhere outside the panel and the names closes it
+  // the card has no buttons of its own: a click anywhere outside it and the
+  // names closes it, and so does Esc
   document.addEventListener('click', function (e) {
     if (activeSplit < 0 || !e.target.closest) return;
     if (e.target.closest('#split-panel, .split-row')) return;
     closeSplit();
   });
-  $p('panel-prev').addEventListener('click', function () {
-    if (activeSplit >= 0) openSplit((activeSplit - 1 + SERVICES.length) % SERVICES.length);
-  });
-  $p('panel-next').addEventListener('click', function () {
-    if (activeSplit >= 0) openSplit((activeSplit + 1) % SERVICES.length);
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && activeSplit >= 0) closeSplit();
   });
 
 
