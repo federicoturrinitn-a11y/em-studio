@@ -1713,6 +1713,20 @@ html.js .svc .svc-list {
   display: flex;
   align-items: center;
 }
+/* side by side, the list and the card are the same height: the five rows
+   share the card's height between them, and the card grows to the list's
+   when the list is the taller one */
+@media (min-width: 761px) {
+  .split-view.has-active .split-list {
+    justify-content: stretch;
+  }
+  .split-view.has-active .split-row {
+    flex: 1 1 0;
+  }
+  .split-view.has-active .split-panel-wrap {
+    align-items: stretch;
+  }
+}
 /* one after the other. Opening: the list draws in to the left first (main.js,
    0.7s), then the panel comes in. Closing: the panel goes first, quickly,
    then the list widens back (main.js waits for it). */
