@@ -2717,20 +2717,53 @@ html.is-reset .strip a {
   padding-top: clamp(20px, 5vw, 64px);
   text-align: right;
 }
+/* the title bold, the line under it regular; then the paragraph, a little
+   apart and smaller, and the dark pill to the projects */
 .home-about h2 {
-  margin: 0 0 0.35em;
-  font-size: clamp(1.1rem, 2.4vw, 2.1rem);
-  font-weight: 600;
+  margin: 0 0 clamp(22px, 3vw, 40px);
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1.25;
+}
+.home-about h2 strong {
+  display: block;
+  margin-bottom: 0.2em;
+  font-weight: 700;
+}
+.home-about-sub {
+  display: block;
+  max-width: 34ch;
+  margin-left: auto;
+  font-size: 0.72em;
+  line-height: 1.35;
 }
 .home-about p {
-  max-width: 30ch;
+  max-width: 40ch;
   margin: 0 0 0 auto;
-  font-size: clamp(0.9rem, 1.85vw, 1.4rem);
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.45;
   color: #fff;
+}
+.home-about p strong {
+  font-weight: 700;
+}
+/* the same small dark pill as the hero's (on the blue scenes --navy turns light, so the colour is written out) */
+.home-about-btn {
+  display: inline-block;
+  margin-top: clamp(18px, 2.2vw, 28px);
+  padding: 0.6em 1.15em;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
+  background: #091956;
+  border-color: #091956;
+  color: #fff;
+}
+.home-about-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #091956;
 }
 .home-about-pic {
   position: relative;
@@ -2747,10 +2780,10 @@ html.is-reset .strip a {
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-.home-about:hover .home-about-pic img {
+.home-about-pic:hover img {
   transform: scale(1.04);
 }
-.home-about:focus-visible {
+.home-about-pic:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 8px;
   border-radius: 12px;
@@ -2766,7 +2799,8 @@ html.is-reset .strip a {
     padding-top: 0;
     text-align: left;
   }
-  .home-about p {
+  .home-about p,
+  .home-about-sub {
     margin-left: 0;
   }
 }

@@ -21,7 +21,7 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=133" />
+    <link rel="stylesheet" href="styles.css?v=135" />
     <script src="main.js?v=97" defer></script>
   </head>
   <body>
@@ -134,15 +134,23 @@
               </div>
               <h1 class="vh">EM Studio — Comunicazione e marketing</h1>
             </div>
-            <!-- who we are, in two lines against one of our photos; the whole block opens Studio.
+            <!-- who we are, beside one of our photos (the photo opens Studio), and the way to our projects.
                  It sits where the blue turns into the dark blue of the services -->
-            <a class="home-about" href="#chi-siamo">
+            <div class="home-about">
               <div class="home-about-text">
-                <h2>EM Studio è uno studio creativo</h2>
-                <p>in continua evoluzione, dove idee, competenze e punti di vista diversi si incontrano</p>
+                <h2>
+                  <strong>EM Studio è più di uno studio creativo</strong>
+                  <span class="home-about-sub">è uno spazio in continua evoluzione, dove idee, competenze e punti di vista diversi si incontrano</span>
+                </h2>
+                <p>
+                  Ogni realtà ha qualcosa che la distingue.
+                  <strong>Noi guardiamo oltre</strong>, troviamo nuove prospettive e
+                  le trasformiamo in <strong>strategie, identità e progetti creativi.</strong>
+                </p>
+                <a class="btn home-about-btn" href="lavori.html">Scopri i nostri progetti</a>
               </div>
-              <span class="home-about-pic"><img src="img/horizon-1.jpg" alt="" loading="lazy" /></span>
-            </a>
+              <a class="home-about-pic" href="#chi-siamo" aria-label="Lo studio"><img src="img/horizon-1.jpg" alt="" loading="lazy" /></a>
+            </div>
           </div>
         </div>
 
