@@ -1,6 +1,10 @@
 (function () {
   'use strict';
 
+  // Safari on the iPhone shows a pressed button (:active, styles.css) only
+  // where a touch listener is about; this one does nothing else
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   var root = document.documentElement,
       mark = document.querySelector('.mark'),
       parts = [].slice.call(document.querySelectorAll('[data-part]')),
