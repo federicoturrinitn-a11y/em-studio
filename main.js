@@ -104,6 +104,7 @@
     curtain = document.body.appendChild(document.createElement('div'));
     curtain.className = 'curtain';
     curtain.style.background = sc[0];
+    paintBars(sc[0]);   // it falls from the top: the bar is its colour at once
     if (calm) return setTone(sc[1]);
     curtain.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }],
                     { duration: FALL, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
@@ -211,10 +212,19 @@
 
   var base = '';
   function setBase(c) {
+    paintBars(c);
     if (c === base) return;   // a new --scene restyles the whole page, so only when it changes
     base = c;
     root.style.setProperty('--scene', c);
     document.body.style.backgroundColor = c;
+  }
+
+  // the phone's own bars (the browser's top and bottom) in the colour of the page under them;
+  // through Home's opening that is still the white paper, until the blue fills the screen
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function paintBars(c) {
+    if (active === studio && !root.classList.contains('is-full')) c = '#ffffff';
+    if (themeMeta && themeMeta.getAttribute('content') !== c) themeMeta.setAttribute('content', c);
   }
 
   // a page outside Studio (Contatti) simply wears its colour
@@ -278,6 +288,9 @@
   var chi = document.getElementById('chi-siamo'),
       chiBands = [].slice.call(chi.querySelectorAll('.st-hero, .st-white, .st-blue, .site-foot')),
       chiTops = [], chiDark = chiBands.map(function (el) { return !el.classList.contains('st-white'); }),
+      chiColour = chiBands.map(function (el) {
+        return el.classList.contains('st-white') ? '#ffffff' : el.classList.contains('site-foot') ? '#091956' : '#334eac';
+      }),
       chiMenu = document.querySelector('.corner--tr'),
       chiBar = 0, chiLine = 0, foot = 0,
       homeEnd = studio.querySelector('.home-close'), homeEndTop = Infinity,
@@ -307,6 +320,8 @@
       var y = chi.scrollTop, under = chiBand(y + chiLine);
       f = chiDark[chiBand(y)] || chiTops.some(function (t, i) { return chiDark[i] && t > y && t < y + chiBar; }) ? 1 : 0;
       setTone(chiDark[under] ? 'dark' : 'light');
+      // the phone's bars: the colour of the band at the top of the screen
+      paintBars(chiColour[chiBand(y)]);
     } else if (active === studio) {
       f = homeEndTop - studio.scrollTop < barH ? 1 : 0;
     } else if (active === con) {
@@ -772,7 +787,7 @@
     .then(function () {
       var widen = frame.animate([{ clipPath: sz.card }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
                                 { duration: 1100, easing: 'cubic-bezier(0.65, 0, 0.25, 1)', fill: 'forwards' });
-      widen.onfinish = function () { frame.style.clipPath = ''; root.classList.add('is-full'); widen.cancel(); };
+      widen.onfinish = function () { frame.style.clipPath = ''; root.classList.add('is-full'); paintBars(base); widen.cancel(); };
       return later(1150);
     })
     // the logo goes small to the top left corner, as the page's header; then the text and the work come in

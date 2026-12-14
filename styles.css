@@ -2606,9 +2606,13 @@ html:not(.js) .slogan > span > span {
     transform: translateX(calc(-50% - var(--gap) / 2));
   }
 }
+/* it keeps running even where the phone asks for less motion (many phones
+   ask on battery saving): a slow, even drift, and without it the row stood
+   still. Stronger than the rule that stops every other animation then. */
 @media (prefers-reduced-motion: reduce) {
   .strip-row {
-    animation: none;
+    animation-duration: 52s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 .strip a {

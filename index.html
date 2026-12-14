@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- the phone's own bars take the colour of the page on screen (main.js keeps it in step) -->
+    <meta name="theme-color" content="#ffffff" />
     <title>EM Studio — Comunicazione e marketing</title>
     <meta name="description" content="EM Studio, comunicazione e marketing sul Garda: strategia, foto e video, branding, social, siti web e analisi, con un team costruito attorno a ogni progetto." />
     <link rel="icon" type="image/png" href="img/icon.png" />
@@ -19,8 +21,8 @@
     <!-- Montserrat is self-hosted (see the @font-face rules in styles.css); fetching the main
      subset alongside the stylesheet means the text swaps to it sooner -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=128" />
-    <script src="main.js?v=95" defer></script>
+    <link rel="stylesheet" href="styles.css?v=129" />
+    <script src="main.js?v=96" defer></script>
   </head>
   <body>
     <!-- Set before first paint: every hidden starting state in the CSS hangs off
@@ -32,6 +34,7 @@
         if (sessionStorage.getItem("em-from") === "lavori") {
           var h = location.hash;
           document.body.style.backgroundColor = h === "#contatti" ? "#091956" : "#334eac";
+          document.querySelector('meta[name="theme-color"]').content = document.body.style.backgroundColor;
           document.documentElement.setAttribute("data-tone", "dark");
           // and the first screen already filled: without this its white opening
           // paper (.intro.hero) showed until main.js caught up, a white flash

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the phone's own bars in the page's white; leaving, in the colour of the curtain -->
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>EM Studio — Lavori</title>
@@ -445,6 +447,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     var c = document.body.appendChild(document.createElement('div'));
     c.className = 'curtain';
     c.style.background = /#contatti$/.test(href) ? '#091956' : '#334eac';
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', c.style.background);
     if (!still) c.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }],
                           { duration: LEAVE, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
     setTimeout(function () { root.classList.toggle('to-dark', !light); }, still ? 0 : LEAVE * 0.5);
@@ -469,6 +472,7 @@ html.is-project body::before{content:'';position:fixed;z-index:15;top:0;left:0;r
     tx = x = leaveFrom;
     reel.style.opacity = '';
     [].forEach.call(document.querySelectorAll('.curtain'), function (c) { c.remove(); });
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
     root.classList.remove('is-leaving', 'to-dark', 'menu-dark');
   });
 
